@@ -8,9 +8,9 @@
   var SKIN = ['#F2C9A1', '#D9A066', '#8D5524', '#FFDBB5', '#C68642', '#6B4226'], HAIR = ['#1B1B22', '#4A2C17', '#C9A227', '#7A3B1D', '#2B2B33', '#B5B5BD'];
   var SUIT = ['#1F2233', '#2E3350', '#3A3A44', '#15151C', '#4B4F6B', '#26303B'], TIE = ['#E63946', '#FFD23F', '#3DDC97', '#4CC9F0', '#FF8A3D', '#B388FF'];
   var INK = '#0B0B12', CREAM = '#EDE6C8', BLUE = '#0B24C4';
-  var DJ = { cw: 159, ch: 94, ax: 79.0, ay: 34 }, img = new Image(), ready = false;
+  var DJ = { cw: 142, ch: 66, ax: 69.0, ay: 34 }, img = new Image(), ready = false;
   img.onload = function () { ready = true; draw(0.6); };
-  img.src = 'djset.png?v=1';
+  img.src = 'djset.png?v=2';
   var NOTE_COL = ['#FF5FA2', '#FFD23F', '#3DDC97', '#4CC9F0', '#FF8A3D', '#B388FF'];
   var SCREEN = ['#0B24C4', '#16209A', '#3DDC97', '#0B24C4', '#4CC9F0'];
   function R(x, y, w, h, c) { ctx.fillStyle = c; ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); }
@@ -27,10 +27,10 @@
     LW = Math.ceil(W / s); LH = Math.ceil(H / s);
     cv.width = LW; cv.height = LH;
     floorY = Math.round(LH * 0.42);
-    K = LW >= 190 ? 2 : 1; S1 = LW / 124; S0 = Math.max(0.9, Math.min(1.5, S1 * 0.5));
+    K = LW >= 190 ? 2 : 1; S1 = Math.min(LW / 126, (LH - floorY - 46) / 40); S0 = Math.max(1, Math.min(1.6, S1 * 0.6));
     notes = [];
-    var cx = LW / 2, setTop = LH - 37 * S1, spots = [], i, row = 0, deep = LH - floorY > 200 ? 2 : 1;
-    for (var y = setTop - 4; y >= floorY + 16 && spots.length < 18; row++) {
+    var cx = LW / 2, setTop = LH - 40 * S1, spots = [], i, row = 0, deep = LH - floorY > 200 ? 2 : 1;
+    for (var y = setTop - 4; y >= floorY + 10 && spots.length < 18; row++) {
       var k = row < deep && K === 2 ? 2 : 1, cnt = Math.max(2, Math.floor((LW - 16) / (k === 2 ? 46 : 34)));
       for (i = 0; i < cnt && spots.length < 18; i++) {
         var fx = 8 + (i + 0.5 + (row % 2) * 0.35) / cnt * (LW - 16 - 12 * k) - 6 * k + 6;
@@ -196,7 +196,8 @@
   }
   function setPose() {
     var e = q * q * (3 - 2 * q), S = S0 + (S1 - S0) * e;
-    return { e: e, S: S, y: (LH - 40 * S0 - 3) + ((LH - 17 * S1) - (LH - 40 * S0 - 3)) * e };
+    var y0 = LH - 24 * S0 - 8, y1 = LH - 19 * S1;
+    return { e: e, S: S, y: y0 + (y1 - y0) * e };
   }
   function dj(t) {
     if (!ready) return;
