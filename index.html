@@ -33,7 +33,7 @@ button,input{font-family:inherit}
 </nav>
 
 <div id="top" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 22px; padding: 8px 0 36px; box-sizing: border-box">
-<h1 style="margin: 0; font-weight: 600; font-size: clamp(28px, 3.8vw, 52px); line-height: 1.08; letter-spacing: -0.03em">Never deploy on a Friday.<br><span id="typed" aria-label="We're deploying anyway.">We're deploying anyway.</span></h1>
+<h1 style="margin: 0; font-weight: 600; font-size: clamp(28px, 3.8vw, 52px); line-height: 1.08; letter-spacing: -0.03em"><span id="title1" aria-label="Never deploy on a Friday.">Never deploy on a Friday.</span><br><span id="typed" aria-label="We're deploying anyway.">We're deploying anyway.</span></h1>
 <div class="pxlap" id="lap" role="img" aria-label="Retro computer showing: friday, xx:xx pm. code freeze: on. deploying: music. target: real employees. status: live."></div>
 <p style="margin: 0; max-width: 520px; font-size: 16px; line-height: 1.55; color: #E4E7FA">DJ sets inside tech offices. Friday, after work.<br>New music, pushed live to real employees.</p>
 <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px">
@@ -134,42 +134,47 @@ button,input{font-family:inherit}
   update();
 })();
 (function () {
-  var el = document.getElementById("typed");
-  if (!el) return;
+  var first = document.getElementById("title1"), el = document.getElementById("typed");
+  if (!first || !el) return;
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var text = el.textContent, spans = [], SYM = "#$%&@*/<>{}[]=+;!?_~^";
-  el.textContent = "";
-  text.split(" ").forEach(function (word, wi, words) {
-    var w = document.createElement("span");
-    w.style.whiteSpace = "nowrap";
-    w.setAttribute("aria-hidden", "true");
-    word.split("").forEach(function (ch) {
-      var s = document.createElement("span");
-      s.className = "tc"; s.textContent = ch; s.style.visibility = "hidden";
-      s.setAttribute("data-c", ch);
-      w.appendChild(s); spans.push(s);
+  var SYM = "#$%&@*/<>{}[]=+;!?_~^";
+  function split(node, hidden) {
+    var text = node.textContent, out = [];
+    node.textContent = "";
+    text.split(" ").forEach(function (word, wi, words) {
+      var w = document.createElement("span");
+      w.style.whiteSpace = "nowrap";
+      w.setAttribute("aria-hidden", "true");
+      word.split("").forEach(function (ch) {
+        var s = document.createElement("span");
+        s.className = "tc"; s.textContent = ch;
+        if (hidden) s.style.visibility = "hidden";
+        s.setAttribute("data-c", ch);
+        w.appendChild(s); out.push(s);
+      });
+      node.appendChild(w);
+      if (wi < words.length - 1) node.appendChild(document.createTextNode(" "));
     });
-    el.appendChild(w);
-    if (wi < words.length - 1) el.appendChild(document.createTextNode(" "));
-  });
-  var i = 0;
+    return out;
+  }
+  var top = split(first, false), spans = split(el, true), all = top.concat(spans), i = 0;
   function cursor(n) { spans.forEach(function (s, k) { s.classList.toggle("cur", k === n); }); }
   function type() {
     if (i < spans.length) {
       spans[i].style.visibility = "visible"; cursor(i); i++;
       window.setTimeout(type, 60 + Math.random() * 90);
-    } else { window.setTimeout(glitch, 1500 + Math.random() * 2500); }
+    } else { window.setTimeout(glitch, 1500 + Math.random() * 2000); }
   }
   function glitch() {
     var n = 1 + Math.floor(Math.random() * 2);
     for (var k = 0; k < n; k++) {
       (function (s) {
+        if (!/[A-Za-z]/.test(s.getAttribute("data-c"))) return;
         s.textContent = SYM.charAt(Math.floor(Math.random() * SYM.length));
-        window.setTimeout(function () { s.textContent = SYM.charAt(Math.floor(Math.random() * SYM.length)); }, 110);
-        window.setTimeout(function () { s.textContent = s.getAttribute("data-c"); }, 240 + Math.random() * 200);
-      })(spans[Math.floor(Math.random() * spans.length)]);
+        window.setTimeout(function () { s.textContent = s.getAttribute("data-c"); }, 350 + Math.random() * 450);
+      })(all[Math.floor(Math.random() * all.length)]);
     }
-    window.setTimeout(glitch, 1800 + Math.random() * 3500);
+    window.setTimeout(glitch, 1600 + Math.random() * 2600);
   }
   window.setTimeout(type, 500);
 })();
