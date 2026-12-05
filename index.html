@@ -163,12 +163,12 @@ button,input{font-family:inherit}
   img.src = "laptop-v8.png";
   intro.classList.add("seq");
   var late = intro.querySelectorAll(".late");
-  var shown = false, run = 0, typedAll = false, blink = 0, queued = false, unlocked = !!window.location.hash;
+  var shown = false, run = 0, typedAll = false, blink = 0, queued = false, unlocked = !!window.location.hash, everTyped = false;
   var dpr = 1, HW = 0, HH = 0, base = null, s0 = 1, s1 = 1, t0 = [0, 0], t1 = [0, 0], cur = { f: 0, s: 1, tx: 0, ty: 0 };
   function cursor(n) { spans.forEach(function (s, k) { s.classList.toggle("cur", k === n); }); }
   function type(i, id) {
     if (id !== run) return;
-    if (i >= spans.length) { typedAll = true; unlocked = true; return; }
+    if (i >= spans.length) { typedAll = true; unlocked = true; everTyped = true; return; }
     spans[i].style.visibility = "visible"; cursor(i);
     window.setTimeout(function () { type(i + 1, id); }, 35 + Math.random() * 55);
   }
@@ -176,7 +176,10 @@ button,input{font-family:inherit}
     if (on === shown) return;
     shown = on; run++; typedAll = false;
     for (var k = 0; k < late.length; k++) late[k].classList.toggle("on", on);
-    if (on) { type(0, run); }
+    if (on && everTyped) {
+      spans.forEach(function (s) { s.style.visibility = "visible"; });
+      cursor(spans.length - 1); typedAll = true;
+    } else if (on) { type(0, run); }
     else { cursor(-1); spans.forEach(function (s) { s.style.visibility = "hidden"; s.textContent = s.getAttribute("data-c"); }); }
   }
   function glitch() {
@@ -216,7 +219,7 @@ button,input{font-family:inherit}
     queued = false;
     var range = intro.offsetHeight - window.innerHeight;
     var p = range > 0 ? Math.max(0, Math.min(1, window.scrollY / range)) : 1;
-    var zl = seg(p, 0, 0.42), z = ease(zl), c = seg(p, 0.45, 0.82), out = ease(seg(p, 0.7, 0.96));
+    var zl = seg(p, 0, 0.42), z = ease(zl), c = seg(p, 0.45, 0.8), out = ease(seg(p, 0.68, 0.9));
     var s, tx, ty;
     if (out <= 0) {
       s = Math.exp(Math.log(s0) + (Math.log(s1) - Math.log(s0)) * z);
@@ -227,7 +230,7 @@ button,input{font-family:inherit}
     }
     cur = { f: p <= 0 ? blink : c <= 0 ? 1 + Math.ceil(ease(seg(zl, 0.25, 1)) * 8) : 9 + Math.ceil(c * 10), s: s, tx: tx, ty: ty, idle: p <= 0 };
     if (hint) hint.style.opacity = Math.max(0, 1 - Math.abs(p - 0.435) * 14).toFixed(2);
-    if (p >= 0.97) reveal(true); else if (p < 0.9) reveal(false);
+    if (p >= 0.9) reveal(true); else if (p < 0.87) reveal(false);
     draw();
   }
   function draw() {
