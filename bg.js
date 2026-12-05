@@ -91,15 +91,15 @@
     function step(dt) {
       for (var i = lines.length - 1; i >= 0; i--) {
         var l = lines[i];
-        l.y -= 10 * dt;
+        l.y -= 7 * dt;
         l.t += dt;
         if (l.phase === 'type') {
-          l.typed = Math.min(l.code.length, l.typed + 9 * dt);
+          l.typed = Math.min(l.code.length, l.typed + 6.5 * dt);
           if (l.typed >= l.code.length) { l.phase = 'hold'; l.t = 0; }
         } else if (l.phase === 'hold') {
           if (l.t > l.hold) { l.phase = l.morphs ? 'morph' : 'fade'; l.t = 0; }
         } else if (l.phase === 'morph') {
-          l.morphed = Math.min(l.len, l.morphed + 10 * dt);
+          l.morphed = Math.min(l.len, l.morphed + 7 * dt);
           if (l.morphed >= l.len) { l.phase = 'play'; l.t = 0; }
         } else if (l.phase === 'play') {
           if (l.t > 4.5) { l.phase = 'fade'; l.t = 0; }

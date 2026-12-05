@@ -38,4 +38,8 @@
 .c37{font-size: 14px; color: #0B24C4}
 .c1{position: relative; overflow: hidden}
 .c1 > div{position: relative; z-index: 1}
-.pxlap{flex: none; width: min(450px, 86vw); aspect-ratio: 150 / 128; background: url(laptop.png) 0 0 / 1200% 100% no-repeat; image-rendering: pixelated; image-rendering: crisp-edges; image-rendering: pixelated; margin: -28px 0 -22px}
+.pxlap{position: relative; flex: none; width: min(460px, 86vw); aspect-ratio: 125 / 111; container-type: inline-size; background: url(laptop.png) 0 0 / 1200% 100% no-repeat; image-rendering: crisp-edges; image-rendering: pixelated; margin: -12px 0 -10px}
+.pxscreen{position: absolute; left: calc(21.453 * 100cqw / 125); top: calc(25.805 * 100cqw / 125); width: calc(68 * 100cqw / 125); height: calc(41 * 100cqw / 125); transform-origin: 0 0; transform: matrix(0.8829, -0.2347, 0.1215, 0.9508, 0, 0); box-sizing: border-box; padding: calc(3 * 100cqw / 125) calc(4 * 100cqw / 125); display: flex; flex-direction: column; justify-content: space-between; color: #FFFFFF; font-weight: 600; font-size: calc(4.3 * 100cqw / 125); line-height: 1; text-align: left; white-space: nowrap; overflow: hidden}
+.pxcur{display: inline-block; width: 0.6em; height: 1em; margin-left: 0.4em; vertical-align: -0.12em; background: #FFFFFF; animation: pxblink 1.1s steps(1) infinite}
+@keyframes pxblink{50%{opacity: 0}}
+@media (prefers-reduced-motion: reduce){.pxcur{animation: none}}
