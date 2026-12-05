@@ -163,12 +163,12 @@ button,input{font-family:inherit}
   img.src = "laptop-v5.png";
   intro.classList.add("seq");
   var late = intro.querySelectorAll(".late");
-  var shown = false, run = 0, typedAll = false, blink = 0, queued = false;
+  var shown = false, run = 0, typedAll = false, blink = 0, queued = false, unlocked = !!window.location.hash;
   var dpr = 1, HW = 0, HH = 0, base = null, s0 = 1, s1 = 1, t0 = [0, 0], t1 = [0, 0], cur = { f: 0, s: 1, tx: 0, ty: 0 };
   function cursor(n) { spans.forEach(function (s, k) { s.classList.toggle("cur", k === n); }); }
   function type(i, id) {
     if (id !== run) return;
-    if (i >= spans.length) { typedAll = true; return; }
+    if (i >= spans.length) { typedAll = true; unlocked = true; return; }
     spans[i].style.visibility = "visible"; cursor(i);
     window.setTimeout(function () { type(i + 1, id); }, 35 + Math.random() * 55);
   }
@@ -239,7 +239,17 @@ button,input{font-family:inherit}
     var x = base.x + base.w / 2 + cur.tx - w / 2, y = base.y + base.h / 2 + cur.ty - h / 2;
     ctx.drawImage(img, cur.f * G.cw, 0, G.cw, G.ch, Math.round(x * dpr), Math.round(y * dpr), Math.round(w * dpr), Math.round(h * dpr));
   }
-  window.addEventListener("scroll", function () { if (!queued) { queued = true; window.requestAnimationFrame(update); } }, { passive: true });
+  function hold() {
+    if (unlocked) return;
+    var range = intro.offsetHeight - window.innerHeight;
+    if (range > 0 && window.scrollY > range) window.scrollTo(0, range);
+  }
+  window.addEventListener("scroll", function () { hold(); if (!queued) { queued = true; window.requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener("hashchange", function () { unlocked = true; });
+  document.addEventListener("click", function (ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest('a[href^="#"]') : null;
+    if (a) unlocked = true;
+  }, true);
   window.addEventListener("resize", measure);
   window.addEventListener("load", measure);
   window.setInterval(function () { blink = 1 - blink; if (cur.idle) { cur.f = blink; draw(); } }, 550);
