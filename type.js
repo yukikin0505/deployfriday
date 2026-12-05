@@ -17,12 +17,19 @@
     el.appendChild(w);
     if (wi < words.length - 1) el.appendChild(document.createTextNode(' '));
   });
-  var i = 0;
-  function type() {
-    if (i >= spans.length) return;
+  var run = 0, started = false;
+  function type(i, id) {
+    if (id !== run || i >= spans.length) return;
     if (i > 0) spans[i - 1].classList.remove('cur');
-    spans[i].style.visibility = 'visible'; spans[i].classList.add('cur'); i++;
-    window.setTimeout(type, 40 + Math.random() * 60);
+    spans[i].style.visibility = 'visible'; spans[i].classList.add('cur');
+    window.setTimeout(function () { type(i + 1, id); }, 40 + Math.random() * 60);
   }
-  window.setTimeout(type, 350);
+  function begin() { started = true; run++; var id = run; window.setTimeout(function () { type(0, id); }, 350); }
+  function reset() { run++; started = false; spans.forEach(function (s) { s.style.visibility = 'hidden'; s.classList.remove('cur'); }); }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      var r = es[es.length - 1].intersectionRatio;
+      if (r <= 0) { if (started) reset(); } else if (!started && r >= 0.6) begin();
+    }, { threshold: [0, 0.6] }).observe(el);
+  } else { begin(); }
 })();

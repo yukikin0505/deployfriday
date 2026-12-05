@@ -180,10 +180,7 @@ button,input{font-family:inherit}
     if (on === shown) return;
     shown = on; run++; typedAll = false;
     for (var k = 0; k < late.length; k++) late[k].classList.toggle("on", on);
-    if (on && everTyped) {
-      spans.forEach(function (s) { s.style.visibility = "visible"; });
-      cursor(spans.length - 1); typedAll = true;
-    } else if (on) { type(0, run); }
+    if (on) { type(0, run); }
     else { cursor(-1); spans.forEach(function (s) { s.style.visibility = "hidden"; s.textContent = s.getAttribute("data-c"); }); }
   }
   function glitch() {
@@ -234,7 +231,8 @@ button,input{font-family:inherit}
     }
     cur = { f: p <= 0 ? blink : c <= 0 ? 1 + Math.ceil(ease(seg(zl, 0.25, 1)) * 8) : 9 + Math.ceil(c * 10), s: s, tx: tx, ty: ty, idle: p <= 0 };
     if (hint) hint.style.opacity = Math.max(0, 1 - Math.abs(p - 0.435) * 14).toFixed(2);
-    if (p >= 0.9) reveal(true); else if (p < 0.87) reveal(false);
+    var gone = range > 0 && window.scrollY > range + window.innerHeight * 0.4;
+    if (gone || p < 0.87) reveal(false); else if (p >= 0.9 && window.scrollY <= range + window.innerHeight * 0.15) reveal(true);
     draw();
   }
   function draw() {
@@ -288,16 +286,22 @@ button,input{font-family:inherit}
     el.appendChild(w);
     if (wi < words.length - 1) el.appendChild(document.createTextNode(" "));
   });
-  var i = 0, started = false;
-  function type() {
-    if (i >= spans.length) return;
+  var run = 0, started = false;
+  function type(i, id) {
+    if (id !== run || i >= spans.length) return;
     if (i > 0) spans[i - 1].classList.remove("cur");
-    spans[i].style.visibility = "visible"; spans[i].classList.add("cur"); i++;
-    window.setTimeout(type, 18 + Math.random() * 30);
+    spans[i].style.visibility = "visible"; spans[i].classList.add("cur");
+    window.setTimeout(function () { type(i + 1, id); }, 18 + Math.random() * 30);
+  }
+  function reset() {
+    run++; started = false;
+    spans.forEach(function (s) { s.style.visibility = "hidden"; s.classList.remove("cur"); });
   }
   var io = new IntersectionObserver(function (es) {
-    if (!started && es[0].isIntersecting) { started = true; io.disconnect(); window.setTimeout(type, 200); }
-  }, { threshold: 0.6 });
+    var r = es[es.length - 1].intersectionRatio;
+    if (r <= 0) { if (started) reset(); }
+    else if (!started && r >= 0.6) { started = true; run++; var id = run; window.setTimeout(function () { type(0, id); }, 200); }
+  }, { threshold: [0, 0.6] });
   io.observe(el);
 })();
 document.getElementById("request").addEventListener("click", function () {
