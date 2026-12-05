@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deploy Friday</title>
 <meta name="description" content="DJ sets inside tech offices in San Francisco. Friday, after work.">
-<link rel="stylesheet" href="site.css?v=9">
+<link rel="stylesheet" href="site.css?v=10">
 <style>
 body{margin:0;background:#0B0B12;color:#0B0B12;font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
 a{color:inherit}a:hover{opacity:.8}
@@ -36,7 +36,7 @@ button,input{font-family:inherit}
 <div id="top" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 22px; padding: 8px 0 36px; box-sizing: border-box">
 <h1 style="margin: 0; font-weight: 600; font-size: clamp(28px, 3.8vw, 52px); line-height: 1.08; letter-spacing: -0.03em"><span id="title1" aria-label="Never deploy on a Friday.">Never deploy on a Friday.</span><br><span id="typed" aria-label="We're deploying anyway.">We're deploying anyway.</span></h1>
 <div id="hint" class="hint" aria-hidden="true">scroll &darr;</div>
-<div class="pxlap" id="lap" role="img" aria-label="Retro computer showing: friday, xx:xx pm. code freeze: on. deploying: music. target: real employees. status: live."></div>
+<div class="pxlap" id="lap" role="img" aria-label="Retro computer showing: friday, after work. code freeze: on. deploying: music. target: real employees. status: live."></div>
 <p class="late" style="margin: 0; max-width: 520px; font-size: 16px; line-height: 1.55; color: #E4E7FA">DJ sets inside tech offices. Friday, after work.<br>New music, pushed live to real employees.</p>
 <div class="late" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px">
 <a href="#host" class="c9">Host a set at your office</a>
@@ -160,7 +160,7 @@ button,input{font-family:inherit}
   header.insertBefore(cv, header.firstChild);
   var ctx = cv.getContext("2d"), img = new Image(), ready = false;
   img.onload = function () { ready = true; draw(); };
-  img.src = "laptop-v5.png";
+  img.src = "laptop-v6.png";
   intro.classList.add("seq");
   var late = intro.querySelectorAll(".late");
   var shown = false, run = 0, typedAll = false, blink = 0, queued = false, unlocked = !!window.location.hash;
