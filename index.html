@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deploy Friday</title>
 <meta name="description" content="DJ sets inside tech offices in San Francisco. Friday, after work.">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=6">
 <style>
 body{margin:0;background:#0B0B12;color:#0B0B12;font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
 a{color:inherit}a:hover{opacity:.8}
@@ -33,7 +33,7 @@ button,input{font-family:inherit}
 </nav>
 
 <div id="top" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 22px; padding: 8px 0 36px; box-sizing: border-box">
-<h1 style="margin: 0; font-weight: 600; font-size: clamp(28px, 3.8vw, 52px); line-height: 1.08; letter-spacing: -0.03em">Never deploy on a Friday.<br>We're deploying anyway.</h1>
+<h1 style="margin: 0; font-weight: 600; font-size: clamp(28px, 3.8vw, 52px); line-height: 1.08; letter-spacing: -0.03em">Never deploy on a Friday.<br><span id="typed" aria-label="We're deploying anyway.">We're deploying anyway.</span></h1>
 <div class="pxlap" id="lap" role="img" aria-label="Retro computer showing: friday, xx:xx pm. code freeze: on. deploying: music. target: real employees. status: live."></div>
 <p style="margin: 0; max-width: 520px; font-size: 16px; line-height: 1.55; color: #E4E7FA">DJ sets inside tech offices. Friday, after work.<br>New music, pushed live to real employees.</p>
 <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px">
@@ -133,6 +133,46 @@ button,input{font-family:inherit}
   window.setInterval(function () { blink = 1 - blink; if (p <= 0) show(blink); }, 550);
   update();
 })();
+(function () {
+  var el = document.getElementById("typed");
+  if (!el) return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var text = el.textContent, spans = [], SYM = "#$%&@*/<>{}[]=+;!?_~^";
+  el.textContent = "";
+  text.split(" ").forEach(function (word, wi, words) {
+    var w = document.createElement("span");
+    w.style.whiteSpace = "nowrap";
+    w.setAttribute("aria-hidden", "true");
+    word.split("").forEach(function (ch) {
+      var s = document.createElement("span");
+      s.className = "tc"; s.textContent = ch; s.style.visibility = "hidden";
+      s.setAttribute("data-c", ch);
+      w.appendChild(s); spans.push(s);
+    });
+    el.appendChild(w);
+    if (wi < words.length - 1) el.appendChild(document.createTextNode(" "));
+  });
+  var i = 0;
+  function cursor(n) { spans.forEach(function (s, k) { s.classList.toggle("cur", k === n); }); }
+  function type() {
+    if (i < spans.length) {
+      spans[i].style.visibility = "visible"; cursor(i); i++;
+      window.setTimeout(type, 60 + Math.random() * 90);
+    } else { window.setTimeout(glitch, 1500 + Math.random() * 2500); }
+  }
+  function glitch() {
+    var n = 1 + Math.floor(Math.random() * 2);
+    for (var k = 0; k < n; k++) {
+      (function (s) {
+        s.textContent = SYM.charAt(Math.floor(Math.random() * SYM.length));
+        window.setTimeout(function () { s.textContent = SYM.charAt(Math.floor(Math.random() * SYM.length)); }, 110);
+        window.setTimeout(function () { s.textContent = s.getAttribute("data-c"); }, 240 + Math.random() * 200);
+      })(spans[Math.floor(Math.random() * spans.length)]);
+    }
+    window.setTimeout(glitch, 1800 + Math.random() * 3500);
+  }
+  window.setTimeout(type, 500);
+})();
 document.getElementById("request").addEventListener("click", function () {
   var company = document.getElementById("company").value;
   var from = document.getElementById("email").value;
@@ -140,6 +180,6 @@ document.getElementById("request").addEventListener("click", function () {
   window.location.href = "mailto:deployfridays@gmail.com?subject=" + encodeURIComponent("Host a Deploy Friday set") + "&body=" + encodeURIComponent(body);
 });
 </script>
-<script src="bg.js" defer></script>
+<script src="bg.js?v=6" defer></script>
 </body>
 </html>
