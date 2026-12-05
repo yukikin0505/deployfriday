@@ -171,12 +171,12 @@ button,input{font-family:inherit}
       (function (s) {
         if (!/[A-Za-z]/.test(s.getAttribute("data-c"))) return;
         s.textContent = SYM.charAt(Math.floor(Math.random() * SYM.length));
-        var d = 350 + Math.random() * 450;
+        var d = 800 + Math.random() * 600;
         window.setTimeout(function () { s.textContent = SYM.charAt(Math.floor(Math.random() * SYM.length)); }, d / 2);
         window.setTimeout(function () { s.textContent = s.getAttribute("data-c"); }, d);
       })(all[Math.floor(Math.random() * all.length)]);
     }
-    window.setTimeout(glitch, 700 + Math.random() * 1300);
+    window.setTimeout(glitch, 1100 + Math.random() * 1500);
   }
   window.setTimeout(type, 500);
 })();
