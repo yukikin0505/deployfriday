@@ -34,24 +34,8 @@ button,input{font-family:inherit}
 
 <div id="top" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 22px; padding: 8px 0 36px; box-sizing: border-box">
 <h1 style="margin: 0; font-weight: 600; font-size: clamp(28px, 3.8vw, 52px); line-height: 1.08; letter-spacing: -0.03em">Never deploy on a Friday.<br>We're deploying anyway.</h1>
-<div class="lap" aria-hidden="true">
-<div class="lap-lid" id="lid">
-<div class="lap-face lap-front">
-<div class="lap-screen">
-<div>&gt; friday, xx:xx pm</div>
-<div>&gt; code freeze: on</div>
-<div>&gt; deploying: music</div>
-<div>&gt; target: real employees</div>
-<div>&gt; status: live <span class="lap-led"></span></div>
-</div>
-</div>
-<div class="lap-face lap-back"><span class="lap-dot"></span></div>
-</div>
-<div class="lap-base">
-<div class="lap-keys"></div>
-<div class="lap-pad"></div>
-</div>
-</div>
+<div class="pxlap" id="lap" role="img" aria-label="A retro computer that closes as you scroll"></div>
+<div style="margin-top: -8px; font-size: 12px; color: #C9D0F5">&gt; friday, xx:xx pm &middot; deploying: music &middot; status: live</div>
 <p style="margin: 0; max-width: 520px; font-size: 16px; line-height: 1.55; color: #E4E7FA">DJ sets inside tech offices. Friday, after work.<br>New music, pushed live to real employees.</p>
 <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px">
 <a href="#host" class="c9">Host a set at your office</a>
@@ -137,15 +121,17 @@ button,input{font-family:inherit}
 </div>
 <script>
 (function () {
-  var lid = document.getElementById("lid");
-  if (!lid) return;
-  var queued = false;
+  var lap = document.getElementById("lap");
+  if (!lap) return;
+  var N = 12, queued = false, blink = 0, p = 0;
+  function show(f) { lap.style.backgroundPosition = (f / (N - 1) * 100) + "% 0"; }
   function update() {
     queued = false;
-    var p = Math.max(0, Math.min(1, window.scrollY / (window.innerHeight * 0.5)));
-    lid.style.transform = "rotateX(" + (12 - 120 * p).toFixed(1) + "deg)";
+    p = Math.max(0, Math.min(1, window.scrollY / (window.innerHeight * 0.5)));
+    show(p <= 0 ? blink : 1 + Math.ceil(p * 10));
   }
   window.addEventListener("scroll", function () { if (!queued) { queued = true; window.requestAnimationFrame(update); } }, { passive: true });
+  window.setInterval(function () { blink = 1 - blink; if (p <= 0) show(blink); }, 550);
   update();
 })();
 document.getElementById("request").addEventListener("click", function () {
