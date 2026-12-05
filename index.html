@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deploy Friday</title>
 <meta name="description" content="DJ sets inside tech offices in San Francisco. Friday, after work.">
-<link rel="stylesheet" href="site.css?v=6">
+<link rel="stylesheet" href="site.css?v=7">
 <style>
 body{margin:0;background:#0B0B12;color:#0B0B12;font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
 a{color:inherit}a:hover{opacity:.8}
@@ -16,7 +16,8 @@ button,input{font-family:inherit}
 <body>
 <div class="c0">
 
-<div style="min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column">
+<div id="intro">
+<div id="pin" style="min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column">
 <header class="c1" style="flex: 1; display: flex; flex-direction: column">
 <div class="c2" style="flex: 1; width: 100%; display: flex; flex-direction: column">
 <nav class="c3">
@@ -34,9 +35,10 @@ button,input{font-family:inherit}
 
 <div id="top" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 22px; padding: 8px 0 36px; box-sizing: border-box">
 <h1 style="margin: 0; font-weight: 600; font-size: clamp(28px, 3.8vw, 52px); line-height: 1.08; letter-spacing: -0.03em"><span id="title1" aria-label="Never deploy on a Friday.">Never deploy on a Friday.</span><br><span id="typed" aria-label="We're deploying anyway.">We're deploying anyway.</span></h1>
+<div id="hint" class="hint" aria-hidden="true">scroll &darr;</div>
 <div class="pxlap" id="lap" role="img" aria-label="Retro computer showing: friday, xx:xx pm. code freeze: on. deploying: music. target: real employees. status: live."></div>
-<p style="margin: 0; max-width: 520px; font-size: 16px; line-height: 1.55; color: #E4E7FA">DJ sets inside tech offices. Friday, after work.<br>New music, pushed live to real employees.</p>
-<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px">
+<p class="late" style="margin: 0; max-width: 520px; font-size: 16px; line-height: 1.55; color: #E4E7FA">DJ sets inside tech offices. Friday, after work.<br>New music, pushed live to real employees.</p>
+<div class="late" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px">
 <a href="#host" class="c9">Host a set at your office</a>
 <a href="sets.html" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; text-underline-offset: 5px">first sets coming soon</a>
 </div>
@@ -49,6 +51,7 @@ button,input{font-family:inherit}
 <span>close the laptop</span>
 <span>come reconnect</span>
 <span>consequences ship monday</span>
+</div>
 </div>
 </div>
 </div>
@@ -120,25 +123,12 @@ button,input{font-family:inherit}
 </div>
 <script>
 (function () {
-  var lap = document.getElementById("lap");
-  if (!lap) return;
-  var N = 12, queued = false, blink = 0, p = 0;
-  function show(f) { lap.style.backgroundPosition = (f / (N - 1) * 100) + "% 0"; }
-  function update() {
-    queued = false;
-    p = Math.max(0, Math.min(1, window.scrollY / (window.innerHeight * 0.5)));
-    show(p <= 0 ? blink : 1 + Math.ceil(p * 10));
-  }
-  window.addEventListener("scroll", function () { if (!queued) { queued = true; window.requestAnimationFrame(update); } }, { passive: true });
-  window.setInterval(function () { blink = 1 - blink; if (p <= 0) show(blink); }, 550);
-  update();
-})();
-(function () {
-  var first = document.getElementById("title1"), el = document.getElementById("typed");
-  if (!first || !el) return;
+  var intro = document.getElementById("intro"), hero = document.getElementById("top"), lap = document.getElementById("lap");
+  var first = document.getElementById("title1"), second = document.getElementById("typed"), hint = document.getElementById("hint");
+  if (!intro || !hero || !lap || !first || !second) return;
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var SYM = "#$%&@*/<>{}[]=+;!?_~^";
-  function split(node, hidden) {
+  var SYM = "#$%&@*/<>{}[]=+;!?_~^", N = 12;
+  function split(node) {
     var text = node.textContent, out = [];
     node.textContent = "";
     text.split(" ").forEach(function (word, wi, words) {
@@ -147,8 +137,7 @@ button,input{font-family:inherit}
       w.setAttribute("aria-hidden", "true");
       word.split("").forEach(function (ch) {
         var s = document.createElement("span");
-        s.className = "tc"; s.textContent = ch;
-        if (hidden) s.style.visibility = "hidden";
+        s.className = "tc"; s.textContent = ch; s.style.visibility = "hidden";
         s.setAttribute("data-c", ch);
         w.appendChild(s); out.push(s);
       });
@@ -157,28 +146,63 @@ button,input{font-family:inherit}
     });
     return out;
   }
-  var top = split(first, false), spans = split(el, true), all = top.concat(spans), i = 0;
+  var spans = split(first).concat(split(second));
+  intro.classList.add("seq");
+  var late = intro.querySelectorAll(".late");
+  var shown = false, run = 0, typedAll = false, blink = 0, c = 0, dy = 0, sA = 1.4, queued = false;
   function cursor(n) { spans.forEach(function (s, k) { s.classList.toggle("cur", k === n); }); }
-  function type() {
-    if (i < spans.length) {
-      spans[i].style.visibility = "visible"; cursor(i); i++;
-      window.setTimeout(type, 60 + Math.random() * 90);
-    } else { window.setTimeout(glitch, 800 + Math.random() * 800); }
+  function type(i, id) {
+    if (id !== run) return;
+    if (i >= spans.length) { typedAll = true; return; }
+    spans[i].style.visibility = "visible"; cursor(i);
+    window.setTimeout(function () { type(i + 1, id); }, 35 + Math.random() * 55);
+  }
+  function reveal(on) {
+    if (on === shown) return;
+    shown = on; run++; typedAll = false;
+    for (var k = 0; k < late.length; k++) late[k].classList.toggle("on", on);
+    if (on) { type(0, run); }
+    else { cursor(-1); spans.forEach(function (s) { s.style.visibility = "hidden"; s.textContent = s.getAttribute("data-c"); }); }
   }
   function glitch() {
-    var n = 1 + Math.floor(Math.random() * 2);
-    for (var k = 0; k < n; k++) {
-      (function (s) {
-        if (!/[A-Za-z]/.test(s.getAttribute("data-c"))) return;
-        s.textContent = SYM.charAt(Math.floor(Math.random() * SYM.length));
-        var d = 800 + Math.random() * 600;
-        window.setTimeout(function () { s.textContent = SYM.charAt(Math.floor(Math.random() * SYM.length)); }, d / 2);
-        window.setTimeout(function () { s.textContent = s.getAttribute("data-c"); }, d);
-      })(all[Math.floor(Math.random() * all.length)]);
+    if (typedAll) {
+      var n = 1 + Math.floor(Math.random() * 2);
+      for (var k = 0; k < n; k++) {
+        (function (s, id) {
+          if (!/[A-Za-z]/.test(s.getAttribute("data-c"))) return;
+          var d = 800 + Math.random() * 600;
+          s.textContent = SYM.charAt(Math.floor(Math.random() * SYM.length));
+          window.setTimeout(function () { if (id === run) s.textContent = SYM.charAt(Math.floor(Math.random() * SYM.length)); }, d / 2);
+          window.setTimeout(function () { s.textContent = s.getAttribute("data-c"); }, d);
+        })(spans[Math.floor(Math.random() * spans.length)], run);
+      }
     }
     window.setTimeout(glitch, 1100 + Math.random() * 1500);
   }
-  window.setTimeout(type, 500);
+  function measure() {
+    lap.style.transform = "none";
+    var h = hero.getBoundingClientRect(), l = lap.getBoundingClientRect();
+    dy = (h.top + h.height / 2) - (l.top + l.height / 2);
+    sA = Math.max(1, Math.min(1.45, window.innerWidth * 0.96 / l.width, (h.height - 24) / l.height));
+    update();
+  }
+  function update() {
+    queued = false;
+    var range = intro.offsetHeight - window.innerHeight;
+    var p = range > 0 ? Math.max(0, Math.min(1, window.scrollY / range)) : 1;
+    c = Math.max(0, Math.min(1, p / 0.65));
+    var e = c * c * (3 - 2 * c);
+    lap.style.backgroundPosition = ((c <= 0 ? blink : 1 + Math.ceil(c * 10)) / (N - 1) * 100) + "% 0";
+    lap.style.transform = "translateY(" + (dy * (1 - e)).toFixed(1) + "px) scale(" + (sA + (1 - sA) * e).toFixed(3) + ")";
+    if (hint) hint.style.opacity = Math.max(0, 1 - c * 5).toFixed(2);
+    if (c >= 1) reveal(true); else if (c < 0.85) reveal(false);
+  }
+  window.addEventListener("scroll", function () { if (!queued) { queued = true; window.requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener("resize", measure);
+  window.addEventListener("load", measure);
+  window.setInterval(function () { blink = 1 - blink; if (c <= 0) update(); }, 550);
+  measure();
+  window.setTimeout(glitch, 2500);
 })();
 document.getElementById("request").addEventListener("click", function () {
   var company = document.getElementById("company").value;
