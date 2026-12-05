@@ -91,7 +91,7 @@
     function step(dt) {
       for (var i = lines.length - 1; i >= 0; i--) {
         var l = lines[i];
-        l.y -= 4 * dt;
+        l.y -= 10 * dt;
         l.t += dt;
         if (l.phase === 'type') {
           l.typed = Math.min(l.code.length, l.typed + 9 * dt);
