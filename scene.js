@@ -7,7 +7,10 @@
   var LW = 0, LH = 0, floorY = 0, K = 2, S0 = 2, S1 = 4, notes = [], visible = true, last = 0, spawnT = 0, crowd = [], q = 0;
   var SKIN = ['#F2C9A1', '#D9A066', '#8D5524', '#FFDBB5', '#C68642', '#6B4226'], HAIR = ['#1B1B22', '#4A2C17', '#C9A227', '#7A3B1D', '#2B2B33', '#B5B5BD'];
   var SUIT = ['#1F2233', '#2E3350', '#3A3A44', '#15151C', '#4B4F6B', '#26303B'], TIE = ['#E63946', '#FFD23F', '#3DDC97', '#4CC9F0', '#FF8A3D', '#B388FF'];
-  var INK = '#0B0B12', CREAM = '#EDE6C8', BLUE = '#0B24C4', TW = 84, TH = 22;
+  var INK = '#0B0B12', CREAM = '#EDE6C8', BLUE = '#0B24C4';
+  var DJ = { cw: 159, ch: 94, ax: 79.0, ay: 34 }, img = new Image(), ready = false;
+  img.onload = function () { ready = true; draw(0.6); };
+  img.src = 'djset.png?v=1';
   var NOTE_COL = ['#FF5FA2', '#FFD23F', '#3DDC97', '#4CC9F0', '#FF8A3D', '#B388FF'];
   var SCREEN = ['#0B24C4', '#16209A', '#3DDC97', '#0B24C4', '#4CC9F0'];
   function R(x, y, w, h, c) { ctx.fillStyle = c; ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); }
@@ -24,9 +27,9 @@
     LW = Math.ceil(W / s); LH = Math.ceil(H / s);
     cv.width = LW; cv.height = LH;
     floorY = Math.round(LH * 0.42);
-    K = LW >= 190 ? 2 : 1; S1 = LW * 0.98 / TW; S0 = Math.min(2, S1 * 0.55);
+    K = LW >= 190 ? 2 : 1; S1 = LW / 124; S0 = Math.max(0.9, Math.min(1.5, S1 * 0.5));
     notes = [];
-    var cx = LW / 2, setTop = LH - 2 - 16 * S1, spots = [], i, row = 0, deep = LH - floorY > 200 ? 2 : 1;
+    var cx = LW / 2, setTop = LH - 37 * S1, spots = [], i, row = 0, deep = LH - floorY > 200 ? 2 : 1;
     for (var y = setTop - 4; y >= floorY + 16 && spots.length < 18; row++) {
       var k = row < deep && K === 2 ? 2 : 1, cnt = Math.max(2, Math.floor((LW - 16) / (k === 2 ? 46 : 34)));
       for (i = 0; i < cnt && spots.length < 18; i++) {
@@ -191,26 +194,15 @@
       }
     }
   }
-  function dj(t) {
-    var cx = Math.round(LW / 2), beat = Math.floor(t * 2) % 2, i;
+  function setPose() {
     var e = q * q * (3 - 2 * q), S = S0 + (S1 - S0) * e;
-    ctx.save(); ctx.translate(cx, Math.round(LH + (TH * S - 2) * e)); ctx.scale(S, S);
-    var tx = -TW / 2, ty = -TH;
-    R(tx - 2, ty - 2, TW + 4, 4, '#1B1B22'); R(tx, ty + 2, TW, TH - 2, INK); R(tx, ty + 2, TW, 1, '#2A2A33');
-    for (i = 0; i < TW; i += 4) R(tx + i, -3, 3, 1, NOTE_COL[(Math.floor(i / 4) + Math.floor(t * 4)) % 6]);
-    var dW = 22, dl = -8 - dW - 2, dr = 10, ang = Math.floor(t * 8) % 4;
-    [dl, dr].forEach(function (d0, j) {
-      R(d0, ty - 8, dW, 6, '#1B1B22'); R(d0 + 1, ty - 9, dW - 2, 1, '#2A2A33');
-      R(d0 + 5, ty - 14, 12, 6, '#2A2A33'); R(d0 + 6, ty - 15, 10, 1, '#2A2A33'); R(d0 + 7, ty - 13, 8, 4, '#55555F');
-      var m = [[0, 0], [5, 0], [5, 2], [0, 2]][(ang + j * 2) % 4]; R(d0 + 8 + m[0], ty - 13 + m[1], 2, 2, '#FFFFFF');
-      R(d0 + 1, ty - 6, 2, 2, j ? '#3DDC97' : '#FF8A3D'); R(d0 + dW - 3, ty - 6, 2, 2, '#4CC9F0'); R(d0 + 5, ty - 5, 12, 1, '#3A3A44');
-    });
-    R(-8, ty - 10, 16, 8, '#2A2A33'); R(-7, ty - 11, 14, 1, '#3A3A44');
-    for (i = 0; i < 4; i++) { var lv = 1 + Math.floor(rnd(i + Math.floor(t * 6)) * 5); R(-6 + i * 3, ty - 3 - lv, 2, lv, NOTE_COL[(i + 2) % 6]); }
-    var hx = tx + TW - 17;
-    R(hx + 1, ty - 11, 10, 2, INK); R(hx + 1, ty - 10, 1, 3, INK); R(hx + 10, ty - 10, 1, 3, INK); R(hx, ty - 8, 3, 6, '#E63946'); R(hx + 9, ty - 8, 3, 6, '#E63946'); R(hx, ty - 7, 1, 3, '#FF8A8A');
-    R(tx + 2, ty - 13, 15, 11, CREAM); R(tx + 2, ty - 13, 15, 1, '#D6CDAA'); R(tx + 8, ty - 9, 3, 3, BLUE); R(tx + 1, ty - 3, 17, 2, '#D6CDAA');
-    ctx.restore();
+    return { e: e, S: S, y: (LH - 40 * S0 - 3) + ((LH - 17 * S1) - (LH - 40 * S0 - 3)) * e };
+  }
+  function dj(t) {
+    if (!ready) return;
+    var p = setPose(), f = Math.round(p.e * 8) * 4 + Math.floor(t * 4) % 4;
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(img, f * DJ.cw, 0, DJ.cw, DJ.ch, Math.round(LW / 2 - DJ.ax * p.S), Math.round(p.y - DJ.ay * p.S), Math.round(DJ.cw * p.S), Math.round(DJ.ch * p.S));
   }
   function camera(t) {
     ctx.save(); ctx.translate(LW - 16 * K, LH - 3 * K); ctx.scale(K, K);
@@ -228,8 +220,8 @@
     for (i = 0; i < notes.length; i++) note(notes[i]);
   }
   function spawn() {
-    var side = Math.random() < 0.5 ? -1 : 1, cx = LW / 2, e = q * q * (3 - 2 * q), S = S0 + (S1 - S0) * e, top = LH + (TH * S - 2) * e - (TH + 12) * S;
-    notes.push({ x: cx + side * (6 + Math.random() * 30) * S, y: top - 6, vx: side * (2 + Math.random() * 12), vy: 14 + Math.random() * 12, ph: Math.random() * 6, c: NOTE_COL[Math.floor(Math.random() * 6)], k: Math.floor(Math.random() * 3) });
+    var side = Math.random() < 0.5 ? -1 : 1, cx = LW / 2, p = setPose(), S = p.S, top = p.y - 12 * S;
+    notes.push({ x: cx + side * (4 + Math.random() * 50) * S, y: top - 6, vx: side * (2 + Math.random() * 12), vy: 14 + Math.random() * 12, ph: Math.random() * 6, c: NOTE_COL[Math.floor(Math.random() * 6)], k: Math.floor(Math.random() * 3) });
   }
   function step(now) {
     window.requestAnimationFrame(step);
