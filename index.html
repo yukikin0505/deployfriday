@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deploy Friday</title>
 <meta name="description" content="DJ sets inside tech offices in San Francisco. Friday, after work.">
-<link rel="stylesheet" href="site.css?v=7">
+<link rel="stylesheet" href="site.css?v=9">
 <style>
 body{margin:0;background:#0B0B12;color:#0B0B12;font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
 a{color:inherit}a:hover{opacity:.8}
@@ -127,7 +127,9 @@ button,input{font-family:inherit}
   var first = document.getElementById("title1"), second = document.getElementById("typed"), hint = document.getElementById("hint");
   if (!intro || !hero || !lap || !first || !second) return;
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var SYM = "#$%&@*/<>{}[]=+;!?_~^", N = 12;
+  var header = intro.querySelector("header");
+  var SYM = "#$%&@*/<>{}[]=+;!?_~^", N = 20;
+  var G = { cw: 181, ch: 161, sx: 26.00, sy: 22.77, sw: 120.00, sh: 58.33 };
   function split(node) {
     var text = node.textContent, out = [];
     node.textContent = "";
@@ -147,9 +149,17 @@ button,input{font-family:inherit}
     return out;
   }
   var spans = split(first).concat(split(second));
+  var cv = document.createElement("canvas");
+  cv.setAttribute("aria-hidden", "true");
+  cv.style.cssText = "position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;pointer-events:none";
+  header.insertBefore(cv, header.firstChild);
+  var ctx = cv.getContext("2d"), img = new Image(), ready = false;
+  img.onload = function () { ready = true; draw(); };
+  img.src = "laptop-v5.png";
   intro.classList.add("seq");
   var late = intro.querySelectorAll(".late");
-  var shown = false, run = 0, typedAll = false, blink = 0, c = 0, dy = 0, sA = 1.4, queued = false;
+  var shown = false, run = 0, typedAll = false, blink = 0, queued = false;
+  var dpr = 1, HW = 0, HH = 0, base = null, s0 = 1, s1 = 1, t0 = [0, 0], t1 = [0, 0], cur = { f: 0, s: 1, tx: 0, ty: 0 };
   function cursor(n) { spans.forEach(function (s, k) { s.classList.toggle("cur", k === n); }); }
   function type(i, id) {
     if (id !== run) return;
@@ -177,30 +187,57 @@ button,input{font-family:inherit}
         })(spans[Math.floor(Math.random() * spans.length)], run);
       }
     }
-    window.setTimeout(glitch, 1100 + Math.random() * 1500);
+    window.setTimeout(glitch, 2200 + Math.random() * 2800);
   }
   function measure() {
-    lap.style.transform = "none";
-    var h = hero.getBoundingClientRect(), l = lap.getBoundingClientRect();
-    dy = (h.top + h.height / 2) - (l.top + l.height / 2);
-    sA = Math.max(1, Math.min(1.45, window.innerWidth * 0.96 / l.width, (h.height - 24) / l.height));
+    var hr = header.getBoundingClientRect(), lr = lap.getBoundingClientRect(), tr = hero.getBoundingClientRect();
+    HW = hr.width; HH = hr.height;
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = Math.round(HW * dpr); cv.height = Math.round(HH * dpr);
+    base = { x: lr.left - hr.left, y: lr.top - hr.top, w: lr.width, h: lr.height };
+    var k = base.w / G.cw;
+    var scx = (G.sx + G.sw / 2) * k - base.w / 2, scy = (G.sy + G.sh / 2) * k - base.h / 2;
+    var fitW = HW / (G.sw * k), fitH = HH / (G.sh * k);
+    s0 = (HW >= HH ? Math.max(fitW, Math.min(fitH, fitW * 1.06)) : fitW) * 1.02;
+    t0 = [HW / 2 - (base.x + base.w / 2) - s0 * scx, HH / 2 - (base.y + base.h / 2) - s0 * scy];
+    var top = tr.top - hr.top, availH = HH - top - 28;
+    s1 = Math.max(1, Math.min(availH / base.h, HW * 0.94 / base.w));
+    t1 = [HW / 2 - (base.x + base.w / 2), top + availH / 2 - (base.y + base.h / 2)];
     update();
   }
+  function ease(x) { return x * x * (3 - 2 * x); }
+  function seg(p, a, b) { return Math.max(0, Math.min(1, (p - a) / (b - a))); }
   function update() {
     queued = false;
     var range = intro.offsetHeight - window.innerHeight;
     var p = range > 0 ? Math.max(0, Math.min(1, window.scrollY / range)) : 1;
-    c = Math.max(0, Math.min(1, p / 0.65));
-    var e = c * c * (3 - 2 * c);
-    lap.style.backgroundPosition = ((c <= 0 ? blink : 1 + Math.ceil(c * 10)) / (N - 1) * 100) + "% 0";
-    lap.style.transform = "translateY(" + (dy * (1 - e)).toFixed(1) + "px) scale(" + (sA + (1 - sA) * e).toFixed(3) + ")";
-    if (hint) hint.style.opacity = Math.max(0, 1 - c * 5).toFixed(2);
-    if (c >= 1) reveal(true); else if (c < 0.85) reveal(false);
+    var zl = seg(p, 0, 0.42), z = ease(zl), c = seg(p, 0.45, 0.82), out = ease(seg(p, 0.7, 0.96));
+    var s, tx, ty;
+    if (out <= 0) {
+      s = Math.exp(Math.log(s0) + (Math.log(s1) - Math.log(s0)) * z);
+      var u = s0 === s1 ? 1 : (s - s0) / (s1 - s0);
+      tx = t0[0] + (t1[0] - t0[0]) * u; ty = t0[1] + (t1[1] - t0[1]) * u;
+    } else {
+      s = s1 + (1 - s1) * out; tx = t1[0] * (1 - out); ty = t1[1] * (1 - out);
+    }
+    cur = { f: p <= 0 ? blink : c <= 0 ? 1 + Math.ceil(ease(seg(zl, 0.25, 1)) * 8) : 9 + Math.ceil(c * 10), s: s, tx: tx, ty: ty, idle: p <= 0 };
+    if (hint) hint.style.opacity = Math.max(0, 1 - p * 12).toFixed(2);
+    if (p >= 0.97) reveal(true); else if (p < 0.9) reveal(false);
+    draw();
+  }
+  function draw() {
+    if (!ready || !base) return;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    ctx.imageSmoothingEnabled = false;
+    var w = base.w * cur.s, h = base.h * cur.s;
+    var x = base.x + base.w / 2 + cur.tx - w / 2, y = base.y + base.h / 2 + cur.ty - h / 2;
+    ctx.drawImage(img, cur.f * G.cw, 0, G.cw, G.ch, Math.round(x * dpr), Math.round(y * dpr), Math.round(w * dpr), Math.round(h * dpr));
   }
   window.addEventListener("scroll", function () { if (!queued) { queued = true; window.requestAnimationFrame(update); } }, { passive: true });
   window.addEventListener("resize", measure);
   window.addEventListener("load", measure);
-  window.setInterval(function () { blink = 1 - blink; if (c <= 0) update(); }, 550);
+  window.setInterval(function () { blink = 1 - blink; if (cur.idle) { cur.f = blink; draw(); } }, 550);
   measure();
   window.setTimeout(glitch, 2500);
 })();
@@ -211,6 +248,6 @@ document.getElementById("request").addEventListener("click", function () {
   window.location.href = "mailto:deployfridays@gmail.com?subject=" + encodeURIComponent("Host a Deploy Friday set") + "&body=" + encodeURIComponent(body);
 });
 </script>
-<script src="bg.js?v=6" defer></script>
+<script src="bg.js?v=7" defer></script>
 </body>
 </html>
