@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deploy Friday</title>
 <meta name="description" content="DJ sets inside tech offices in San Francisco. Friday, after work.">
-<link rel="stylesheet" href="site.css?v=11">
+<link rel="stylesheet" href="site.css?v=12">
 <style>
 body{margin:0;background:#0B0B12;color:#0B0B12;font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
 a{color:inherit}a:hover{opacity:.8}
@@ -134,7 +134,7 @@ button,input{font-family:inherit}
     window.addEventListener("load", start);
   }
   var SYM = "#$%&@*/<>{}[]=+;!?_~^", N = 20;
-  var G = { cw: 181, ch: 154, sx: 24.00, sy: 20.10, sw: 124.00, sh: 62.16 };
+  var G = { cw: 181, ch: 161, sx: 26.00, sy: 22.77, sw: 120.00, sh: 58.33 };
   function split(node) {
     var text = node.textContent, out = [];
     node.textContent = "";
@@ -160,7 +160,7 @@ button,input{font-family:inherit}
   header.insertBefore(cv, header.firstChild);
   var ctx = cv.getContext("2d"), img = new Image(), ready = false;
   img.onload = function () { ready = true; draw(); };
-  img.src = "laptop-v7.png";
+  img.src = "laptop-v8.png";
   intro.classList.add("seq");
   var late = intro.querySelectorAll(".late");
   var shown = false, run = 0, typedAll = false, blink = 0, queued = false, unlocked = !!window.location.hash;
