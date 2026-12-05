@@ -237,7 +237,7 @@ button,input{font-family:inherit}
       else if (!away && range > 0 && window.scrollY > range + window.innerHeight) {
         away = true; run++; typedAll = false; cursor(-1);
         spans.forEach(function (s) { s.style.visibility = "hidden"; s.textContent = s.getAttribute("data-c"); });
-      } else if (away && window.scrollY <= range + window.innerHeight * 0.15) { away = false; run++; type(0, run); }
+      } else if (away && window.scrollY <= range + window.innerHeight * 0.95) { away = false; run++; type(0, run); }
     }
     draw();
   }
