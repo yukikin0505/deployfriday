@@ -32,21 +32,30 @@ button,input{font-family:inherit}
 </div>
 </nav>
 
-<div id="top" style="flex: 1; display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: 48px 64px; padding: 40px 0 88px; box-sizing: border-box">
-<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
-<h1 style="margin: 0; font-weight: 600; font-size: clamp(32px, 4.4vw, 60px); line-height: 1.06; letter-spacing: -0.03em; text-wrap: balance">Never deploy on a Friday.<br>We're deploying anyway.</h1>
-<p style="margin: 0; max-width: 520px; font-size: 16px; line-height: 1.55; color: #E4E7FA">DJ sets inside tech offices. Friday, after work.<br>New music, pushed live to real employees.</p>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px">
-<a href="#host" class="c9">Host a set at your office</a>
-<a href="sets.html" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; text-underline-offset: 5px">first sets coming soon</a>
-</div>
-</div>
-<div style="flex: 0 1 300px; min-width: 0; border: 1px solid rgba(255, 255, 255, 0.55); padding: 20px 22px; box-sizing: border-box; font-size: 13px; line-height: 1.9; color: #E4E7FA; display: flex; flex-direction: column">
-<div>&gt; friday, 6:00 pm</div>
+<div id="top" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 22px; padding: 8px 0 36px; box-sizing: border-box">
+<h1 style="margin: 0; font-weight: 600; font-size: clamp(28px, 3.8vw, 52px); line-height: 1.08; letter-spacing: -0.03em">Never deploy on a Friday.<br>We're deploying anyway.</h1>
+<div class="lap" aria-hidden="true">
+<div class="lap-lid" id="lid">
+<div class="lap-face lap-front">
+<div class="lap-screen">
+<div>&gt; friday, xx:xx pm</div>
 <div>&gt; code freeze: on</div>
 <div>&gt; deploying: music</div>
 <div>&gt; target: real employees</div>
-<div style="display: flex; align-items: center; gap: 10px">&gt; status: live <span aria-hidden="true" style="display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #FFFFFF"></span></div>
+<div>&gt; status: live <span class="lap-led"></span></div>
+</div>
+</div>
+<div class="lap-face lap-back"><span class="lap-dot"></span></div>
+</div>
+<div class="lap-base">
+<div class="lap-keys"></div>
+<div class="lap-pad"></div>
+</div>
+</div>
+<p style="margin: 0; max-width: 520px; font-size: 16px; line-height: 1.55; color: #E4E7FA">DJ sets inside tech offices. Friday, after work.<br>New music, pushed live to real employees.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px">
+<a href="#host" class="c9">Host a set at your office</a>
+<a href="sets.html" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; text-underline-offset: 5px">first sets coming soon</a>
 </div>
 </div>
 </div>
@@ -127,6 +136,18 @@ button,input{font-family:inherit}
 
 </div>
 <script>
+(function () {
+  var lid = document.getElementById("lid");
+  if (!lid) return;
+  var queued = false;
+  function update() {
+    queued = false;
+    var p = Math.max(0, Math.min(1, window.scrollY / (window.innerHeight * 0.5)));
+    lid.style.transform = "rotateX(" + (12 - 120 * p).toFixed(1) + "deg)";
+  }
+  window.addEventListener("scroll", function () { if (!queued) { queued = true; window.requestAnimationFrame(update); } }, { passive: true });
+  update();
+})();
 document.getElementById("request").addEventListener("click", function () {
   var company = document.getElementById("company").value;
   var from = document.getElementById("email").value;
