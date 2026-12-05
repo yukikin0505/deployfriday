@@ -163,7 +163,7 @@ button,input{font-family:inherit}
     if (i < spans.length) {
       spans[i].style.visibility = "visible"; cursor(i); i++;
       window.setTimeout(type, 60 + Math.random() * 90);
-    } else { window.setTimeout(glitch, 1500 + Math.random() * 2000); }
+    } else { window.setTimeout(glitch, 800 + Math.random() * 800); }
   }
   function glitch() {
     var n = 1 + Math.floor(Math.random() * 2);
@@ -171,10 +171,12 @@ button,input{font-family:inherit}
       (function (s) {
         if (!/[A-Za-z]/.test(s.getAttribute("data-c"))) return;
         s.textContent = SYM.charAt(Math.floor(Math.random() * SYM.length));
-        window.setTimeout(function () { s.textContent = s.getAttribute("data-c"); }, 350 + Math.random() * 450);
+        var d = 350 + Math.random() * 450;
+        window.setTimeout(function () { s.textContent = SYM.charAt(Math.floor(Math.random() * SYM.length)); }, d / 2);
+        window.setTimeout(function () { s.textContent = s.getAttribute("data-c"); }, d);
       })(all[Math.floor(Math.random() * all.length)]);
     }
-    window.setTimeout(glitch, 1600 + Math.random() * 2600);
+    window.setTimeout(glitch, 700 + Math.random() * 1300);
   }
   window.setTimeout(type, 500);
 })();
