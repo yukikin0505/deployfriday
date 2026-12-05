@@ -35,7 +35,7 @@ button,input{font-family:inherit}
 
 <div id="top" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 22px; padding: 8px 0 36px; box-sizing: border-box">
 <h1 style="margin: 0; font-weight: 600; font-size: clamp(28px, 3.8vw, 52px); line-height: 1.08; letter-spacing: -0.03em"><span id="title1" aria-label="Never deploy on a Friday.">Never deploy on a Friday.</span><br><span id="typed" aria-label="We're deploying anyway.">We're deploying anyway.</span></h1>
-<div id="hint" class="hint" aria-hidden="true">scroll &darr;</div>
+<div id="hint" class="hint" aria-hidden="true">&uarr; scroll &darr;</div>
 <div class="pxlap" id="lap" role="img" aria-label="Retro computer showing: friday, after work. code freeze: on. deploying: music. target: real employees. status: live."></div>
 <p class="late" style="margin: 0; max-width: 520px; font-size: 16px; line-height: 1.55; color: #E4E7FA">DJ sets inside tech offices. Friday, after work.<br>New music, pushed live to real employees.</p>
 <div class="late" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px">
@@ -130,8 +130,8 @@ button,input{font-family:inherit}
   var header = intro.querySelector("header");
   if (!window.location.hash) {
     try { if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual"; } catch (e) {}
-    window.scrollTo(0, 0);
-    window.addEventListener("pageshow", function () { if (!window.location.hash) window.scrollTo(0, 0); });
+    window.addEventListener("pageshow", function () { if (!window.location.hash) start(); });
+    window.addEventListener("load", start);
   }
   var SYM = "#$%&@*/<>{}[]=+;!?_~^", N = 20;
   var G = { cw: 181, ch: 161, sx: 26.00, sy: 22.77, sw: 120.00, sh: 58.33 };
@@ -226,7 +226,7 @@ button,input{font-family:inherit}
       s = s1 + (1 - s1) * out; tx = t1[0] * (1 - out); ty = t1[1] * (1 - out);
     }
     cur = { f: p <= 0 ? blink : c <= 0 ? 1 + Math.ceil(ease(seg(zl, 0.25, 1)) * 8) : 9 + Math.ceil(c * 10), s: s, tx: tx, ty: ty, idle: p <= 0 };
-    if (hint) hint.style.opacity = Math.max(0, 1 - p * 12).toFixed(2);
+    if (hint) hint.style.opacity = Math.max(0, 1 - Math.abs(p - 0.435) * 14).toFixed(2);
     if (p >= 0.97) reveal(true); else if (p < 0.9) reveal(false);
     draw();
   }
@@ -239,6 +239,12 @@ button,input{font-family:inherit}
     var x = base.x + base.w / 2 + cur.tx - w / 2, y = base.y + base.h / 2 + cur.ty - h / 2;
     ctx.drawImage(img, cur.f * G.cw, 0, G.cw, G.ch, Math.round(x * dpr), Math.round(y * dpr), Math.round(w * dpr), Math.round(h * dpr));
   }
+  var START = 0.435;
+  function start() {
+    var range = intro.offsetHeight - window.innerHeight;
+    if (range > 0) window.scrollTo(0, Math.round(range * START));
+  }
+  if (!window.location.hash) start();
   function hold() {
     if (unlocked) return;
     var range = intro.offsetHeight - window.innerHeight;
