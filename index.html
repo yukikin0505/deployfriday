@@ -86,7 +86,7 @@ button,input{font-family:inherit}
 <section id="about" class="c1">
 <div style="max-width: 1240px; margin: 0 auto; padding: 96px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
 
-<p style="margin: 0; max-width: 860px; font-weight: 600; font-size: clamp(20px, 2.4vw, 30px); line-height: 1.35; letter-spacing: -0.02em; text-wrap: pretty">There's an unwritten rule in tech: never push new code to real users on a Friday. We push new music to real employees instead.</p>
+<p id="rule" style="margin: 0; max-width: 860px; font-weight: 600; font-size: clamp(20px, 2.4vw, 30px); line-height: 1.35; letter-spacing: -0.02em; text-wrap: pretty">There's an unwritten rule in tech: never push new code to real users on a Friday. We push new music to real employees instead.</p>
 <p style="margin: 0; max-width: 560px; font-size: 15px; line-height: 1.55; color: #E4E7FA">/* Deploy Friday is a creative collective in San Francisco. We archive office spaces, one set at a time. */</p>
 </div>
 </section>
@@ -268,6 +268,37 @@ button,input{font-family:inherit}
   window.setInterval(function () { blink = 1 - blink; if (cur.idle) { cur.f = blink; draw(); } }, 550);
   measure();
   window.setTimeout(glitch, 2500);
+})();
+(function () {
+  var el = document.getElementById("rule");
+  if (!el || !("IntersectionObserver" in window)) return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var text = el.textContent, spans = [];
+  el.setAttribute("aria-label", text);
+  el.textContent = "";
+  text.split(" ").forEach(function (word, wi, words) {
+    var w = document.createElement("span");
+    w.style.whiteSpace = "nowrap";
+    w.setAttribute("aria-hidden", "true");
+    word.split("").forEach(function (ch) {
+      var s = document.createElement("span");
+      s.className = "tc"; s.textContent = ch; s.style.visibility = "hidden";
+      w.appendChild(s); spans.push(s);
+    });
+    el.appendChild(w);
+    if (wi < words.length - 1) el.appendChild(document.createTextNode(" "));
+  });
+  var i = 0, started = false;
+  function type() {
+    if (i >= spans.length) return;
+    if (i > 0) spans[i - 1].classList.remove("cur");
+    spans[i].style.visibility = "visible"; spans[i].classList.add("cur"); i++;
+    window.setTimeout(type, 18 + Math.random() * 30);
+  }
+  var io = new IntersectionObserver(function (es) {
+    if (!started && es[0].isIntersecting) { started = true; io.disconnect(); window.setTimeout(type, 200); }
+  }, { threshold: 0.6 });
+  io.observe(el);
 })();
 document.getElementById("request").addEventListener("click", function () {
   var company = document.getElementById("company").value;
