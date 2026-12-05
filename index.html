@@ -34,15 +34,7 @@ button,input{font-family:inherit}
 
 <div id="top" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 22px; padding: 8px 0 36px; box-sizing: border-box">
 <h1 style="margin: 0; font-weight: 600; font-size: clamp(28px, 3.8vw, 52px); line-height: 1.08; letter-spacing: -0.03em">Never deploy on a Friday.<br>We're deploying anyway.</h1>
-<div class="pxlap" id="lap">
-<div class="pxscreen" id="lapscreen">
-<div>&gt; friday, xx:xx pm</div>
-<div>&gt; code freeze: on</div>
-<div>&gt; deploying: music</div>
-<div>&gt; target: real employees</div>
-<div>&gt; status: live<span class="pxcur"></span></div>
-</div>
-</div>
+<div class="pxlap" id="lap" role="img" aria-label="Retro computer showing: friday, xx:xx pm. code freeze: on. deploying: music. target: real employees. status: live."></div>
 <p style="margin: 0; max-width: 520px; font-size: 16px; line-height: 1.55; color: #E4E7FA">DJ sets inside tech offices. Friday, after work.<br>New music, pushed live to real employees.</p>
 <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px">
 <a href="#host" class="c9">Host a set at your office</a>
@@ -128,18 +120,17 @@ button,input{font-family:inherit}
 </div>
 <script>
 (function () {
-  var lap = document.getElementById("lap"), scr = document.getElementById("lapscreen");
+  var lap = document.getElementById("lap");
   if (!lap) return;
-  var N = 12, queued = false;
+  var N = 12, queued = false, blink = 0, p = 0;
+  function show(f) { lap.style.backgroundPosition = (f / (N - 1) * 100) + "% 0"; }
   function update() {
     queued = false;
-    var p = Math.max(0, Math.min(1, window.scrollY / (window.innerHeight * 0.5)));
-    var f = p <= 0 ? 0 : 1 + Math.ceil(p * 10);
-    lap.style.backgroundPosition = (f / (N - 1) * 100) + "% 0";
-    scr.style.visibility = f === 0 ? "visible" : "hidden";
+    p = Math.max(0, Math.min(1, window.scrollY / (window.innerHeight * 0.5)));
+    show(p <= 0 ? blink : 1 + Math.ceil(p * 10));
   }
   window.addEventListener("scroll", function () { if (!queued) { queued = true; window.requestAnimationFrame(update); } }, { passive: true });
-  window.addEventListener("resize", update);
+  window.setInterval(function () { blink = 1 - blink; if (p <= 0) show(blink); }, 550);
   update();
 })();
 document.getElementById("request").addEventListener("click", function () {
