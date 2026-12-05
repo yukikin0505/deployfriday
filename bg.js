@@ -117,6 +117,8 @@
       for (var i = 0; i < lines.length; i++) {
         var l = lines[i];
         var m = Math.floor(l.morphed), typed = Math.floor(l.typed);
+        var edge = Math.max(0, Math.min(1, (l.y - 64) / 70));
+        if (edge <= 0) continue;
         for (var c = 0; c < l.len; c++) {
           var ch, a;
           if (c < m) { ch = l.music.charAt(c); a = 0.5; }
@@ -124,11 +126,11 @@
           else if (c < typed) { ch = l.code.charAt(c); a = 0.2; }
           else { continue; }
           if (!ch || ch === ' ') continue;
-          ctx.fillStyle = 'rgba(255,255,255,' + (a * l.alpha).toFixed(3) + ')';
+          ctx.fillStyle = 'rgba(255,255,255,' + (a * l.alpha * edge).toFixed(3) + ')';
           ctx.fillText(ch, l.x + c * cw, l.y);
         }
         if (l.phase === 'type') {
-          ctx.fillStyle = 'rgba(255,255,255,0.35)';
+          ctx.fillStyle = 'rgba(255,255,255,' + (0.35 * edge).toFixed(3) + ')';
           ctx.fillRect(l.x + typed * cw, l.y + 1, cw * 0.6, 13);
         }
       }
