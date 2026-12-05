@@ -1,7 +1,7 @@
 (function () {
   var host = document.getElementById('scene');
   if (!host) return;
-  var cv = host.querySelector('canvas'), stage = cv.parentNode, ctx = cv.getContext('2d');
+  var cv = document.getElementById('djcanvas'), stage = cv.parentNode, ctx = cv.getContext('2d');
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var DJ = { cw: 142, ch: 66, steps: 9, rot: 16 }, img = new Image(), ready = false;
   var W = 0, H = 0, dpr = 1, S0 = 1, S1 = 2, queued = false;
