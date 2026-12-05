@@ -128,6 +128,11 @@ button,input{font-family:inherit}
   if (!intro || !hero || !lap || !first || !second) return;
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var header = intro.querySelector("header");
+  if (!window.location.hash) {
+    try { if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual"; } catch (e) {}
+    window.scrollTo(0, 0);
+    window.addEventListener("pageshow", function () { if (!window.location.hash) window.scrollTo(0, 0); });
+  }
   var SYM = "#$%&@*/<>{}[]=+;!?_~^", N = 20;
   var G = { cw: 181, ch: 161, sx: 26.00, sy: 22.77, sw: 120.00, sh: 58.33 };
   function split(node) {
