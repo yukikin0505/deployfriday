@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://deployfriday.live/about.html">
 <meta property="og:image" content="https://deployfriday.live/share.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="site.css?v=31">
+<link rel="stylesheet" href="site.css?v=32">
 <style>
 body{margin:0;background:#F3F3EE;color:#0B0B12;font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
 a{color:inherit}a:hover{opacity:.8}
@@ -23,7 +23,7 @@ button,input{font-family:inherit}
 <body>
 <div class="c0">
 
-<header class="c1">
+<header class="c1 bar">
 <div class="c2">
 <nav class="c3">
 <a href="index.html" aria-label="Deploy Friday home" class="mark"><svg viewBox="0 0 8 18" width="16" height="36" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true" style="display: block"><path d="M2 0h4v1h-4zM1 1h6v1h-6zM0 2h8v1h-8zM0 3h3v1h-3zM5 3h3v1h-3zM0 4h3v1h-3zM5 4h3v1h-3zM0 5h8v1h-8zM1 6h6v1h-6zM2 7h4v1h-4zM1 10h6v1h-6zM1 11h6v1h-6zM1 12h6v1h-6zM1 13h6v1h-6zM3 14h4v1h-4zM3 15h3v1h-3zM1 16h4v1h-4zM1 17h2v1h-2z"/></svg></a>
@@ -36,15 +36,16 @@ button,input{font-family:inherit}
 </div>
 </nav>
 
-<div style="display: flex; flex-direction: column; gap: 28px; padding: 64px var(--hero) 88px">
-<span style="font-size: 13px">&gt; about</span>
-<h1 style="margin: 0; max-width: 1040px; font-weight: 600; font-size: clamp(32px, 4.4vw, 60px); line-height: 1.06; letter-spacing: -0.03em; text-wrap: balance">A creative collective that archives office spaces.</h1>
-<p style="margin: 0; max-width: 520px; font-size: 16px; line-height: 1.55; color: #E4E7FA">We put DJs in the places where tech gets built, on the one evening nobody is supposed to ship anything.</p>
-</div>
 </div>
 </header>
 
-<section class="whys" data-bits="semi:94:96 trail:91.5:330 slash:3.5:470 prompt:95:560">
+<div class="hero">
+<span>&gt; about</span>
+<h1>A creative collective that archives office spaces.</h1>
+<p>We put DJs in the places where tech gets built, on the one evening nobody is supposed to ship anything.</p>
+</div>
+
+<section class="whys first" data-bits="semi:94:96 trail:91.5:330 slash:3.5:470 prompt:95:560">
 <div class="why">
 <h2 class="c11">Why we exist</h2>
 <div>
@@ -74,7 +75,7 @@ button,input{font-family:inherit}
 </section>
 
 <section class="c1">
-<div style="padding: 96px var(--in); box-sizing: border-box">
+<div style="padding: var(--v) var(--in); box-sizing: border-box">
 <p id="rule" style="margin: 0; max-width: 860px; font-weight: 600; font-size: clamp(20px, 2.4vw, 30px); line-height: 1.35; letter-spacing: -0.02em; text-wrap: pretty">There's an unwritten rule in tech: never push new code to real users on a Friday. We push new music to real employees instead.</p>
 </div>
 </section>
@@ -130,9 +131,12 @@ button,input{font-family:inherit}
 </div>
 </section>
 
-<section class="ink" data-bits="brace:88:84:wht trail:93:150:lil note:95:330:wht">
+<section class="ink" data-bits="trail:94:96:lil note:95:300:wht brace:3:250:lil">
 <div class="c10">
-<h2 class="c11">Connect with us</h2>
+<div class="chead">
+<h2 class="c11">Artists, brands, creatives, organizations.</h2>
+<a href="contact.html" class="c9">Connect with us</a>
+</div>
 <div class="links4">
 <a href="contact.html#artists">
 <code>connect(<b>"artists"</b>);</code>
@@ -155,7 +159,7 @@ button,input{font-family:inherit}
 </section>
 
 <section class="c1">
-<div style="padding: 72px var(--in); box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px">
+<div style="padding: 64px var(--in); box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px">
 <h2 style="margin: 0; max-width: 720px; font-weight: 600; font-size: clamp(22px, 2.6vw, 32px); line-height: 1.2; letter-spacing: -0.02em; text-wrap: balance">Want a deploy at your office?</h2>
 <a href="deploy.html#host" class="c9">Host a set</a>
 </div>
@@ -184,7 +188,7 @@ button,input{font-family:inherit}
 
 </div>
 <script src="scene.js?v=9" defer></script>
-<script src="bg.js?v=11" defer></script>
+<script src="bg.js?v=12" defer></script>
 <script src="type.js?v=2" defer></script>
 <script src="rule.js?v=1" defer></script>
 <script src="bits.js?v=1" defer></script>

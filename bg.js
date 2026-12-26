@@ -45,6 +45,7 @@
     host.insertBefore(canvas, host.firstChild);
     var ctx = canvas.getContext('2d');
     var corner = !!host.querySelector('.corner'); /* keep the code clear of the contact lines */
+    var light = host.classList.contains('hero'), INK = light ? 'rgba(11,36,196,' : 'rgba(255,255,255,', dim = light ? 0.75 : 1; /* blue code on the light pages */
     var w = 0, h = 0, cw = 8, lines = [], running = false, raf = 0, last = 0, onScreen = true;
 
     function size() {
@@ -118,8 +119,9 @@
       for (var i = 0; i < lines.length; i++) {
         var l = lines[i];
         var m = Math.floor(l.morphed), typed = Math.floor(l.typed);
-        var edge = Math.max(0, Math.min(1, (l.y - 64) / 70));
+        var edge = Math.max(0, Math.min(1, light ? l.y / 30 : (l.y - 64) / 70));
         if (corner) edge *= Math.max(0, Math.min(1, (h - 110 - l.y) / 60));
+        if (light) edge *= Math.max(0, Math.min(1, (h - 20 - l.y) / 30));
         if (edge <= 0) continue;
         for (var c = 0; c < l.len; c++) {
           var ch, a;
@@ -128,11 +130,11 @@
           else if (c < typed) { ch = l.code.charAt(c); a = 0.2; }
           else { continue; }
           if (!ch || ch === ' ') continue;
-          ctx.fillStyle = 'rgba(255,255,255,' + (a * l.alpha * edge).toFixed(3) + ')';
+          ctx.fillStyle = INK + (dim * a * l.alpha * edge).toFixed(3) + ')';
           ctx.fillText(ch, l.x + c * cw, l.y);
         }
         if (l.phase === 'type') {
-          ctx.fillStyle = 'rgba(255,255,255,' + (0.35 * edge).toFixed(3) + ')';
+          ctx.fillStyle = INK + (dim * 0.35 * edge).toFixed(3) + ')';
           ctx.fillRect(l.x + typed * cw, l.y + 1, cw * 0.6, 13);
         }
       }
@@ -163,7 +165,7 @@
   }
 
   function init() {
-    var hosts = document.querySelectorAll('.c1');
+    var hosts = document.querySelectorAll('.c1:not(.bar), .hero:not(.btop)');
     for (var i = 0; i < hosts.length; i++) Field(hosts[i]);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
