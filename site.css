@@ -214,7 +214,8 @@ a, button, label, [role="button"]{cursor: url(pointer.png) 10 0, pointer}
 #mix{pointer-events: auto; min-height: 34px; margin: 0 3px; padding: 0 12px; border: 0; background: #0B24C4; color: #FFFFFF; font: inherit; font-weight: 600; box-shadow: 3px 0 0 #0B24C4, -3px 0 0 #0B24C4, 0 3px 0 #0B24C4, 0 -3px 0 #0B24C4, 3px 3px 0 #07177F, -3px 3px 0 #07177F, 0 6px 0 #07177F}
 #mix:active{transform: translateY(3px); box-shadow: 3px 0 0 #0B24C4, -3px 0 0 #0B24C4, 0 3px 0 #0B24C4, 0 -3px 0 #0B24C4}
 @media (max-width: 760px){#board{min-height: 860px}.btop{padding-bottom: 18px}.btop p{font-size: 12px}}
-@media (max-width: 380px){.c6{gap: 9px}.c6 a{font-size: 12px}}
+@media (max-width: 600px){.c6{gap: 9px; flex-wrap: nowrap}.c6 a{font-size: 12px}.c8{padding: 8px 7px}.mark{padding-right: 0}.c3{flex-wrap: nowrap}}
+@media (max-width: 385px){.c6{gap: 7px}.c6 a{font-size: 11.5px}.c8{padding: 8px 6px}}
 @media (prefers-reduced-motion: reduce){.fl, .bit{transition: none}.c9::after, #lb .next, .pop > .st{animation: none !important}}
 /* light pages: slim blue bar on top, blue titles */
 .bar .c3{padding: 12px 0}
