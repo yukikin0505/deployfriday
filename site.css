@@ -224,7 +224,7 @@ a, button, label, [role="button"]{cursor: url(pointer.png) 10 0, pointer}
 .mt > span{display: block}.mt .c16{display: flex}
 @media (max-width: 760px){.mt{display: none}}
 .vh{position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%)}
-.note{position: absolute; left: var(--side); top: 24px; z-index: 5; margin: 0 0 0 -8px; padding: 4px 8px; background: #DBDBD5; color: #0B24C4; font-size: 14px; pointer-events: none}
+.note{line-height: 1.7; position: absolute; left: var(--side); top: 24px; z-index: 5; margin: 0 0 0 -8px; padding: 4px 8px; background: #DBDBD5; color: #0B24C4; font-size: 14px; pointer-events: none}
 @media (max-width: 600px){.note{top: 16px; font-size: 12px}}
 /* contact: label and title start where they do on every other page */
 .one .talk{align-items: flex-start; padding-top: 64px}
