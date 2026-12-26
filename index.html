@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://deployfriday.live/">
 <meta property="og:image" content="https://deployfriday.live/share.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="site.css?v=21">
+<link rel="stylesheet" href="site.css?v=22">
 <style>
 html,.c0{background:#0B24C4}
 body{margin:0;background:#0B24C4;color:#0B0B12;font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
@@ -99,7 +99,7 @@ button,input{font-family:inherit}
     if (i > 0) spans[i - 1].classList.toggle("cur", i === spans.length);
     if (i >= spans.length) { done = true; return; }
     spans[i].style.visibility = "visible"; spans[i].classList.add("cur");
-    window.setTimeout(function () { type(i + 1); }, 35 + Math.random() * 55);
+    window.setTimeout(function () { type(i + 1); }, 16 + Math.random() * 26);
   }
   function glitch() {
     for (var k = 1 + Math.floor(Math.random() * 2); done && k > 0; k--) (function (s) {
@@ -110,8 +110,8 @@ button,input{font-family:inherit}
     })(spans[Math.floor(Math.random() * spans.length)]);
     window.setTimeout(glitch, 2200 + Math.random() * 2800);
   }
-  window.setTimeout(function () { go(SHUT); }, 1100);
-  window.setTimeout(function () { type(0); }, 1500);
+  window.setTimeout(function () { go(SHUT); }, 800);
+  window.setTimeout(function () { type(0); }, 1650);
   window.setTimeout(glitch, 2500);
 })();
 </script>
