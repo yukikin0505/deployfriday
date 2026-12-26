@@ -1,8 +1,8 @@
-/* Deploys page: a pixel loading bar that gets to 99% and waits for friday. */
+/* Deploys page: a pixel loading bar, always waiting for friday. */
 (function () {
-  var bar = document.getElementById('lb'), label = document.getElementById('lt'), pc = document.getElementById('lp');
+  var bar = document.getElementById('lb'), pc = document.getElementById('lp');
   if (!bar) return;
-  var N = 0, cells = [], at = 0, no = 1;
+  var N = 0, cells = [], at = 0;
   function build() {
     var n = Math.max(12, Math.floor((bar.clientWidth + 4) / 18));
     if (n === N) return;
@@ -21,8 +21,7 @@
   (function step() {
     var wait = 90 + Math.random() * 260;
     if (at >= 99) {
-      label.textContent = 'waiting for friday'; wait = 4200;
-      window.setTimeout(function () { at = 0; no = no % 6 + 1; label.textContent = 'loading deploy_00' + no; paint(); step(); }, wait);
+      window.setTimeout(function () { at = 0; paint(); step(); }, 4200);
       return;
     }
     at = Math.min(99, at + 1 + Math.floor(Math.random() * 7)); paint();

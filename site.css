@@ -2,7 +2,7 @@
 .c0{width: 100%; background: #F3F3EE}
 .c1{background: #0B24C4; color: #FFFFFF}
 .c2{padding: 0 var(--side); box-sizing: border-box}
-.c3{display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0; font-size: 13px}
+.c3{display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; font-size: 13px}
 .c4{display: inline-flex; align-items: baseline}
 .c5{display: inline-block; width: 0.54em; height: 0.54em; border-radius: 50%; background: currentColor; margin: 0 calc((1ch - 0.56em) / 2)}
 .c6{display: flex; flex-wrap: wrap; align-items: center; gap: 28px}
@@ -193,7 +193,6 @@ a, button, label, [role="button"]{cursor: url(pointer.png) 10 0, pointer}
 @media (max-width: 385px){.c6{gap: 7px}.c6 a{font-size: 11.5px}.c8{padding: 8px 6px}}
 @media (prefers-reduced-motion: reduce){.fl, .bit{transition: none}.c9::after, #lb .next, .pop > img{animation: none !important}}
 /* light pages: slim blue bar on top, blue titles */
-.bar .c3{padding: 12px 0}
 .hero{position: relative; padding: 64px var(--in) 24px; box-sizing: border-box; overflow: hidden; color: #0B24C4}
 .hero > *{position: relative; z-index: 1; display: block; margin: 0}
 .hero > canvas{position: absolute !important; z-index: 0 !important}
@@ -227,3 +226,9 @@ a, button, label, [role="button"]{cursor: url(pointer.png) 10 0, pointer}
 .vh{position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%)}
 .note{position: absolute; left: var(--side); top: 24px; z-index: 5; margin: 0 0 0 -8px; padding: 4px 8px; background: #DBDBD5; color: #0B24C4; font-size: 14px; pointer-events: none}
 @media (max-width: 600px){.note{top: 16px; font-size: 12px}}
+/* contact: label and title start where they do on every other page */
+.one .talk{align-items: flex-start; padding-top: 64px}
+.one .say{gap: 20px}.one .say > span{line-height: 1.4; margin-bottom: -4px}
+@media (min-width: 761px) and (max-height: 720px){.one #talk textarea{height: 52px}.one #talk input, .one #talk select, .one #talk textarea{margin-bottom: 10px}.one #talk button{height: 44px}}
+@media (max-width: 760px){.one .talk{justify-content: flex-start; padding-top: clamp(8px, 6vh, 40px)}.one .say{gap: 12px}}
+@media (max-width: 760px) and (min-height: 621px) and (max-height: 700px){.one #talk textarea{height: 60px}}
