@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://deployfriday.live/about.html">
 <meta property="og:image" content="https://deployfriday.live/share.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="site.css?v=24">
+<link rel="stylesheet" href="site.css?v=25">
 <style>
 body{margin:0;background:#F3F3EE;color:#0B0B12;font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
 a{color:inherit}a:hover{opacity:.8}
@@ -43,73 +43,68 @@ button,input{font-family:inherit}
 </div>
 </header>
 
-<section style="padding: 88px var(--in); box-sizing: border-box; display: flex; flex-direction: column; gap: 56px">
-<div style="display: flex; flex-wrap: wrap; gap: 32px 64px">
-<h2 style="flex: 1 1 320px; min-width: 0; margin: 0; font-weight: 600; font-size: clamp(24px, 2.8vw, 36px); letter-spacing: -0.02em">Why we exist</h2>
-<div style="flex: 2 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 22px; font-size: 15px; line-height: 1.65; color: #33333D">
-<p style="margin: 0">Everything is digital now. We can reach anyone in seconds, and everything is fast, optimized and convenient. Somewhere in that, we lost what it feels like to be fully present with the people around us.</p>
-<p style="margin: 0">Deploy Friday exists to make that space again. We bring live music into places where people work, at the end of the week, so a team can close their laptops and be in the same room for an hour.</p>
-<p style="margin: 0">It isn't about escaping technology. It's about getting back to something more basic and more real.</p>
+<section class="whys">
+<div class="why">
+<h2 class="c11">Why we exist</h2>
+<p>Everything is fast, optimized and online. We bring live music to where people work, so a team can close their laptops and be in the same room for an hour.</p>
 </div>
+<div class="why">
+<h2 class="c11">Why Friday</h2>
+<p>Software has an unwritten rule: never deploy on a Friday. We do it anyway, with music instead of code.</p>
 </div>
+<div class="why">
+<h2 class="c11">Ethos</h2>
+<p>Good music and good people. We keep it small, in person and unpolished. The room matters more than the footage.</p>
+</div>
+</section>
 
-<div style="display: flex; flex-wrap: wrap; gap: 32px 64px">
-<h2 style="flex: 1 1 320px; min-width: 0; margin: 0; font-weight: 600; font-size: clamp(24px, 2.8vw, 36px); letter-spacing: -0.02em">Why Friday</h2>
-<div style="flex: 2 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 22px; font-size: 15px; line-height: 1.65; color: #33333D">
-<p style="margin: 0">Software has an unwritten rule: never deploy on a Friday. Push new code to real users at the end of the week and you spend the weekend dealing with it.</p>
-<p style="margin: 0">We do the reckless thing anyway, with music instead of code. Every Friday after work, a curated DJ plays one hour inside a tech office in San Francisco, for the people who work there.</p>
-<p style="margin: 0">Each set is filmed and published in full, so the office is kept exactly as it looked that night. After a long week, it's a reason to close the laptop and reconnect.</p>
-</div>
-</div>
-
-<div style="display: flex; flex-wrap: wrap; gap: 32px 64px">
-<h2 style="flex: 1 1 320px; min-width: 0; margin: 0; font-weight: 600; font-size: clamp(24px, 2.8vw, 36px); letter-spacing: -0.02em">Ethos</h2>
-<div style="flex: 2 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 22px; font-size: 15px; line-height: 1.65; color: #33333D">
-<p style="margin: 0">We believe a good night comes down to two things: good music and good people. We keep it small, in person and unpolished, and the camera is only there to capture what happens, never to run it.</p>
-<p style="margin: 0">We choose presence over performance, so the room matters more than the footage. And we do the thing you're not supposed to do on a Friday on purpose, because the best connections tend to come from the unplanned hour at the end of the week, not the scheduled meeting.</p>
-</div>
-</div>
-
-<div class="c12">
-<div class="c33">
+<div class="cut" aria-hidden="true"><span>/* ================================================================================================================================================================</span><b>rules</b><span class="r">================================================================================================================================================================ */</span></div>
+<section class="c10">
+<div class="facts">
+<div class="fact">
+<div class="bub"><code>if (!employee) return;</code></div>
 <h3 class="c34">Employees only</h3>
-<p class="c25">No guest list and no tickets. The crowd is the company.</p>
+<p class="c25">No guest list, no tickets.</p>
 </div>
-<div class="c33">
+<div class="fact">
+<div class="bub"><code>sleep(3600); // one set</code></div>
 <h3 class="c34">One DJ, one hour</h3>
-<p class="c25">A single curated artist per office, dressed for a day at work.</p>
+<p class="c25">Dressed for a day at work.</p>
 </div>
-<div class="c33">
+<div class="fact">
+<div class="bub"><code>git commit -m "the set"</code></div>
 <h3 class="c34">Archived in full</h3>
-<p class="c25">The whole set goes on YouTube, with clips and interviews on Instagram.</p>
+<p class="c25">Full set on YouTube, clips on Instagram.</p>
 </div>
 </div>
 </section>
 
-<section style="background: #FFFFFF; border-top: 1px solid #0B0B12; border-bottom: 1px solid #0B0B12">
-<div class="c10">
+<div class="cut" aria-hidden="true"><span>/* ================================================================================================================================================================</span><b>values</b><span class="r">================================================================================================================================================================ */</span></div>
+<section class="c10" style="background: #FFFFFF">
 <h2 class="c11">Core values</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 28px">
-<div class="c33">
+<div class="vals">
+<div class="val">
+<div class="tile"><svg viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 1h4v1h-4zM2 2h4v1h-4zM10 2h4v1h-4zM2 3h4v1h-4zM10 3h4v1h-4zM10 4h4v1h-4zM1 5h6v1h-6zM0 6h8v1h-8zM9 6h6v1h-6zM0 7h16v1h-16zM0 8h8v1h-8zM9 8h7v1h-7zM0 9h8v1h-8zM9 9h7v1h-7zM0 11h16v1h-16zM0 12h16v1h-16zM2 13h2v1h-2zM12 13h2v1h-2zM2 14h2v1h-2zM12 14h2v1h-2zM2 15h2v1h-2zM12 15h2v1h-2z"/></svg></div>
 <h3 class="c34">A place to meet</h3>
-<p class="c25">Tech can be a lonely industry. Every set is, first of all, a reason for colleagues to be in the same room with nothing to ship.</p>
+<p class="c25">Colleagues, one room, nothing to ship.</p>
 </div>
-<div class="c33">
+<div class="val">
+<div class="tile"><svg viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 1h12v1h-12zM2 2h1v1h-1zM13 2h1v1h-1zM2 3h1v1h-1zM4 3h2v1h-2zM7 3h3v1h-3zM13 3h1v1h-1zM2 4h1v1h-1zM13 4h1v1h-1zM2 5h1v1h-1zM4 5h4v1h-4zM9 5h2v1h-2zM13 5h1v1h-1zM2 6h1v1h-1zM13 6h1v1h-1zM2 7h1v1h-1zM4 7h2v1h-2zM7 7h4v1h-4zM13 7h1v1h-1zM2 8h1v1h-1zM13 8h1v1h-1zM2 9h12v1h-12zM6 10h4v1h-4zM4 11h8v1h-8zM0 13h16v1h-16zM1 14h2v1h-2zM13 14h2v1h-2zM1 15h2v1h-2zM13 15h2v1h-2z"/></svg></div>
 <h3 class="c34">The office as it is</h3>
-<p class="c25">We don't dress the space up. Desks, whiteboards and kitchens are the set, and the film is a record of how the place really looked that night.</p>
+<p class="c25">Desks and whiteboards are the set.</p>
 </div>
-<div class="c33">
+<div class="val">
+<div class="tile"><svg viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 0h6v1h-6zM3 1h10v1h-10zM2 2h4v1h-4zM9 2h5v1h-5zM1 3h3v1h-3zM6 3h8v1h-8zM1 4h2v1h-2zM4 4h11v1h-11zM0 5h3v1h-3zM4 5h3v1h-3zM9 5h7v1h-7zM0 6h2v1h-2zM3 6h3v1h-3zM10 6h6v1h-6zM0 7h2v1h-2zM3 7h2v1h-2zM7 7h2v1h-2zM11 7h5v1h-5zM0 8h5v1h-5zM7 8h2v1h-2zM11 8h2v1h-2zM14 8h2v1h-2zM0 9h6v1h-6zM10 9h3v1h-3zM14 9h2v1h-2zM0 10h7v1h-7zM9 10h3v1h-3zM13 10h3v1h-3zM1 11h11v1h-11zM13 11h2v1h-2zM2 12h8v1h-8zM12 12h3v1h-3zM2 13h5v1h-5zM10 13h4v1h-4zM3 14h10v1h-10zM5 15h6v1h-6z"/></svg></div>
 <h3 class="c34">New music, new rooms</h3>
-<p class="c25">We work with DJs as partners and give their music an audience it wouldn't otherwise reach.</p>
+<p class="c25">DJs play to people they would never reach.</p>
 </div>
-<div class="c33">
+<div class="val">
+<div class="tile"><svg viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 1h3v1h-3zM10 1h3v1h-3zM2 2h2v1h-2zM5 2h2v1h-2zM9 2h2v1h-2zM12 2h2v1h-2zM2 3h2v1h-2zM6 3h4v1h-4zM12 3h2v1h-2zM3 4h10v1h-10zM1 6h6v1h-6zM9 6h6v1h-6zM1 7h6v1h-6zM9 7h6v1h-6zM1 8h6v1h-6zM9 8h6v1h-6zM2 10h5v1h-5zM9 10h5v1h-5zM2 11h5v1h-5zM9 11h5v1h-5zM2 12h5v1h-5zM9 12h5v1h-5zM2 13h5v1h-5zM9 13h5v1h-5zM2 14h5v1h-5zM9 14h5v1h-5z"/></svg></div>
 <h3 class="c34">Everyone leaves with something</h3>
-<p class="c25">Employees get the evening, the company gets seen, and the artists and brands we partner with get a room full of new people.</p>
-</div>
+<p class="c25">A night, an audience, a film.</p>
 </div>
 </div>
 </section>
-
 
 <section class="c1">
 <div style="padding: 72px var(--in); box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px">
@@ -120,7 +115,7 @@ button,input{font-family:inherit}
 
 <footer class="foot">
 <div class="row">
-<a href="index.html" aria-label="Deploy Friday home" class="mark"><svg viewBox="0 0 8 18" width="16" height="36" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true" style="display: block"><path d="M2 0h4v1h-4zM1 1h6v1h-6zM0 2h8v1h-8zM0 3h3v1h-3zM5 3h3v1h-3zM0 4h3v1h-3zM5 4h3v1h-3zM0 5h8v1h-8zM1 6h6v1h-6zM2 7h4v1h-4zM1 10h6v1h-6zM1 11h6v1h-6zM1 12h6v1h-6zM1 13h6v1h-6zM3 14h4v1h-4zM3 15h3v1h-3zM1 16h4v1h-4zM1 17h2v1h-2z"/></svg></a>
+<a href="index.html" aria-label="Deploy Friday home" class="flogo"><span>&gt;deploy //</span><span class="c16"><i class="c5"></i>friday();</span></a>
 <div class="links">
 <a href="mailto:deployfridays@gmail.com">email</a>
 <a href="https://www.instagram.com/deploy.friday_/" target="_blank" rel="noopener">instagram</a>
