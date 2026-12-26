@@ -137,12 +137,7 @@ a, button, label, [role="button"]{cursor: url(pointer.png) 10 0, pointer}
 .links4 b{color: #FFFFFF; font-weight: 600}
 .links4 a:hover b{text-decoration: underline; text-underline-offset: 6px}
 .links4 p{margin: 0; max-width: 440px; font-size: 15px; line-height: 1.55; color: #B9BCCB}
-.info{padding: 72px var(--in) 40px; box-sizing: border-box}
-.code{font-size: 17px; line-height: 1.8; color: #B9BCCB}
-.code i{display: inline-block; width: 4ch; font-style: normal; color: #6E7182}
-.code em{font-style: normal; color: #8FA0FF}
-.code b{color: #FFFFFF; font-weight: 400}
-@media (max-width: 760px){.links4{grid-template-columns: minmax(0, 1fr); gap: 32px}.code{font-size: 13px}.code i{width: 3ch}.info{padding-top: 56px}.flogo{font-size: 24px}}
+@media (max-width: 760px){.links4{grid-template-columns: minmax(0, 1fr); gap: 32px}.flogo{font-size: 24px}}
 /* pixel buttons: stepped corners, a key that presses down, a cursor that blinks */
 .c9, #talk button{--k: #FFFFFF; --t: #0B24C4; --d: #8FA0FF; position: relative; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 44px; margin: 0 4px 8px; padding: 0 16px; border: 0; border-radius: 0; background: var(--k); color: var(--t) !important; font: inherit; font-weight: 600; font-size: 14px; text-decoration: none; white-space: nowrap; opacity: 1 !important; box-shadow: 4px 0 0 var(--k), -4px 0 0 var(--k), 0 4px 0 var(--k), 0 -4px 0 var(--k), 4px 4px 0 var(--d), -4px 4px 0 var(--d), 0 8px 0 var(--d)}
 .c9::before, #talk button::before{content: ">"; margin-right: 1ch}
@@ -224,8 +219,6 @@ a, button, label, [role="button"]{cursor: url(pointer.png) 10 0, pointer}
 .mt > span{display: block}.mt .c16{display: flex}
 @media (max-width: 760px){.mt{display: none}}
 .vh{position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%)}
-.note{line-height: 1.7; position: absolute; left: var(--side); top: 24px; z-index: 5; margin: 0 0 0 -8px; padding: 4px 8px; background: #DBDBD5; color: #0B24C4; font-size: 14px; pointer-events: none}
-@media (max-width: 600px){.note{top: 16px; font-size: 12px}}
 /* contact: label and title start where they do on every other page */
 .one .talk{align-items: flex-start; padding-top: 64px}
 .one .say{gap: 20px}.one .say > span{line-height: 1.4; margin-bottom: -4px}
@@ -235,3 +228,31 @@ a, button, label, [role="button"]{cursor: url(pointer.png) 10 0, pointer}
 /* contact: content centered on the whole screen (the bottom padding balances the 68px menu) */
 .one .talk{align-items: center; padding: 0 var(--hero) 68px}
 @media (max-width: 760px){.one .talk{align-items: stretch; justify-content: center; padding: 0 0 68px}}
+/* slim bands: footer and "want a deploy" share one height */
+:root{--band: 104px}
+.foot{padding: 0 var(--side)}
+.foot .row{min-height: var(--band); align-items: center; gap: 24px}
+.flogo{padding: 0}
+.links{flex-direction: row; align-items: center; gap: 28px}
+.links a, .links a:last-child{padding: 10px 0}
+.band{min-height: var(--band); padding: 0 var(--in); box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 24px}
+.band h2{margin: 0; font-weight: 600; font-size: clamp(20px, 2.4vw, 30px); line-height: 1.2; letter-spacing: -0.02em}
+.band .c9{flex: none; margin: 0 4px}
+@media (max-width: 600px){:root{--band: 88px}.flogo{font-size: 20px}.links{gap: 13px; font-size: 12px}.band{gap: 14px}.band h2{font-size: 17px}.band .c9{padding: 0 8px; font-size: 13px}.band .c9::after{display: none}}
+/* shop: embossed label tape */
+.tape{position: absolute; left: var(--side); top: 28px; z-index: 5; display: flex; flex-direction: column; align-items: flex-start; pointer-events: none}
+.tape p{margin: 0; padding: 7px 15px 8px; background: linear-gradient(#2A44DE 0, #0F2AD0 14%, #0B24C4 55%, #091DA2 100%); color: #FFFFFF; font-weight: 600; font-size: 14px; line-height: 1.2; letter-spacing: 0.09em; white-space: nowrap; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35), 0 -1px 1px rgba(3, 10, 70, 0.7), 0 0 3px rgba(255, 255, 255, 0.35); box-shadow: 0 1px 1px rgba(11, 11, 18, 0.45), 0 3px 5px rgba(11, 11, 18, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25); transform: rotate(-0.8deg)}
+.tape p + p{margin: 7px 0 0 26px; padding: 5px 13px 6px; background: linear-gradient(#3A3A44 0, #1C1C22 16%, #101015 60%, #08080C 100%); font-size: 12px; transform: rotate(0.6deg)}
+@media (max-width: 600px){.tape{top: 16px}.tape p{padding: 5px 9px 6px; font-size: 11.5px; letter-spacing: 0.05em}.tape p + p{margin: 5px 0 0 14px; padding: 4px 9px 5px; font-size: 11px}}
+/* about: the friday log */
+.lhead{display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 32px}
+.lhead p{margin: 0}
+.term{margin: 4px; background: #0B0B12; color: #FFFFFF; box-shadow: 4px 0 0 #0B0B12, -4px 0 0 #0B0B12, 0 4px 0 #0B0B12, 0 -4px 0 #0B0B12}
+.tbar{display: flex; justify-content: space-between; padding: 10px 24px 12px; background: #0B24C4; font-size: 13px; box-shadow: 4px 0 0 #0B24C4, -4px 0 0 #0B24C4, 0 -4px 0 #0B24C4}
+.tbar span + span{color: #B9C4FF}
+.term ol{margin: 0; padding: 28px 24px 30px; list-style: none; display: flex; flex-direction: column; gap: 14px; font-size: 17px; line-height: 1.45}
+.term li{display: flex; gap: 24px}
+.term li b{flex: none; width: 7ch; font-weight: 400; color: #8FA0FF}
+.term .last{margin-top: 12px; font-weight: 600}
+.wait li{opacity: 0}.wait li.on{opacity: 1}
+@media (max-width: 600px){.term ol{padding: 22px 14px 24px; font-size: 14px; gap: 12px}.term li{gap: 12px}.tbar{padding: 9px 14px 11px; font-size: 12px}}

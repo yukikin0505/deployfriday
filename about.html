@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://deployfriday.live/about.html">
 <meta property="og:image" content="https://deployfriday.live/share.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="site.css?v=40">
+<link rel="stylesheet" href="site.css?v=41">
 <style>
 body{margin:0;background:#F3F3EE;color:#0B0B12;font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
 a{color:inherit}a:hover{opacity:.8}
@@ -46,7 +46,29 @@ button,input{font-family:inherit}
 <p>We put DJs in the places where tech gets built, on the one evening nobody is supposed to ship anything.</p>
 </div>
 
-<section class="whys first" data-bits="semi:94:96 trail:91.5:330 slash:3.5:470 prompt:95:560">
+<section class="c10 first" id="what" data-bits="note:94:60 trail:91:150 brace:3:250">
+<h2 class="c11">What is a deploy</h2>
+<div class="facts">
+<div class="fact">
+<div class="bub"><code>git push origin friday</code></div>
+<h3 class="c24">In software</h3>
+<p class="c25">A deploy is the moment new code goes live. For weeks it only ran on your laptop. Now real people are using it, and there is no quiet way to take it back.</p>
+</div>
+<div class="fact">
+<div class="bub"><code>deploy(music);</code></div>
+<h3 class="c24">On a Friday, with us</h3>
+<p class="c25">A deploy is the moment new music goes live. One DJ, one hour, between your desks, in front of real employees who were writing code a few minutes ago.</p>
+</div>
+<div class="fact">
+<div class="bub"><code>git log --all</code></div>
+<h3 class="c24">After</h3>
+<p class="c25">Every deploy gets a number and a film. Put together, they become an archive of offices: who was there, what it looked like, what was playing.</p>
+</div>
+</div>
+</section>
+
+<div class="cut" aria-hidden="true"><span>/* ================================================================================================================================================================================================================================================================================================================================================================================================================</span>*/</div>
+<section class="whys" data-bits="semi:94:96 trail:91.5:330 slash:3.5:470 prompt:95:560">
 <div class="why">
 <h2 class="c11">Why we exist</h2>
 <div>
@@ -81,27 +103,22 @@ button,input{font-family:inherit}
 </div>
 </section>
 
-<section class="c10" id="how" data-bits="note:94:80 trail:89:112 brace:3:300">
-<h2 class="c11">How a deploy works</h2>
-<div class="facts">
-<div class="fact">
-<div class="bub"><code>if (!employee) return;</code></div>
-<span class="c23">01</span>
-<h3 class="c24">You open the office</h3>
-<p class="c25">Friday, after work, for your own people only. The space stays as it is: desks, kitchen, factory floor.</p>
+<section class="c10" id="log" data-bits="slash:94:90 semi:3.5:220">
+<div class="lhead">
+<h2 class="c11">One Friday, start to finish</h2>
+<p class="c25">The night we have in mind every time we plan one.</p>
 </div>
-<div class="fact">
-<div class="bub"><code>sleep(3600); // one set</code></div>
-<span class="c23">02</span>
-<h3 class="c24">We bring the DJ</h3>
-<p class="c25">A curated artist plays one hour, dressed for the office. We run the set and film all of it.</p>
-</div>
-<div class="fact">
-<div class="bub"><code>git commit -m "the set"</code></div>
-<span class="c23">03</span>
-<h3 class="c24">The set ships</h3>
-<p class="c25">The full set goes up on YouTube with clips on Instagram. Your company gets free music &amp; advertising.</p>
-</div>
+<div class="term">
+<div class="tbar"><span>friday.log</span><span>expected output</span></div>
+<ol>
+<li><b>17:20</b><span>last commit of the week. nobody touches main now</span></li>
+<li><b>17:45</b><span>a table gets cleared. the decks go where the monitors were</span></li>
+<li><b>18:00</b><span>laptops close. first track</span></li>
+<li><b>18:20</b><span>someone from finance is dancing</span></li>
+<li><b>18:40</b><span>two people who only ever met on slack are talking</span></li>
+<li><b>19:00</b><span>last track. nobody goes home yet</span></li>
+<li class=last><b>monday</b><span>consequences ship</span></li>
+</ol>
 </div>
 </section>
 
@@ -159,16 +176,6 @@ button,input{font-family:inherit}
 </div>
 </section>
 
-<section class="ink info" aria-label="Company information">
-<div class="code">
-<div><i>1</i>const <b>info</b> = {</div>
-<div><i>2</i>&nbsp;&nbsp;<em>company_name</em>: <b>"Deploy Friday"</b>,</div>
-<div><i>3</i>&nbsp;&nbsp;<em>founded</em>: <b>"December 2026"</b>,</div>
-<div><i>4</i>&nbsp;&nbsp;<em>address</em>: <b>"Kingman Hall, UC Berkeley"</b>,</div>
-<div><i>5</i>};</div>
-</div>
-</section>
-
 <footer class="foot">
 <div class="row">
 <a href="index.html" aria-label="Deploy Friday home" class="flogo"><span>&gt;deploy //</span><span class="c16"><i class="c5"></i>friday();</span></a>
@@ -185,6 +192,7 @@ button,input{font-family:inherit}
 <script src="bg.js?v=12" defer></script>
 <script src="type.js?v=4" defer></script>
 <script src="rule.js?v=3" defer></script>
+<script src="log.js?v=1" defer></script>
 <script src="bits.js?v=1" defer></script>
 </body>
 </html>
