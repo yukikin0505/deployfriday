@@ -87,3 +87,13 @@ a, button, label, [role="button"]{cursor: url(pointer.png) 10 0, pointer}
 #talk button:hover{background: #E4E7FA}
 #sent{margin: 14px 0 0; font-size: 13px; line-height: 1.5; color: #C9D0F5}
 @media (max-width: 600px){.talk{padding: 48px 0 72px; gap: 48px}}
+#intro.seq{height: 320vh; height: calc(100svh + 220vh)}
+#intro.seq #pin{position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 0 !important; overflow: hidden}
+#intro.seq .pxlap{visibility: hidden}
+#intro.seq header > div{z-index: 2}
+#intro.seq .late{opacity: 0; visibility: hidden}
+#intro.seq .late.on{opacity: 1; visibility: visible; transition: opacity 0.4s ease 0.5s}
+.hint{display: none}
+#intro.seq .hint{display: block; position: absolute; left: 0; right: 0; bottom: 30px; text-align: center; font-size: 12px; color: #C9D0F5; pointer-events: none}
+@media (max-width: 600px){#intro.seq .hint{bottom: 84px}}
+@media (max-height: 480px){#intro.seq .hint{display: none}}
