@@ -22,9 +22,9 @@
     if (id !== run || i >= spans.length) return;
     if (i > 0) spans[i - 1].classList.remove('cur');
     spans[i].style.visibility = 'visible'; spans[i].classList.add('cur');
-    window.setTimeout(function () { type(i + 1, id); }, 40 + Math.random() * 60);
+    window.setTimeout(function () { type(i + 1, id); }, 18 + Math.random() * 28);
   }
-  function begin() { started = true; run++; var id = run; window.setTimeout(function () { type(0, id); }, 350); }
+  function begin() { started = true; run++; var id = run; window.setTimeout(function () { type(0, id); }, 200); }
   function reset() { run++; started = false; spans.forEach(function (s) { s.style.visibility = 'hidden'; s.classList.remove('cur'); }); }
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (es) {

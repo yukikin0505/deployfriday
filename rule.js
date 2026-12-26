@@ -22,7 +22,7 @@
     if (id !== run || i >= spans.length) return;
     if (i > 0) spans[i - 1].classList.remove("cur");
     spans[i].style.visibility = "visible"; spans[i].classList.add("cur");
-    window.setTimeout(function () { type(i + 1, id); }, 18 + Math.random() * 30);
+    window.setTimeout(function () { type(i + 1, id); }, 10 + Math.random() * 18);
   }
   function reset() {
     run++; started = false;
