@@ -113,14 +113,8 @@
       if (lines.length < target() && Math.random() < dt * 2.2) spawn(false);
     }
 
-    /* homepage only: letters move out of the way of the cursor and light up */
-    var mx = -999, my = -999, tx = -999, ty = -999, REACH = 120;
-    if (corner) {
-      host.addEventListener('pointermove', function (e) { var r = host.getBoundingClientRect(); tx = e.clientX - r.left; ty = e.clientY - r.top; if (mx < -900) { mx = tx; my = ty; } });
-      host.addEventListener('pointerleave', function () { tx = ty = mx = my = -999; });
-    }
     function draw() {
-      mx += (tx - mx) * 0.2; my += (ty - my) * 0.2;
+      var bug = corner && window.deployBug, now = performance.now() / 1000; /* homepage: bug.js eats the code, it types back in */
       ctx.clearRect(0, 0, w, h);
       for (var i = 0; i < lines.length; i++) {
         var l = lines[i];
@@ -135,13 +129,21 @@
           else if (c < typed) { ch = l.code.charAt(c); a = 0.2; }
           else { continue; }
           if (!ch || ch === ' ') continue;
-          var gx = l.x + c * cw, gy = l.y, dx = gx - mx, dy = gy - my, d = Math.sqrt(dx * dx + dy * dy);
-          if (d < REACH) {
-            var f = 1 - d / REACH; f *= f;
-            gx += dx / (d || 1) * f * 46; gy += dy / (d || 1) * f * 46; a = Math.min(1, a + f * 1.6);
+          if (bug) {
+            var ate = l.ate && l.ate[c], bx = l.x + (c + 0.5) * cw - bug.x, by = l.y + 7 - bug.y;
+            if (!ate && bx * bx + by * by < 620) {
+              if (!l.ate) l.ate = {};
+              l.ate[c] = ate = now; bug.crumb(l.x + c * cw, l.y + 7);
+            }
+            if (ate) {
+              var since = now - ate;
+              if (since < 0.28) { ch = GLITCH.charAt(Math.floor(Math.random() * GLITCH.length)); a = 1; }
+              else if (since < 2.6 + c * 0.07) continue;
+              else delete l.ate[c];
+            }
           }
           ctx.fillStyle = 'rgba(255,255,255,' + (a * l.alpha * edge).toFixed(3) + ')';
-          ctx.fillText(ch, gx, gy);
+          ctx.fillText(ch, l.x + c * cw, l.y);
         }
         if (l.phase === 'type') {
           ctx.fillStyle = 'rgba(255,255,255,' + (0.35 * edge).toFixed(3) + ')';

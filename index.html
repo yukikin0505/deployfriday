@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://deployfriday.live/">
 <meta property="og:image" content="https://deployfriday.live/share.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="site.css?v=18">
+<link rel="stylesheet" href="site.css?v=21">
 <style>
 html,.c0{background:#0B24C4}
 body{margin:0;background:#0B24C4;color:#0B0B12;font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
@@ -35,14 +35,19 @@ button,input{font-family:inherit}
 <a href="sets.html" class="c7">sets</a>
 <a href="about.html" class="c7">about</a>
 <a href="team.html" class="c7">team</a>
+<a href="contact.html" class="c7">contact</a>
 <a href="deploy.html" class="c8">deploy</a>
 </div>
 </nav>
 
-<div id="top" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 22px; padding: 8px 0 36px; box-sizing: border-box">
+<div id="top">
 <h1 style="margin: 0; font-weight: 600; font-size: clamp(28px, 3.8vw, 52px); line-height: 1.08; letter-spacing: -0.03em"><span id="title1" aria-label="Never deploy on a Friday.">Never deploy on a Friday.</span> <span id="typed" aria-label="We're deploying anyway.">We're deploying anyway.</span></h1>
-<div id="hint" class="hint" aria-hidden="true">&uarr; scroll &darr;</div>
-<div class="pxlap" id="lap" role="img" aria-label="Retro computer showing: friday, after work. code freeze: on. deploying: music. target: real employees. status: live."></div>
+<button type="button" class="pxlap" id="lap" aria-label="Retro laptop. Press to open or close it."></button>
+<p class="lead">DJ sets inside tech offices. Friday, after work. <br>New music, pushed live to real employees.</p>
+<div class="cta">
+<a href="deploy.html#host" class="c9">Request a deploy</a>
+<a href="sets.html" class="c4 sub">first sets coming soon</a>
+</div>
 </div>
 <div class="corner left" role="img" aria-label="Deploy Friday">
 <div>&gt;deploy //</div>
@@ -61,143 +66,56 @@ button,input{font-family:inherit}
 </div>
 <script>
 (function () {
-  var intro = document.getElementById("intro"), hero = document.getElementById("top"), lap = document.getElementById("lap");
-  var first = document.getElementById("title1"), second = document.getElementById("typed"), hint = document.getElementById("hint");
-  if (!intro || !hero || !lap || !first || !second) return;
-  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var header = intro.querySelector("header");
-  if (!window.location.hash) {
-    try { if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual"; } catch (e) {}
-    window.addEventListener("pageshow", function () { if (!window.location.hash) start(); });
-    window.addEventListener("load", start);
+  /* the laptop closes by itself once, then the title types in. press it to open or close it. */
+  var lap = document.getElementById("lap"), OPEN = 9, SHUT = 19, f = SHUT, goal = SHUT, timer = 0;
+  function show() { lap.style.backgroundPosition = (f / 19 * 100) + "% 0"; }
+  function step() {
+    if (f === goal) { timer = 0; return; }
+    f += f < goal ? 1 : -1; show(); timer = window.setTimeout(step, 85);
   }
-  var SYM = "#$%&@*/<>{}[]=+;!?_~^", N = 20;
-  var G = { cw: 181, ch: 161, sx: 26.00, sy: 22.77, sw: 120.00, sh: 58.33 };
-  function split(node) {
-    var text = node.textContent, out = [];
+  function go(to) { goal = to; if (!timer) timer = window.setTimeout(step, 0); }
+  lap.addEventListener("click", function () { go(goal === SHUT ? OPEN : SHUT); });
+  show();
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  f = goal = OPEN; show();
+
+  var SYM = "#$%&@*/<>{}[]=+;!?_~^", spans = [], done = false;
+  ["title1", "typed"].forEach(function (id) {
+    var node = document.getElementById(id), words = node.textContent.split(" ");
     node.textContent = "";
-    text.split(" ").forEach(function (word, wi, words) {
+    words.forEach(function (word, wi) {
       var w = document.createElement("span");
-      w.style.whiteSpace = "nowrap";
-      w.setAttribute("aria-hidden", "true");
+      w.style.whiteSpace = "nowrap"; w.setAttribute("aria-hidden", "true");
       word.split("").forEach(function (ch) {
         var s = document.createElement("span");
-        s.className = "tc"; s.textContent = ch; s.style.visibility = "hidden";
-        s.setAttribute("data-c", ch);
-        w.appendChild(s); out.push(s);
+        s.className = "tc"; s.textContent = ch; s.style.visibility = "hidden"; s.setAttribute("data-c", ch);
+        w.appendChild(s); spans.push(s);
       });
       node.appendChild(w);
       if (wi < words.length - 1) node.appendChild(document.createTextNode(" "));
     });
-    return out;
-  }
-  var spans = split(first).concat(split(second));
-  var cv = document.createElement("canvas");
-  cv.setAttribute("aria-hidden", "true");
-  cv.style.cssText = "position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;pointer-events:none";
-  header.insertBefore(cv, header.firstChild);
-  var ctx = cv.getContext("2d"), img = new Image(), ready = false;
-  img.onload = function () { ready = true; draw(); };
-  img.src = "laptop-v8.png";
-  intro.classList.add("seq");
-  var shown = false, run = 0, typedAll = false, blink = 0, queued = false;
-  var dpr = 1, HW = 0, HH = 0, base = null, s0 = 1, s1 = 1, t0 = [0, 0], t1 = [0, 0], cur = { f: 0, s: 1, tx: 0, ty: 0 };
-  function cursor(n) { spans.forEach(function (s, k) { s.classList.toggle("cur", k === n); }); }
-  function type(i, id) {
-    if (id !== run) return;
-    if (i >= spans.length) { typedAll = true; return; }
-    spans[i].style.visibility = "visible"; cursor(i);
-    window.setTimeout(function () { type(i + 1, id); }, 35 + Math.random() * 55);
-  }
-  function reveal(on) {
-    if (on === shown) return;
-    shown = on; run++; typedAll = false;
-    if (on) { type(0, run); }
-    else { cursor(-1); spans.forEach(function (s) { s.style.visibility = "hidden"; s.textContent = s.getAttribute("data-c"); }); }
+  });
+  function type(i) {
+    if (i > 0) spans[i - 1].classList.toggle("cur", i === spans.length);
+    if (i >= spans.length) { done = true; return; }
+    spans[i].style.visibility = "visible"; spans[i].classList.add("cur");
+    window.setTimeout(function () { type(i + 1); }, 35 + Math.random() * 55);
   }
   function glitch() {
-    if (typedAll) {
-      var n = 1 + Math.floor(Math.random() * 2);
-      for (var k = 0; k < n; k++) {
-        (function (s, id) {
-          if (!/[A-Za-z]/.test(s.getAttribute("data-c"))) return;
-          var d = 800 + Math.random() * 600;
-          s.textContent = SYM.charAt(Math.floor(Math.random() * SYM.length));
-          window.setTimeout(function () { if (id === run) s.textContent = SYM.charAt(Math.floor(Math.random() * SYM.length)); }, d / 2);
-          window.setTimeout(function () { s.textContent = s.getAttribute("data-c"); }, d);
-        })(spans[Math.floor(Math.random() * spans.length)], run);
-      }
-    }
+    for (var k = 1 + Math.floor(Math.random() * 2); done && k > 0; k--) (function (s) {
+      if (!/[A-Za-z]/.test(s.getAttribute("data-c"))) return;
+      var d = 800 + Math.random() * 600, sym = function () { s.textContent = SYM.charAt(Math.floor(Math.random() * SYM.length)); };
+      sym(); window.setTimeout(sym, d / 2);
+      window.setTimeout(function () { s.textContent = s.getAttribute("data-c"); }, d);
+    })(spans[Math.floor(Math.random() * spans.length)]);
     window.setTimeout(glitch, 2200 + Math.random() * 2800);
   }
-  function measure() {
-    var hr = header.getBoundingClientRect(), lr = lap.getBoundingClientRect(), tr = hero.getBoundingClientRect();
-    HW = hr.width; HH = hr.height;
-    dpr = Math.min(2, window.devicePixelRatio || 1);
-    cv.width = Math.round(HW * dpr); cv.height = Math.round(HH * dpr);
-    base = { x: lr.left - hr.left, y: lr.top - hr.top, w: lr.width, h: lr.height };
-    var k = base.w / G.cw;
-    var scx = (G.sx + G.sw / 2) * k - base.w / 2, scy = (G.sy + G.sh / 2) * k - base.h / 2;
-    var fitW = HW / (G.sw * k), fitH = HH / (G.sh * k);
-    s0 = (HW >= HH ? Math.max(fitW, Math.min(fitH, fitW * 1.06)) : fitW) * 1.02;
-    t0 = [HW / 2 - (base.x + base.w / 2) - s0 * scx, HH / 2 - (base.y + base.h / 2) - s0 * scy];
-    var top = tr.top - hr.top, availH = HH - top - 28;
-    s1 = Math.max(1, Math.min(availH / base.h, HW * 0.94 / base.w));
-    t1 = [HW / 2 - (base.x + base.w / 2), top + availH / 2 - (base.y + base.h / 2)];
-    update();
-  }
-  function ease(x) { return x * x * (3 - 2 * x); }
-  function seg(p, a, b) { return Math.max(0, Math.min(1, (p - a) / (b - a))); }
-  function update() {
-    queued = false;
-    var range = intro.offsetHeight - window.innerHeight;
-    var p = range > 0 ? Math.max(0, Math.min(1, window.scrollY / range)) : 1;
-    var zl = seg(p, 0, 0.42), z = ease(zl), c = seg(p, 0.45, 0.8), out = ease(seg(p, 0.68, 0.9));
-    var s, tx, ty;
-    if (out <= 0) {
-      s = Math.exp(Math.log(s0) + (Math.log(s1) - Math.log(s0)) * z);
-      var u = s0 === s1 ? 1 : (s - s0) / (s1 - s0);
-      tx = t0[0] + (t1[0] - t0[0]) * u; ty = t0[1] + (t1[1] - t0[1]) * u;
-    } else {
-      s = s1 + (1 - s1) * out; tx = t1[0] * (1 - out); ty = t1[1] * (1 - out);
-    }
-    cur = { f: p <= 0 ? blink : c <= 0 ? 1 + Math.ceil(ease(seg(zl, 0.25, 1)) * 8) : 9 + Math.ceil(c * 10), s: s, tx: tx, ty: ty, idle: p <= 0, fill: HW >= HH ? 1 - seg(zl, 0, 0.1) : 0 };
-    if (hint) hint.style.opacity = Math.max(0, 1 - Math.abs(p - 0.435) * 14).toFixed(2);
-    if (p < 0.87) reveal(false);
-    else if (p >= 0.9) reveal(true);
-    draw();
-  }
-  function draw() {
-    if (!ready || !base) return;
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.clearRect(0, 0, cv.width, cv.height);
-    ctx.imageSmoothingEnabled = false;
-    var w = base.w * cur.s, h = base.h * cur.s;
-    var x = base.x + base.w / 2 + cur.tx - w / 2, y = base.y + base.h / 2 + cur.ty - h / 2;
-    ctx.drawImage(img, cur.f * G.cw, 0, G.cw, G.ch, Math.round(x * dpr), Math.round(y * dpr), Math.round(w * dpr), Math.round(h * dpr));
-    if (cur.fill > 0) { /* fully zoomed in: the screen covers everything, no black frame */
-      var a = Math.ceil((y + (G.sy + 1) * w / G.cw) * dpr), b = Math.floor((y + (G.sy + G.sh - 1) * w / G.cw) * dpr);
-      ctx.globalAlpha = cur.fill; ctx.fillStyle = "#2846EB";
-      if (a > 0) ctx.fillRect(0, 0, cv.width, a);
-      if (b < cv.height) ctx.fillRect(0, b, cv.width, cv.height - b);
-      ctx.globalAlpha = 1;
-    }
-  }
-  var START = 0.435;
-  function start() {
-    var range = intro.offsetHeight - window.innerHeight;
-    if (range > 0) window.scrollTo(0, Math.round(range * START));
-  }
-  if (!window.location.hash) start();
-  window.addEventListener("scroll", function () { if (!queued) { queued = true; window.requestAnimationFrame(update); } }, { passive: true });
-  window.addEventListener("resize", measure);
-  window.addEventListener("load", measure);
-  window.setInterval(function () { blink = 1 - blink; if (cur.idle) { cur.f = blink; draw(); } }, 550);
-  measure();
+  window.setTimeout(function () { go(SHUT); }, 1100);
+  window.setTimeout(function () { type(0); }, 1500);
   window.setTimeout(glitch, 2500);
 })();
 </script>
-<script src="bg.js?v=9" defer></script>
-<script src="particles.js?v=1" defer></script>
+<script src="bg.js?v=10" defer></script>
+<script src="bug.js?v=1" defer></script>
 </body>
 </html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Deploy Friday</title>
+<meta name="description" content="Host a set, play a set, partner with us or just say hello. Deploy Friday, San Francisco.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="Contact | Deploy Friday">
+<meta property="og:description" content="Host a set, play a set, partner with us or just say hello. Deploy Friday, San Francisco.">
+<meta property="og:url" content="https://deployfriday.live/contact.html">
+<meta property="og:image" content="https://deployfriday.live/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="site.css?v=21">
+<style>
+body{margin:0;background:#F3F3EE;color:#0B0B12;font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
+a{color:inherit}a:hover{opacity:.8}
+input::placeholder{color:#5A5A66}
+button,input{font-family:inherit}
+</style>
+</head>
+<body>
+<div class="c0">
+
+<header class="c1">
+<div class="c2">
+<nav class="c3">
+<a href="index.html" aria-label="Deploy Friday home" class="mark"><svg viewBox="0 0 8 18" width="16" height="36" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true" style="display: block"><path d="M2 0h4v1h-4zM1 1h6v1h-6zM0 2h8v1h-8zM0 3h3v1h-3zM5 3h3v1h-3zM0 4h3v1h-3zM5 4h3v1h-3zM0 5h8v1h-8zM1 6h6v1h-6zM2 7h4v1h-4zM1 10h6v1h-6zM1 11h6v1h-6zM1 12h6v1h-6zM1 13h6v1h-6zM3 14h4v1h-4zM3 15h3v1h-3zM1 16h4v1h-4zM1 17h2v1h-2z"/></svg></a>
+<div class="c6">
+<a href="sets.html" class="c7">sets</a>
+<a href="about.html" class="c7">about</a>
+<a href="team.html" class="c7">team</a>
+<a href="contact.html" aria-current="page" style="text-underline-offset: 6px; padding: 12px 0">contact</a>
+<a href="deploy.html" class="c8">deploy</a>
+</div>
+</nav>
+
+<div class="talk">
+<div class="say">
+<span style="font-size: 13px">&gt; contact</span>
+<h1>Got an office, a set or an idea?</h1>
+<p>We work with companies, DJs, brands and people who make things. Tell us what you have in mind and we'll write back.</p>
+<div class="ways">
+<a href="mailto:deployfridays@gmail.com">deployfridays@gmail.com</a>
+<a href="https://www.instagram.com/deploy.friday_/" target="_blank" rel="noopener">@deploy.friday_</a>
+</div>
+</div>
+<form id="talk">
+<label for="topic">what's it about?</label>
+<select id="topic" required>
+<option value="" disabled selected>select</option>
+<option>Host a set at our office</option>
+<option>Play a set</option>
+<option>Brand partnership</option>
+<option>Press</option>
+<option>Something else</option>
+</select>
+<label for="name">name</label>
+<input id="name" type="text" autocomplete="name" required>
+<label for="email">email</label>
+<input id="email" type="email" autocomplete="email" required>
+<label for="message">message</label>
+<textarea id="message" rows="4" required></textarea>
+<button type="submit">Send</button>
+<p id="sent" role="status">Send opens your email app with the message ready to go.</p>
+</form>
+</div>
+</div>
+</header>
+
+<footer class="foot">
+<div class="big" role="img" aria-label="Deploy Friday">
+<div>&gt;deploy //</div>
+<div class="c16"><span aria-hidden="true" class="c5"></span>friday();</div>
+</div>
+<div class="row">
+<a href="index.html" aria-label="Deploy Friday home" class="mark"><svg viewBox="0 0 8 18" width="16" height="36" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true" style="display: block"><path d="M2 0h4v1h-4zM1 1h6v1h-6zM0 2h8v1h-8zM0 3h3v1h-3zM5 3h3v1h-3zM0 4h3v1h-3zM5 4h3v1h-3zM0 5h8v1h-8zM1 6h6v1h-6zM2 7h4v1h-4zM1 10h6v1h-6zM1 11h6v1h-6zM1 12h6v1h-6zM1 13h6v1h-6zM3 14h4v1h-4zM3 15h3v1h-3zM1 16h4v1h-4zM1 17h2v1h-2z"/></svg></a>
+<div class="links">
+<a href="mailto:deployfridays@gmail.com">email</a>
+<a href="https://www.instagram.com/deploy.friday_/" target="_blank" rel="noopener">instagram</a>
+<a href="https://www.youtube.com/@DeployFridays" target="_blank" rel="noopener">youtube</a>
+</div>
+</div>
+</footer>
+
+</div>
+<script>
+document.getElementById("talk").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var v = function (id) { return document.getElementById(id).value.trim(); };
+  window.location.href = "mailto:deployfridays@gmail.com?subject=" + encodeURIComponent(v("topic") + " | " + v("name")) +
+    "&body=" + encodeURIComponent(v("message") + "\n\n" + v("name") + "\n" + v("email"));
+  document.getElementById("sent").textContent = "Nothing opened? Write to deployfridays@gmail.com directly.";
+});
+</script>
+<script src="bg.js?v=10" defer></script>
+<script src="type.js?v=2" defer></script>
+</body>
+</html>
