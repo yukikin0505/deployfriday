@@ -240,11 +240,11 @@ a, button, label, [role="button"]{cursor: url(pointer.png) 10 0, pointer}
 .fcode b{font-weight: 400; color: #FFFFFF}
 .links{height: 100px; align-items: flex-end; white-space: nowrap}
 .links a, .links a:last-child{padding: 0}
-.links span{color: #8A8D9C}.links small{font-size: inherit}
+
 .band{min-height: var(--band); padding: 0 var(--in); box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 24px}
 .band h2{margin: 0; font-weight: 600; font-size: clamp(20px, 2.4vw, 30px); line-height: 1.2; letter-spacing: -0.02em}
 .band .c9{flex: none; margin: 0 4px}
-@media (max-width: 600px){:root{--band: 88px}.flogo{font-size: 20px}.foot .row{grid-template-columns: auto auto; justify-content: space-between; gap: 14px 8px; padding: 18px 0}.foot .flogo{grid-column: 1 / -1; grid-row: 1; justify-self: center}.fcode, .links{font-size: 10px; line-height: 16px}.fcode i{width: 2ch}.links{height: 80px}.links small{display: none}.links span::after{content: "(soon)"}.band{gap: 14px}.band h2{font-size: 17px}.band .c9{padding: 0 8px; font-size: 13px}.band .c9::after{display: none}}
+@media (max-width: 600px){:root{--band: 88px}.flogo{font-size: 20px}.foot .row{grid-template-columns: auto auto; justify-content: space-between; gap: 14px 8px; padding: 18px 0}.foot .flogo{grid-column: 1 / -1; grid-row: 1; justify-self: center}.fcode, .links{font-size: 10px; line-height: 16px}.fcode i{width: 2ch}.links{height: 80px}.band{gap: 14px}.band h2{font-size: 17px}.band .c9{padding: 0 8px; font-size: 13px}.band .c9::after{display: none}}
 /* shop: embossed label tape */
 .tape{position: absolute; left: var(--side); top: 28px; z-index: 5; display: flex; flex-direction: column; align-items: flex-start; pointer-events: none}
 .tape p{margin: 0; padding: 7px 15px 8px; background: linear-gradient(#2A44DE 0, #0F2AD0 14%, #0B24C4 55%, #091DA2 100%); color: #FFFFFF; font-weight: 600; font-size: 14px; line-height: 1.2; letter-spacing: 0.09em; white-space: nowrap; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35), 0 -1px 1px rgba(3, 10, 70, 0.7), 0 0 3px rgba(255, 255, 255, 0.35); box-shadow: 0 1px 1px rgba(11, 11, 18, 0.45), 0 3px 5px rgba(11, 11, 18, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25); transform: rotate(-0.8deg)}
