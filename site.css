@@ -265,3 +265,11 @@ a, button, label, [role="button"]{cursor: url(pointer.png) 10 0, pointer}
 /* contact title: same size step as the other pages, room for descenders */
 @media (min-width: 761px){.one .say h1{font-size: clamp(30px, 3.6vw, 50px)}}
 .one .say h1{line-height: 1.12; padding-bottom: 0.1em}
+/* a prompt in front of every subtitle: section titles and the line under a page title */
+.who .c11::before{content: none !important}
+.c11::before, .band h2::before, .ptitle::before{content: "> "}
+.hero p{position: relative; padding-left: 2ch}
+.hero p::before{content: ">"; position: absolute; left: 0}
+.hero p{max-width: 580px}
+/* one coding font everywhere, form fields and code tags included */
+*, *::before, *::after{font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace}
