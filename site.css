@@ -228,7 +228,7 @@ a, button, label, [role="button"]{cursor: url(pointer.png) 10 0, pointer}
 /* contact: content centered on the whole screen (the bottom padding balances the 68px menu) */
 .one .talk{align-items: center; padding: 0 var(--hero) 68px}
 @media (max-width: 760px){.one .talk{align-items: stretch; justify-content: center; padding: 0 0 68px}}
-/* slim bands: footer and "want a deploy" share one height */
+/* slim bands: footer and "want a deploy" share one height, the second on the light page */
 :root{--band: 152px}
 .foot{padding: 0 var(--side)}
 .foot .row{min-height: var(--band); box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 24px}
@@ -242,7 +242,7 @@ a, button, label, [role="button"]{cursor: url(pointer.png) 10 0, pointer}
 .links a, .links a:last-child{padding: 0}
 
 .band{min-height: var(--band); padding: 0 var(--in); box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 24px}
-.band h2{margin: 0; font-weight: 600; font-size: clamp(20px, 2.4vw, 30px); line-height: 1.2; letter-spacing: -0.02em}
+.band h2{margin: 0; color: #0B24C4; font-weight: 600; font-size: clamp(20px, 2.4vw, 30px); line-height: 1.2; letter-spacing: -0.02em}
 .band .c9{flex: none; margin: 0 4px}
 @media (max-width: 600px){:root{--band: 104px}.flogo{font-size: 20px}.foot .row{grid-template-columns: auto auto; justify-content: space-between; gap: 20px 8px; padding: 28px 0}.foot .flogo{grid-column: 1 / -1; grid-row: 1; justify-self: center}.fcode, .links{font-size: 10px; line-height: 16px}.fcode i{width: 2ch}.links{height: 80px}.band{gap: 14px}.band h2{font-size: 17px}.band .c9{padding: 0 8px; font-size: 13px}.band .c9::after{display: none}}
 /* shop: embossed label tape */
