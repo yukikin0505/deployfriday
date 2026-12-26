@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://deployfriday.live/contact.html">
 <meta property="og:image" content="https://deployfriday.live/share.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="site.css?v=29">
+<link rel="stylesheet" href="site.css?v=30">
 <style>
 body{margin:0;background:#F3F3EE;color:#0B0B12;font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
 a{color:inherit}a:hover{opacity:.8}
@@ -46,8 +46,10 @@ button,input{font-family:inherit}
 <select id="topic" required>
 <option value="" disabled selected>select</option>
 <option>Host a set at our office</option>
-<option>Play a set</option>
-<option>Brand partnership</option>
+<option data-k="artists">Play a set</option>
+<option data-k="brands">Brand partnership</option>
+<option data-k="creatives">Creative collaboration</option>
+<option data-k="organizations">Organization or community</option>
 <option>Press</option>
 <option>Something else</option>
 </select>
@@ -74,6 +76,8 @@ button,input{font-family:inherit}
 
 </div>
 <script>
+var pick = /^#[a-z]+$/.test(location.hash) && document.querySelector('#topic option[data-k="' + location.hash.slice(1) + '"]');
+if (pick) pick.selected = true;
 document.getElementById("talk").addEventListener("submit", function (e) {
   e.preventDefault();
   var v = function (id) { return document.getElementById(id).value.trim(); };
