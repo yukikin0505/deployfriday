@@ -44,7 +44,8 @@
     canvas.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;pointer-events:none';
     host.insertBefore(canvas, host.firstChild);
     var ctx = canvas.getContext('2d');
-    var w = 0, h = 0, cw = 8, lines = [], running = false, last = 0, onScreen = true;
+    var corner = !!host.querySelector('.corner'); /* keep the code clear of the contact lines */
+    var w = 0, h = 0, cw = 8, lines = [], running = false, raf = 0, last = 0, onScreen = true;
 
     function size() {
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -112,12 +113,20 @@
       if (lines.length < target() && Math.random() < dt * 2.2) spawn(false);
     }
 
+    /* homepage only: letters move out of the way of the cursor and light up */
+    var mx = -999, my = -999, tx = -999, ty = -999, REACH = 120;
+    if (corner) {
+      host.addEventListener('pointermove', function (e) { var r = host.getBoundingClientRect(); tx = e.clientX - r.left; ty = e.clientY - r.top; if (mx < -900) { mx = tx; my = ty; } });
+      host.addEventListener('pointerleave', function () { tx = ty = mx = my = -999; });
+    }
     function draw() {
+      mx += (tx - mx) * 0.2; my += (ty - my) * 0.2;
       ctx.clearRect(0, 0, w, h);
       for (var i = 0; i < lines.length; i++) {
         var l = lines[i];
         var m = Math.floor(l.morphed), typed = Math.floor(l.typed);
         var edge = Math.max(0, Math.min(1, (l.y - 64) / 70));
+        if (corner) edge *= Math.max(0, Math.min(1, (h - 110 - l.y) / 60));
         if (edge <= 0) continue;
         for (var c = 0; c < l.len; c++) {
           var ch, a;
@@ -126,8 +135,13 @@
           else if (c < typed) { ch = l.code.charAt(c); a = 0.2; }
           else { continue; }
           if (!ch || ch === ' ') continue;
+          var gx = l.x + c * cw, gy = l.y, dx = gx - mx, dy = gy - my, d = Math.sqrt(dx * dx + dy * dy);
+          if (d < REACH) {
+            var f = 1 - d / REACH; f *= f;
+            gx += dx / (d || 1) * f * 46; gy += dy / (d || 1) * f * 46; a = Math.min(1, a + f * 1.6);
+          }
           ctx.fillStyle = 'rgba(255,255,255,' + (a * l.alpha * edge).toFixed(3) + ')';
-          ctx.fillText(ch, l.x + c * cw, l.y);
+          ctx.fillText(ch, gx, gy);
         }
         if (l.phase === 'type') {
           ctx.fillStyle = 'rgba(255,255,255,' + (0.35 * edge).toFixed(3) + ')';
@@ -138,13 +152,13 @@
 
     function frame(now) {
       if (!running) return;
-      var dt = Math.min(0.05, (now - last) / 1000 || 0.016);
+      var dt = Math.max(0, Math.min(0.1, (now - last) / 1000));
       last = now;
       step(dt); draw();
-      window.requestAnimationFrame(frame);
+      raf = window.requestAnimationFrame(frame);
     }
-    function start() { if (running || reduce) return; running = true; last = performance.now(); window.requestAnimationFrame(frame); }
-    function stop() { running = false; }
+    function start() { if (running || reduce) return; running = true; last = performance.now(); window.cancelAnimationFrame(raf); raf = window.requestAnimationFrame(frame); }
+    function stop() { running = false; window.cancelAnimationFrame(raf); }
     function sync() { if (onScreen && !document.hidden) start(); else stop(); }
 
     size();
