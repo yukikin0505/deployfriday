@@ -25,11 +25,10 @@
     window.setTimeout(function () { type(i + 1, id); }, 18 + Math.random() * 28);
   }
   function begin() { started = true; run++; var id = run; window.setTimeout(function () { type(0, id); }, 200); }
-  function reset() { run++; started = false; spans.forEach(function (s) { s.style.visibility = 'hidden'; s.classList.remove('cur'); }); }
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (es) {
       var r = es[es.length - 1].intersectionRatio;
-      if (r <= 0) { if (started) reset(); } else if (!started && r >= 0.6) begin();
+      if (!started && r >= 0.6) begin(); /* types once, then stays */
     }, { threshold: [0, 0.6] }).observe(el);
   } else { begin(); }
 })();

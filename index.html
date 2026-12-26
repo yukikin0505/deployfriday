@@ -107,12 +107,12 @@ button,input{font-family:inherit}
   img.src = "laptop-v8.png";
   intro.classList.add("seq");
   var late = intro.querySelectorAll(".late");
-  var shown = false, run = 0, typedAll = false, frame = 9, queued = false;
+  var shown = false, run = 0, typedAll = false, typedOnce = false, frame = 9, queued = false;
   var dpr = 1, HW = 0, HH = 0, base = null;
   function cursor(n) { spans.forEach(function (s, k) { s.classList.toggle("cur", k === n); }); }
   function type(i, id) {
     if (id !== run) return;
-    if (i >= spans.length) { typedAll = true; return; }
+    if (i >= spans.length) { typedAll = typedOnce = true; return; }
     spans[i].style.visibility = "visible"; cursor(i);
     window.setTimeout(function () { type(i + 1, id); }, 12 + Math.random() * 20);
   }
@@ -120,7 +120,8 @@ button,input{font-family:inherit}
     if (on === shown) return;
     shown = on; run++; typedAll = false;
     for (var k = 0; k < late.length; k++) late[k].classList.toggle("on", on);
-    if (on) { type(0, run); }
+    if (on && typedOnce) { /* already typed: just show it */ typedAll = true; spans.forEach(function (s) { s.style.visibility = "visible"; }); cursor(spans.length - 1); }
+    else if (on) { type(0, run); }
     else { cursor(-1); spans.forEach(function (s) { s.style.visibility = "hidden"; s.textContent = s.getAttribute("data-c"); }); }
   }
   function glitch() {

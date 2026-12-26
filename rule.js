@@ -24,14 +24,9 @@
     spans[i].style.visibility = "visible"; spans[i].classList.add("cur");
     window.setTimeout(function () { type(i + 1, id); }, 10 + Math.random() * 18);
   }
-  function reset() {
-    run++; started = false;
-    spans.forEach(function (s) { s.style.visibility = "hidden"; s.classList.remove("cur"); });
-  }
   var io = new IntersectionObserver(function (es) {
     var r = es[es.length - 1].intersectionRatio;
-    if (r <= 0) { if (started) reset(); }
-    else if (!started && r >= 0.6) { started = true; run++; var id = run; window.setTimeout(function () { type(0, id); }, 200); }
+    if (!started && r >= 0.6) { started = true; run++; var id = run; window.setTimeout(function () { type(0, id); }, 200); }
   }, { threshold: [0, 0.6] });
   io.observe(el);
 })();
