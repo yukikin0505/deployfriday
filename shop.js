@@ -14,12 +14,12 @@
       if (first) { o.x = p[0] * w; o.y = p[1] * h; o.r = p[2]; } else { o.x *= w / W; o.y *= h / H; }
     });
     W = w; H = h; small = sm;
-    S = sm ? Math.min(1.05, Math.max(0.56, w / 560)) : Math.max(0.55, Math.min(1.45, w / 1400, h / 590));
+    S = sm ? Math.min(1, Math.max(0.46, w / 720)) : Math.max(0.5, Math.min(1.35, w / 1400, h / 600));
     draw(0);
   }
   function draw(t) {
     its.forEach(function (o) {
-      var b = still || o === held ? 0 : 1, fx = Math.sin(t * 0.45 + o.a) * 5 * b, fy = Math.sin(t * 0.7 + o.a * 1.7) * 7 * b, fr = Math.sin(t * 0.5 + o.a) * 1.6 * b;
+      var b = still || o === held ? 0 : 1, fx = Math.sin(t * 0.45 + o.a) * 3 * b, fy = Math.sin(t * 0.7 + o.a * 1.7) * 5 * b, fr = Math.sin(t * 0.5 + o.a) * 0.7 * b;
       o.el.style.transform = 'translate(' + (o.x + fx - o.w / 2).toFixed(2) + 'px,' + (o.y + fy - o.h / 2).toFixed(2) + 'px) rotate(' + (o.r + fr).toFixed(2) + 'deg) scale(' + (S * (1 + o.lift * 0.06)).toFixed(4) + ')';
     });
   }
