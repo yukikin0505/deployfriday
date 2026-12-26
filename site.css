@@ -108,7 +108,8 @@ a, button, label, [role="button"]{cursor: url(pointer.png) 10 0, pointer}
 .flogo > span{display: block}.flogo .c16{display: flex}
 .whys{padding: 88px var(--in); box-sizing: border-box; display: flex; flex-direction: column; gap: 56px}
 .why{display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 16px 72px}
-.why p{margin: 0; font-size: 19px; line-height: 1.55; text-wrap: pretty}
+.why div{display: flex; flex-direction: column; gap: 18px}
+.why p{margin: 0; font-size: 17px; line-height: 1.6; text-wrap: pretty}
 .facts{display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 32px}
 .fact, .val{display: flex; flex-direction: column; gap: 10px}
 .bub{position: relative; align-self: flex-start; margin: 0 4px 26px; padding: 14px 14px; background: #0B24C4; color: #FFFFFF; box-shadow: 4px 0 0 #0B24C4, -4px 0 0 #0B24C4}
@@ -120,4 +121,8 @@ a, button, label, [role="button"]{cursor: url(pointer.png) 10 0, pointer}
 .tile svg{width: 96px; height: 96px}
 @media (max-width: 1000px){.bub code{font-size: 13px}.facts{gap: 40px 20px}}
 @media (max-width: 860px){.why, .facts{grid-template-columns: minmax(0, 1fr)}.vals{grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px}.bub code{font-size: 15px}}
-@media (max-width: 600px){.whys{padding: 64px var(--in); gap: 44px}.why p{font-size: 17px}.tile svg{width: 80px; height: 80px}}
+@media (max-width: 600px){.whys{padding: 64px var(--in); gap: 44px}.why p{font-size: 16px}.tile svg{width: 80px; height: 80px}}
+#intro .c3{margin: 0 calc(var(--side) * -1); padding: 10px var(--side); background: #FFFFFF; color: #0B24C4}
+#intro .c3 .c8{border-color: #0B24C4}
+.six{gap: 48px 28px}
+@media (max-height: 480px) and (min-width: 601px){.sub{display: none}}
