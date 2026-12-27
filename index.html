@@ -45,7 +45,6 @@ button,input{font-family:inherit}
 <div id="top">
 <h1 style="margin: 0; font-weight: 600; font-size: var(--t1); line-height: 1.08; letter-spacing: -0.03em"><span id="title1" aria-label="Never deploy on a Friday.">Never deploy on a Friday.</span> <span id="typed" aria-label="We're deploying anyway.">We're deploying anyway.</span></h1>
 <div class="hint" id="hint" aria-hidden="true"><span>scroll</span><svg viewBox="0 0 9 9" width="18" height="18" fill="currentColor" shape-rendering="crispEdges"><path d="M4 0h1v8h-1zM0 4h1v1h-1zM1 5h1v1h-1zM2 6h1v1h-1zM3 7h1v1h-1zM5 7h1v1h-1zM6 6h1v1h-1zM7 5h1v1h-1zM8 4h1v1h-1zM4 8h1v1h-1z"/></svg></div>
-<a href="#" class="hint uphint" id="uphint"><span>back to top</span><svg viewBox="0 0 9 9" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 0h1v9h-1zM3 1h3v1h-3zM2 2h1v1h-1zM6 2h1v1h-1zM1 3h1v1h-1zM7 3h1v1h-1zM0 4h1v1h-1zM8 4h1v1h-1z"/></svg></a>
 <div class="pxlap" id="lap" role="img" aria-label="Pixel art laptop. The code on its screen says: if friday, close the laptop, deploy music. As you scroll it closes and turns into a DJ mixer playing to the beat."></div>
 <p class="lead">DJ sets inside tech offices. Friday, after work. New music, pushed live to real employees.</p>
 <div class="cta">
@@ -70,7 +69,7 @@ button,input{font-family:inherit}
 <script>
 (function () {
   var intro = document.getElementById("intro"), hero = document.getElementById("top"), lap = document.getElementById("lap");
-  var first = document.getElementById("title1"), second = document.getElementById("typed"), hint = document.getElementById("hint"), up = document.getElementById("uphint");
+  var first = document.getElementById("title1"), second = document.getElementById("typed"), hint = document.getElementById("hint");
   if (!intro || !hero || !lap || !first || !second) return;
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var header = intro.querySelector("header");
@@ -169,7 +168,6 @@ button,input{font-family:inherit}
     if (!end) spin = Math.floor(seg(p, 0.45, 0.985) * DJ.rot * 3) % DJ.rot; /* the scroll turns the discs... */
     if (end && swap > 0 && !timer) timer = window.setInterval(function () { if (document.hidden) return; spin = (spin + 1) % DJ.rot; draw(); }, 58); /* ...and at the end they keep going */
     if (!end && timer) { window.clearInterval(timer); timer = 0; }
-    if (up) up.classList.toggle("on", live);
     if (hint) hint.style.opacity = Math.max(0, 1 - p * 8).toFixed(2);
     draw();
   }
