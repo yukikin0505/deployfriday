@@ -186,9 +186,9 @@ button,input{font-family:inherit}
 </article>
 </div>
 <div class="roles">
-<div class="role"><span>&gt; videographer</span><p>coming soon</p></div>
-<div class="role"><span>&gt; sound engineer</span><p>coming soon</p></div>
-<div class="role"><span>&gt; treasury</span><p>coming soon</p></div>
+<div class="role"><span>&gt; videographer</span><p>to be deployed</p></div>
+<div class="role"><span>&gt; sound engineer</span><p>to be deployed</p></div>
+<div class="role"><span>&gt; treasury</span><p>to be deployed</p></div>
 </div>
 <a href="contact.html#team" class="c4 join">join the team</a>
 </section>
@@ -212,6 +212,24 @@ button,input{font-family:inherit}
 </footer>
 
 </div>
+<script>
+(function () { /* open any bio and the open roles drop to where the longest bio ends, so they never jump around */
+  var row = document.querySelector(".mems"), all = Array.prototype.slice.call(row.querySelectorAll("details")), full = 0, width = 0;
+  function apply() { row.style.minHeight = full && all.some(function (d) { return d.open; }) ? full + "px" : ""; }
+  function measure() {
+    if (row.clientWidth === width) return;
+    width = row.clientWidth; full = 0;
+    if (getComputedStyle(row).gridTemplateColumns.split(" ").length > 1) {
+      var was = all.map(function (d) { return d.open; }); row.style.minHeight = "";
+      all.forEach(function (d) { d.open = true; }); full = row.offsetHeight;
+      all.forEach(function (d, i) { d.open = was[i]; });
+    }
+    apply();
+  }
+  all.forEach(function (d) { d.addEventListener("toggle", apply); });
+  window.addEventListener("resize", measure); window.addEventListener("load", function () { width = 0; measure(); }); measure();
+})();
+</script>
 <script src="bg.js?v=13" defer></script>
 <script src="type.js?v=4" defer></script>
 <script src="bits.js?v=1" defer></script>
