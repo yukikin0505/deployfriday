@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://deployfriday.live/">
 <meta property="og:image" content="https://deployfriday.live/share.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="site.css?v=50">
+<link rel="stylesheet" href="site.css?v=51">
 <style>
 html,.c0{background:#0B24C4}
 body{margin:0;background:#0B24C4;color:#0B0B12;font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
@@ -32,7 +32,7 @@ button,input{font-family:inherit}
 <nav class="c3">
 <a href="index.html" aria-label="Deploy Friday home" class="mark"><svg viewBox="0 0 8 18" width="16" height="36" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true" style="display: block"><path d="M2 0h4v1h-4zM1 1h6v1h-6zM0 2h8v1h-8zM0 3h3v1h-3zM5 3h3v1h-3zM0 4h3v1h-3zM5 4h3v1h-3zM0 5h8v1h-8zM1 6h6v1h-6zM2 7h4v1h-4zM1 10h6v1h-6zM1 11h6v1h-6zM1 12h6v1h-6zM1 13h6v1h-6zM3 14h4v1h-4zM3 15h3v1h-3zM1 16h4v1h-4zM1 17h2v1h-2z"/></svg><span class="mt"><span>&gt;deploy //</span><span class="c16"><i class="c5"></i>friday();</span></span></a>
 <div class="c6">
-<a href="deploys.html" class="c7">deploys</a>
+<a href="releases.html" class="c7">releases</a>
 <a href="about.html" class="c7">about</a>
 <a href="team.html" class="c7">team</a>
 <a href="shop.html" class="c7">shop</a>
@@ -45,10 +45,10 @@ button,input{font-family:inherit}
 <h1 style="margin: 0; font-weight: 600; font-size: clamp(28px, 3.8vw, 52px); line-height: 1.08; letter-spacing: -0.03em"><span id="title1" aria-label="Never deploy on a Friday.">Never deploy on a Friday.</span> <span id="typed" aria-label="We're deploying anyway.">We're deploying anyway.</span></h1>
 <div class="hint" id="hint" aria-hidden="true">scroll &darr;</div>
 <div class="pxlap" id="lap" role="img" aria-label="Retro laptop. The screen says: friday, after work. code freeze: on. deploying: music. target: real employees. status: live."></div>
-<p class="lead late">DJ sets inside tech offices. Friday, after work. <br>New music, pushed live to real employees.</p>
-<div class="cta late">
-<a href="deploy.html#host" class="c9">Request a deploy</a>
-<a href="deploys.html" class="c4 sub">first deploys coming soon</a>
+<p class="lead">DJ sets inside tech offices. Friday, after work. <br>New music, pushed live to real employees.</p>
+<div class="cta">
+<a href="deploy.html#host" class="c9">Host a deploy</a>
+<a href="releases.html" class="c4 sub">first releases coming soon</a>
 </div>
 </div>
 <div class="corner left">
@@ -65,6 +65,16 @@ button,input{font-family:inherit}
 </div>
 </div>
 
+<section id="scene" style="position: relative; background: #0B24C4">
+<div class="stage c1"><canvas id="djcanvas" role="img" aria-label="Pixel art DJ mixer whose discs turn as you scroll" style="position: relative; z-index: 1; display: block; width: 100%; height: 100%"></canvas>
+<div class="stext">
+<h2>One DJ. One hour. Your office.</h2>
+<p>We bring live DJ sets into tech offices on a Friday after work, and film every one.</p>
+<a href="deploy.html#how" class="c9">How a deploy works</a>
+</div>
+</div>
+</section>
+
 </div>
 <script>
 (function () {
@@ -76,7 +86,7 @@ button,input{font-family:inherit}
   if (!window.location.hash) {
     try { if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual"; } catch (e) {}
     window.scrollTo(0, 0);
-    window.addEventListener("pageshow", function (e) { if (e.persisted) window.scrollTo(0, 0); });
+    window.addEventListener("pageshow", function (e) { if (e.persisted) { window.scrollTo(0, 0); reveal(false); window.setTimeout(function () { reveal(true); }, 250); } });
   }
   var SYM = "#$%&@*/<>{}[]=+;!?_~^", N = 20;
   var G = { cw: 181, ch: 161 };
@@ -121,7 +131,7 @@ button,input{font-family:inherit}
     if (on === shown) return;
     shown = on; run++; typedAll = false;
     for (var k = 0; k < late.length; k++) late[k].classList.toggle("on", on);
-    if (on) { type(0, run); } /* types every time the laptop closes */
+    if (on) { type(0, run); } /* types on every visit */
     else { cursor(-1); spans.forEach(function (s) { s.style.visibility = "hidden"; s.textContent = s.getAttribute("data-c"); }); }
   }
   function glitch() {
@@ -148,15 +158,13 @@ button,input{font-family:inherit}
     update();
   }
   function seg(p, a, b) { return Math.max(0, Math.min(1, (p - a) / (b - a))); }
-  /* the laptop never moves or changes size: scrolling only closes it, then the text types in */
+  /* the title types on arrival; scrolling closes the laptop, then the mixer takes over */
   function update() {
     queued = false;
     var range = intro.offsetHeight - window.innerHeight;
     var p = range > 0 ? Math.max(0, Math.min(1, window.scrollY / range)) : 1;
-    frame = 9 + Math.ceil(seg(p, 0.05, 0.7) * 10);
+    frame = 9 + Math.ceil(seg(p, 0.05, 0.85) * 10);
     if (hint) hint.style.opacity = Math.max(0, 1 - p * 8).toFixed(2);
-    if (p < 0.74) reveal(false);
-    else if (p >= 0.78) reveal(true);
     draw();
   }
   function draw() {
@@ -170,9 +178,11 @@ button,input{font-family:inherit}
   window.addEventListener("resize", measure);
   window.addEventListener("load", measure);
   measure();
+  window.setTimeout(function () { reveal(true); }, 350);
   window.setTimeout(glitch, 2500);
 })();
 </script>
+<script src="scene.js?v=10" defer></script>
 <script src="bg.js?v=12" defer></script>
 <script src="particles.js?v=2" defer></script>
 </body>
