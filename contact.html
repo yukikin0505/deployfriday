@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://deployfriday.live/contact.html">
 <meta property="og:image" content="https://deployfriday.live/share.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="site.css?v=53">
+<link rel="stylesheet" href="site.css?v=54">
 <style>
 body{margin:0;background:#F3F3EE;color:#0B0B12;font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
 a{color:inherit}a:hover{opacity:.8}
@@ -31,7 +31,7 @@ button,input{font-family:inherit}
 <div class="c6">
 <a href="deploys.html" class="c7">deploys</a>
 <div class="dd"><a href="about.html" class="c7">about</a>
-<div class="ddm"><a href="about.html#what">what is a deploy</a><a href="about.html#how">how it works</a><a href="about.html#why">why friday</a><a href="about.html#values">core values</a><a href="about.html#team">team</a><a href="about.html#host">host a deploy</a></div>
+<div class="ddm"><a href="about.html#what">what is a deploy</a><a href="about.html#how">how it works</a><a href="about.html#why">why friday</a><a href="about.html#team">team</a></div>
 </div>
 <a href="shop.html" class="c7">shop</a>
 <a href="contact.html" aria-current="page" class="c8 now">contact</a>
@@ -48,7 +48,7 @@ button,input{font-family:inherit}
 <label for="topic">what's it about?</label>
 <select id="topic" required>
 <option value="" disabled selected>select</option>
-<option>Host a deploy</option>
+<option data-k="host">Host a deploy</option>
 <option data-k="artists">Play a set</option>
 <option data-k="brands">Brand partnership</option>
 <option data-k="creatives">Creative collaboration</option>
@@ -81,6 +81,11 @@ button,input{font-family:inherit}
 <script>
 var pick = /^#[a-z]+$/.test(location.hash) && document.querySelector('#topic option[data-k="' + location.hash.slice(1) + '"]');
 if (pick) pick.selected = true;
+if (location.hash === "#host") { /* arriving from a "Host a deploy" button */
+  document.querySelector(".say h1").textContent = "Bring a deploy to your office";
+  document.getElementById("message").placeholder = "where you work";
+  document.querySelector(".say p").textContent = "Tell us where you work and we'll come back with a Friday.";
+}
 document.getElementById("talk").addEventListener("submit", function (e) {
   e.preventDefault();
   var v = function (id) { return document.getElementById(id).value.trim(); };
