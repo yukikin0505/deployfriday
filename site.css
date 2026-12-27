@@ -294,3 +294,25 @@ html{scroll-behavior: smooth}
 .end{padding: 0 0 var(--v); text-align: center}
 @media (max-width: 860px){.step{grid-template-columns: minmax(0, 1fr); gap: 24px; min-height: 0; padding: 24px 0 48px}.full{padding-bottom: 72px}}
 @media (prefers-reduced-motion: reduce){.ill{animation: none}.ill1{background-position: 57.1429% 0}}
+/* about in the menu: its sections drop down on hover or keyboard focus */
+.bar{overflow: visible; z-index: 20}
+.c3{position: relative; z-index: 30}
+.dd{position: relative; display: flex}
+.ddm{position: absolute; top: 100%; right: -24px; min-width: 21ch; padding: 10px 0; background: #0B24C4; box-shadow: 2px 0 0 #FFFFFF, -2px 0 0 #FFFFFF, 0 2px 0 #FFFFFF, 0 -2px 0 #FFFFFF; display: flex; flex-direction: column; opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity 0.12s, transform 0.12s steps(2), visibility 0.12s}
+.ddm a{padding: 8px 20px; text-decoration: none; white-space: nowrap; opacity: 1}
+.ddm a::before{content: "> "; opacity: 0.55}
+.ddm a:hover, .ddm a:focus-visible{background: #FFFFFF; color: #0B24C4}
+.dd:hover .ddm, .dd:focus-within .ddm{opacity: 1; visibility: visible; transform: none}
+@media (hover: none), (max-width: 760px){.ddm{display: none}}
+/* the same sections as links on the page itself, as buttons */
+.hero .chips{display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px}
+.chips a{padding: 9px 14px; margin: 0 2px; font-size: 14px; text-decoration: none; box-shadow: 2px 0 0 #0B24C4, -2px 0 0 #0B24C4, 0 2px 0 #0B24C4, 0 -2px 0 #0B24C4}
+.chips a:hover{background: #0B24C4; color: #FFFFFF}
+@media (max-width: 760px){.hero .chips{gap: 12px; margin-top: 24px}.chips a{padding: 7px 10px; margin: 0 2px; font-size: 12px; text-decoration: none; box-shadow: 2px 0 0 #0B24C4, -2px 0 0 #0B24C4, 0 2px 0 #0B24C4, 0 -2px 0 #0B24C4}}
+/* about: one thing per screen */
+.page{min-height: 100vh; min-height: 100svh; justify-content: center}
+.page .c11{margin-bottom: 16px}
+.whys.page .c11{margin-bottom: 0}
+#what.page{min-height: 78vh; min-height: 78svh}
+.thead{padding-bottom: 0}
+@media (max-width: 760px){.page, #what.page{min-height: 0}.c6{gap: 16px}.c6 a{font-size: 13px}.c8{padding: 8px 10px}}
