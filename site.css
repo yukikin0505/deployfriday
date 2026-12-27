@@ -265,11 +265,6 @@ a, button, label, [role="button"]{cursor: url(pointer.png) 10 0, pointer}
 /* one coding font everywhere, form fields and code tags included */
 *, *::before, *::after{font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace}
 /* shop: small terminal window on the board */
-.sterm{position: absolute; left: var(--side); top: 24px; z-index: 5; margin: 0 4px; padding-bottom: 12px; font-size: 14px; line-height: 1.7; pointer-events: none; filter: drop-shadow(0 6px 8px rgba(11, 11, 18, 0.3))}
-.sterm .tbar{margin-bottom: 10px; padding: 5px 16px 7px; font-size: 13px}
-.sterm p{margin: 0; padding: 0 16px; color: #8FA0FF; white-space: nowrap}
-.sterm b{font-weight: 400; color: #FFFFFF}
-@media (max-width: 600px){.sterm{top: 16px; padding-bottom: 7px; font-size: 12px; line-height: 1.55}.sterm .tbar{margin-bottom: 6px; padding: 2px 12px 4px; font-size: 11px}.sterm p{padding: 0 12px}}
 html{scroll-behavior: smooth}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior: auto}}
 /* homepage: words over the mixer */
@@ -322,8 +317,7 @@ html{scroll-behavior: smooth}
 .say p{font-size: 17px}
 #talk label, #sent, .load{font-size: 14px}
 .btop.hero p{font-size: 15px}
-.sterm{font-size: 15px}
-@media (max-width: 760px){.hero p, .why p, .step p{font-size: 17px}.c25, .fact .c25, .say p{font-size: 16px}.fact .c24, .c24{font-size: 19px}.chips a{font-size: 13px}.btop.hero p{font-size: 13px}.sterm{font-size: 12px}}
+@media (max-width: 760px){.hero p, .why p, .step p{font-size: 17px}.c25, .fact .c25, .say p{font-size: 16px}.fact .c24, .c24{font-size: 19px}.chips a{font-size: 13px}.btop.hero p{font-size: 13px}}
 .c25, .why p, .step p, .hero p, #team p{text-wrap: pretty}
 .tline{margin: 0}
 .thead .c11{margin-bottom: 8px}
@@ -402,3 +396,24 @@ html{scroll-behavior: smooth}
 .mem details[open] summary::before{content: "- "}
 .mem summary:hover{text-decoration: underline; text-underline-offset: 5px}
 .mem a{margin-top: 0}
+/* type scale: page title, section title, subheading, body, small label */
+:root{--t1: clamp(28px, 3.8vw, 52px); --t2: clamp(22px, 2.5vw, 32px); --t3: 20px; --t4: 17px; --t5: 14px}
+@media (max-width: 760px){:root{--t3: 18px; --t4: 16px; --t5: 13px}}
+body .hero h1{font-size: var(--t1)}
+@media (min-width: 761px){body .one .say h1{font-size: var(--t1)}}
+body .c11, body .big h2, body .band h2, body #team > .c11{font-size: var(--t2)}
+body .step h3, body .mem h3, body .c34, body .bub.one1 code{font-size: var(--t3)}
+body .hero p, body .def, body .big p, body .why p, body .step p, body .c25, body .mem p, body .cv p, body .one .say p{font-size: var(--t4); line-height: 1.6}
+@media (min-width: 761px){body .lead{font-size: var(--t4)}}
+body .hero span:first-of-type, body .one .say > span, body .chips a, body .mem span, body .mem summary, body .mem a, body .ddm a{font-size: var(--t5)}
+body .hero h1 span:first-of-type{font-size: inherit}
+.bub.one1{padding: 14px 18px}
+.def{max-width: 62ch; color: #33333D}
+.why p{color: #33333D}
+#what{padding-top: 88px; padding-bottom: 88px}
+/* shop: one slim line, so the merch has the wall */
+.sterm{position: absolute; left: var(--side); top: 20px; z-index: 5; margin: 0; padding: 7px 12px; background: #0B0B12; color: #8FA0FF; font-size: 13px; line-height: 1.4; white-space: nowrap; pointer-events: none}
+.sterm b{font-weight: 400; color: #FFFFFF}
+@media (max-width: 760px){#what{padding-top: 56px; padding-bottom: 64px}.sterm{top: 14px; padding: 5px 10px; font-size: 11px}}
+@media (max-width: 860px){body .big h2{margin-left: 0}}
+@media (max-width: 760px){body .one .say p{font-size: 14px; line-height: 1.55}}
