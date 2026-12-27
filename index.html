@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://deployfriday.live/">
 <meta property="og:image" content="https://deployfriday.live/share.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="site.css?v=60">
+<link rel="stylesheet" href="site.css?v=61">
 <style>
 html,.c0{background:#0B24C4}
 body{margin:0;background:#0B24C4;color:#0B0B12;font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
@@ -110,7 +110,7 @@ button,input{font-family:inherit}
   var DJ = { cw: 142, ch: 66, steps: 9, rot: 16 }, dj = new Image(), djReady = false, off = document.createElement("canvas"), octx = off.getContext("2d");
   dj.onload = function () { djReady = true; draw(); };
   dj.src = "djset.png?v=3";
-  var zoom = 0, blinker = 0, blink = false, fades = intro.querySelectorAll("#top h1, #top .lead, #top .cta, .corner");
+  var zoom = 0, blinker = 0, blink = false;
   var swap = 0, turn = 0, spin = 0, timer = 0, B = 20, noise = [];
   for (var q = 0; q < B * B; q++) noise.push((q + 0.5) / (B * B));
   for (q = B * B - 1; q > 0; q--) { var z = Math.floor(Math.random() * (q + 1)), t = noise[q]; noise[q] = noise[z]; noise[z] = t; }
@@ -153,12 +153,12 @@ button,input{font-family:inherit}
     dpr = Math.min(2, window.devicePixelRatio || 1);
     cv.width = Math.round(HW * dpr); cv.height = Math.round(HH * dpr);
     var was = UP, atHome = Math.abs(window.scrollY - was) < 4;
-    UP = Math.round(HH * 0.9);
+    UP = Math.round(HH * 0.6);
     if (was !== UP && (atHome || !was) && !window.location.hash) home();
     base = { x: lr.left - hr.left, y: lr.top - hr.top, w: lr.width, h: lr.height };
     update();
   }
-  /* the page starts one step down: scrolling up from there goes into the screen, scrolling down closes the laptop */
+  /* the page starts one step down: scrolling up from there leaves just the screen, scrolling down closes the laptop */
   var UP = 0;
   function home() { window.scrollTo({ top: UP, behavior: "instant" }); }
   function seg(p, a, b) { return Math.max(0, Math.min(1, (p - a) / (b - a))); }
@@ -168,9 +168,7 @@ button,input{font-family:inherit}
     var range = intro.offsetHeight - window.innerHeight - UP;
     var p = range > 0 ? Math.max(0, Math.min(1, (window.scrollY - UP) / range)) : 1;
     zoom = UP ? Math.max(0, Math.min(1, (UP - window.scrollY) / (UP * 0.94))) : 0;
-    frame = zoom > 0.02 ? Math.round(9 * (1 - seg(zoom, 0.02, 0.45))) : 9 + Math.ceil(seg(p, 0.03, 0.42) * 10);
-    var gone = seg(zoom, 0.1, 0.45);
-    for (var f = 0; f < fades.length; f++) { fades[f].style.opacity = gone ? (1 - gone).toFixed(2) : ""; fades[f].style.visibility = gone >= 1 ? "hidden" : ""; }
+    frame = zoom > 0.02 ? Math.round(9 * (1 - seg(zoom, 0.02, 0.5))) : 9 + Math.ceil(seg(p, 0.03, 0.42) * 10);
     if (zoom >= 1 && !blinker) blinker = window.setInterval(function () { blink = !blink; draw(); }, 550);
     if (zoom < 1 && blinker) { window.clearInterval(blinker); blinker = 0; blink = false; }
     swap = djReady ? seg(p, 0.45, 0.62) : 0;
@@ -206,20 +204,16 @@ button,input{font-family:inherit}
     }
     ctx.drawImage(off, bx, by);
   }
-  /* into the screen: the laptop turns to face you, grows, and its blue takes over the page */
+  /* the laptop turns to face you, then its screen grows until it is all that is left, in the laptop's own space */
   function screen() {
-    var cw = cv.width, ch = cv.height, R = { x: 26, y: 23, w: 121, h: 59 };
-    var s0 = base.w * dpr / G.cw, s1 = Math.min(cw * 0.88 / R.w, ch * 0.74 / R.h), z = seg(zoom, 0.2, 0.9); z = z * z * (3 - 2 * z);
-    var S = s0 * Math.pow(s1 / s0, z), k = s1 > s0 ? (S - s0) / (s1 - s0) : z;
-    var x1 = (cw - R.w * s1) / 2 - R.x * s1, y1 = (ch - R.h * s1) / 2 + 20 * dpr - R.y * s1;
-    var x = base.x * dpr + (x1 - base.x * dpr) * k, y = base.y * dpr + (y1 - base.y * dpr) * k;
-    var fr = frame === 0 && blink ? 1 : frame;
-    ctx.drawImage(img, fr * G.cw, 0, G.cw, G.ch, Math.round(x), Math.round(y), Math.round(G.cw * S), Math.round(G.ch * S));
-    var t = seg(zoom, 0.72, 1); if (!t || frame !== 0) return;
-    var sx = Math.round(x + R.x * S), sy = Math.round(y + R.y * S), sw = Math.round(R.w * S), sh = Math.round(R.h * S);
-    var l = sx * (1 - t), o = sy * (1 - t), rr = sx + sw + (cw - sx - sw) * t, bb = sy + sh + (ch - sy - sh) * t;
-    ctx.fillStyle = "rgb(40,70,235)"; ctx.fillRect(Math.floor(l), Math.floor(o), Math.ceil(rr - l), Math.ceil(bb - o));
-    ctx.drawImage(img, fr * G.cw + R.x, R.y, R.w, R.h, sx, sy, sw, sh);
+    var R = { x: 23, y: 20, w: 127, h: 65 }, fr = frame === 0 && blink ? 1 : frame;
+    var X = base.x * dpr, Y = base.y * dpr, W = base.w * dpr, H = base.h * dpr, s0 = W / G.cw;
+    var s1 = Math.max(s0, Math.min(cv.width * 0.92 / R.w, H * 0.98 / R.h)), z = seg(zoom, 0.5, 0.96); z = z * z * (3 - 2 * z);
+    if (z < 1) ctx.drawImage(img, fr * G.cw, 0, G.cw, G.ch, Math.round(X), Math.round(Y), Math.round(W), Math.round(H));
+    if (frame !== 0 || z <= 0) return;
+    var S = s0 + (s1 - s0) * z, w = R.w * S, h = R.h * S;
+    var x = X + R.x * s0 + (X + (W - R.w * s1) / 2 - X - R.x * s0) * z, y = Y + R.y * s0 + (Y + (H - R.h * s1) / 2 - Y - R.y * s0) * z;
+    ctx.drawImage(img, fr * G.cw + R.x, R.y, R.w, R.h, Math.round(x), Math.round(y), Math.round(w), Math.round(h));
   }
   window.addEventListener("scroll", function () { if (!queued) { queued = true; window.requestAnimationFrame(update); } }, { passive: true });
   window.addEventListener("resize", measure);
