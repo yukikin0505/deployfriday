@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://deployfriday.live/contact.html">
 <meta property="og:image" content="https://deployfriday.live/share.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="site.css?v=73">
+<link rel="stylesheet" href="site.css?v=74">
 <style>
 body{margin:0;background:#F3F3EE;color:#0B0B12;font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
 a{color:inherit}a:hover{opacity:.8}
@@ -63,6 +63,7 @@ button,input{font-family:inherit}
 <input id="email" type="email" autocomplete="email" required>
 <label for="message">message</label>
 <textarea id="message" rows="3" required></textarea>
+<div class="vh" aria-hidden="true"><label for="website">leave this empty</label><input id="website" type="text" tabindex="-1" autocomplete="off"></div>
 <button type="submit">Send</button>
 <p id="sent" role="status"></p>
 </form>
@@ -87,13 +88,31 @@ if (location.hash === "#host") { /* arriving from a "Host a deploy" button */
   document.getElementById("message").placeholder = "where you work";
   document.querySelector(".say p").textContent = "Tell us where you work and we'll come back with a Friday.";
 }
-document.getElementById("talk").addEventListener("submit", function (e) {
-  e.preventDefault();
-  var v = function (id) { return document.getElementById(id).value.trim(); };
-  window.location.href = "mailto:deployfridays@gmail.com?subject=" + encodeURIComponent(v("topic") + " | " + v("name")) +
-    "&body=" + encodeURIComponent(v("message") + "\n\n" + v("name") + "\n" + v("email"));
-  document.getElementById("sent").textContent = "Nothing opened? Write to deployfridays@gmail.com directly.";
-});
+/* messages go straight to our inbox through FormSubmit; if that ever fails, the visitor gets a ready-made email link and keeps what they wrote */
+(function () {
+  var form = document.getElementById("talk"), button = form.querySelector("button"), note = document.getElementById("sent"), busy = false;
+  function v(id) { return document.getElementById(id).value.trim(); }
+  function failed() {
+    var a = document.createElement("a");
+    a.href = "mailto:deployfridays@gmail.com?subject=" + encodeURIComponent(v("topic") + " | " + v("name")) + "&body=" + encodeURIComponent(v("message") + "\n\n" + v("name") + "\n" + v("email"));
+    a.textContent = "email us";
+    note.textContent = "Didn't send. Try again or "; note.appendChild(a);
+    button.textContent = "Send";
+  }
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (busy) return;
+    busy = true; button.disabled = true; button.textContent = "Sending"; note.textContent = "";
+    var stop = window.AbortController ? new AbortController() : null, timer = window.setTimeout(function () { if (stop) stop.abort(); }, 15000);
+    fetch("https://formsubmit.co/ajax/deployfridays@gmail.com", {
+      method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, signal: stop ? stop.signal : undefined,
+      body: JSON.stringify({ _subject: v("topic") + " | " + v("name"), _template: "table", _replyto: v("email"), _honey: v("website"), topic: v("topic"), name: v("name"), email: v("email"), message: v("message") })
+    }).then(function (r) { return r.json().then(function (d) { if (!r.ok || String(d.success) !== "true") throw new Error(d.message || "not sent"); }); })
+      .then(function () { form.reset(); button.textContent = "Sent"; note.textContent = "Got it. We'll write back soon."; window.setTimeout(function () { button.textContent = "Send"; }, 4000); })
+      .catch(failed)
+      .then(function () { window.clearTimeout(timer); busy = false; button.disabled = false; });
+  });
+})();
 </script>
 <script src="bg.js?v=13" defer></script>
 <script src="type.js?v=4" defer></script>
