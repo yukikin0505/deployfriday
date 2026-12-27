@@ -183,7 +183,7 @@ a, button, label, [role="button"]{cursor: url(pointer.png) 10 0, pointer}
 .it img{display: block; width: 100%; height: 100%; pointer-events: none}
 .pop > img{animation: pop 0.35s steps(5)}
 @keyframes pop{40%{transform: scale(1.06)}}
-@media (max-width: 760px){#board{min-height: 520px}.btop{padding-bottom: 18px}.btop p{font-size: 12px}}
+@media (max-width: 760px){#board{min-height: 580px}.btop{padding-bottom: 18px}.btop p{font-size: 12px}}
 @media (max-width: 600px){.c6{gap: 9px; flex-wrap: nowrap}.c6 a{font-size: 12px}.c8{padding: 8px 7px}.mark{padding-right: 0}.c3{flex-wrap: nowrap}}
 @media (max-width: 385px){.c6{gap: 7px}.c6 a{font-size: 11.5px}.c8{padding: 8px 6px}}
 @media (prefers-reduced-motion: reduce){.fl, .bit{transition: none}.c9::after, #lb .next, .pop > img{animation: none !important}}
@@ -245,11 +245,6 @@ a, button, label, [role="button"]{cursor: url(pointer.png) 10 0, pointer}
 .band h2{margin: 0; color: #0B24C4; font-weight: 600; font-size: clamp(20px, 2.4vw, 30px); line-height: 1.2; letter-spacing: -0.02em}
 .band .c9{flex: none; margin: 0 4px}
 @media (max-width: 600px){:root{--band: 104px}.flogo{font-size: 20px}.foot .row{grid-template-columns: auto auto; justify-content: space-between; gap: 20px 8px; padding: 28px 0}.foot .flogo{grid-column: 1 / -1; grid-row: 1; justify-self: center}.fcode, .links{font-size: 10px; line-height: 16px}.fcode i{width: 2ch}.links{height: 80px}.band{gap: 14px}.band h2{font-size: 17px}.band .c9{padding: 0 8px; font-size: 13px}.band .c9::after{display: none}}
-/* shop: embossed label tape */
-.tape{position: absolute; left: var(--side); top: 28px; z-index: 5; display: flex; flex-direction: column; align-items: flex-start; pointer-events: none}
-.tape p{margin: 0; padding: 7px 15px 8px; background: linear-gradient(#2A44DE 0, #0F2AD0 14%, #0B24C4 55%, #091DA2 100%); color: #FFFFFF; font-weight: 600; font-size: 14px; line-height: 1.2; letter-spacing: 0.09em; white-space: nowrap; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35), 0 -1px 1px rgba(3, 10, 70, 0.7), 0 0 3px rgba(255, 255, 255, 0.35); box-shadow: 0 1px 1px rgba(11, 11, 18, 0.45), 0 3px 5px rgba(11, 11, 18, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25); transform: rotate(-0.8deg)}
-.tape p + p{margin: 7px 0 0 26px; padding: 5px 13px 6px; background: linear-gradient(#3A3A44 0, #1C1C22 16%, #101015 60%, #08080C 100%); font-size: 12px; transform: rotate(0.6deg)}
-@media (max-width: 600px){.tape{top: 16px}.tape p{padding: 5px 9px 6px; font-size: 11.5px; letter-spacing: 0.05em}.tape p + p{margin: 5px 0 0 14px; padding: 4px 9px 5px; font-size: 11px}}
 /* about: the friday log */
 .lhead{display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 32px}
 .lhead p{margin: 0}
@@ -273,3 +268,9 @@ a, button, label, [role="button"]{cursor: url(pointer.png) 10 0, pointer}
 .hero p{max-width: 580px}
 /* one coding font everywhere, form fields and code tags included */
 *, *::before, *::after{font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace}
+/* shop: small terminal window on the board */
+.sterm{position: absolute; left: var(--side); top: 24px; z-index: 5; margin: 0 4px; padding-bottom: 12px; font-size: 14px; line-height: 1.7; pointer-events: none; filter: drop-shadow(0 6px 8px rgba(11, 11, 18, 0.3))}
+.sterm .tbar{margin-bottom: 10px; padding: 5px 16px 7px; font-size: 13px}
+.sterm p{margin: 0; padding: 0 16px; color: #8FA0FF; white-space: nowrap}
+.sterm b{font-weight: 400; color: #FFFFFF}
+@media (max-width: 600px){.sterm{top: 16px; padding-bottom: 7px; font-size: 12px; line-height: 1.55}.sterm .tbar{margin-bottom: 6px; padding: 2px 12px 4px; font-size: 11px}.sterm p{padding: 0 12px}}
