@@ -609,3 +609,8 @@ p{text-wrap: wrap}
 @media (min-width: 761px) and (max-height: 720px){.pickw{margin-bottom: 10px}}
 @media (max-width: 760px) and (max-height: 620px){.pickw{margin-bottom: 6px}.pick{padding: 2px 28px 4px 0}}
 @media (max-width: 760px) and (max-height: 680px){.popw{top: calc(100% + 6px); padding-top: 16px}.popw ul{padding: 14px 0 8px}.popw li{padding: 0 4px; font-size: 16px}.popw li b{padding: 4px 8px}}
+/* topic list: just the names, no title or frame */
+.popw{padding: 10px 6px; box-shadow: 12px 12px 0 #0B0B12}
+.popw ul{padding: 0; border: 0}
+.popw li{padding: 0 4px}
+@media (max-width: 760px){.popw{padding: 8px 4px; right: 12px; box-shadow: 10px 10px 0 #0B0B12}.popw ul{padding: 0}}

@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://deployfriday.live/contact.html">
 <meta property="og:image" content="https://deployfriday.live/share.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="site.css?v=83">
+<link rel="stylesheet" href="site.css?v=84">
 <style>
 body{margin:0;background:#F3F3EE;color:#0B0B12;font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
 a{color:inherit}a:hover{opacity:.8}
@@ -125,7 +125,7 @@ if (location.hash === "#host") { /* arriving from a "Host a deploy" button */
   box.setAttribute("role", "combobox"); box.setAttribute("aria-haspopup", "listbox"); box.setAttribute("aria-expanded", "false"); box.setAttribute("aria-controls", "topicp"); box.setAttribute("aria-labelledby", "topicl topicv"); box.setAttribute("aria-required", "true");
   box.innerHTML = '<span id="topicv"></span><svg viewBox="0 0 7 4" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h7v1h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1z"/></svg>';
   pop.className = "popw"; pop.hidden = true;
-  pop.innerHTML = '<div class="btitle" aria-hidden="true"><span>Topic select</span></div><ul id="topicp" role="listbox" aria-labelledby="topicl"></ul>';
+  pop.innerHTML = '<ul id="topicp" role="listbox" aria-labelledby="topicl"></ul>';
   var ul = pop.querySelector("ul");
   opts.forEach(function (o, i) {
     var li = document.createElement("li"), b = document.createElement("b");
