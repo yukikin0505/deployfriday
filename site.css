@@ -540,3 +540,14 @@ p{text-wrap: wrap}
 @media (max-width: 600px){.val .tile svg{width: 60%; height: 60%}}
 @media (min-width: 861px){.bios{margin-right: 22px !important}}
 @media (max-width: 600px){.hero h1{font-size: min(5.35vw, 26px) !important}}
+/* menu: names sit low in the bar, level with the second line of the logo; slim tab on the open page */
+:root{--bh: 60px}
+.c3{align-items: flex-end}
+.c3 .mark{margin-bottom: 8px; padding-top: 0; padding-bottom: 0}
+.c6{align-items: flex-end}
+.c6 .dd{height: auto}
+.c6 .c7{height: 50px; padding-top: 16px; line-height: 1} /* tall enough to tap, the name sits at the bottom */
+.c6 .c7.here::before{top: 20px; left: -14px; right: -14px}
+.c6 .c8{height: 23px; margin-bottom: 6px; padding: 0 11px; display: flex; align-items: center; box-sizing: border-box; line-height: 1}
+.c6 .c8::after{content: ""; position: absolute; inset: -14px -4px -8px}
+@media (max-width: 760px){.c6 .c7.here::before{left: -7px; right: -7px}.c6 .c8{padding: 0 8px}}
