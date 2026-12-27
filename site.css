@@ -354,13 +354,8 @@ html{scroll-behavior: smooth}
 .mem span{font-size: 14px; color: #0B24C4}
 .mem h3{margin: 4px 0 10px; font-weight: 600; font-size: 26px; letter-spacing: -0.02em; color: #0B24C4}
 .mem p{margin: 0; font-size: 16px; line-height: 1.6; color: #33333D; text-wrap: pretty}
-.mem details p{margin-top: 14px}
-.mem summary{display: inline-block; list-style: none; cursor: pointer; padding: 12px 0; font-size: 15px; color: #0B24C4}
-.mem summary::-webkit-details-marker{display: none}
-.mem summary::before{content: "+ "}
-.mem details[open] summary::before{content: "- "}
-.mem summary:hover{text-decoration: underline; text-underline-offset: 5px}
-.mem a{display: inline-block; padding: 8px 0; font-size: 15px; text-underline-offset: 5px}
+.mem p + p{margin-top: 14px}
+.mem a{margin-top: 10px; display: inline-block; padding: 8px 0; font-size: 15px; text-underline-offset: 5px}
 @media (max-width: 860px){
 .flow .step, .flow .step:nth-of-type(even){grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 12px 0 36px}
 .flow .step:nth-of-type(even) .ill{order: 0}
