@@ -38,12 +38,16 @@
     for (i = 0; i < N; i++) { var q = P[(i + 1) % N]; area += P[i].x * q.y - q.x * P[i].y; }
     area /= 2; var push = clamp(0.34 - area * turn / full, -0.2, 0.6) * 2000 * S * turn; /* keeps the loop open, and undoes it when it folds over itself */
     P.forEach(function (p, j) {
-      var a = P[Math.max(0, j - 1)], b = P[Math.min(N - 1, j + 1)], tx = b.x - a.x, ty = b.y - a.y, l = Math.sqrt(tx * tx + ty * ty) || 1, vx = (p.x - p.ox) * 0.984, vy = (p.y - p.oy) * 0.984;
-      var fx = (Math.sin(p.y / S * 0.013 + t * 0.62) + Math.sin(p.x / S * 0.009 - t * 0.41 + 2)) * 190 * S * f + ty / l * push + C.ux * 26 * S, fy = (Math.sin(p.x / S * 0.012 - t * 0.53 + 1) + Math.sin(p.y / S * 0.010 + t * 0.37)) * 190 * S * f - tx / l * push + C.uy * 26 * S;
+      var a = P[Math.max(0, j - 1)], b = P[Math.min(N - 1, j + 1)], tx = b.x - a.x, ty = b.y - a.y, l = Math.sqrt(tx * tx + ty * ty) || 1, vx = (p.x - p.ox) * 0.965, vy = (p.y - p.oy) * 0.965;
+      var fx = (Math.sin(p.y / S * 0.013 + t * 0.26) + Math.sin(p.x / S * 0.009 - t * 0.17 + 2)) * 42 * S * f + ty / l * push + C.ux * 26 * S, fy = (Math.sin(p.x / S * 0.012 - t * 0.22 + 1) + Math.sin(p.y / S * 0.010 + t * 0.15)) * 42 * S * f - tx / l * push + C.uy * 26 * S;
       if (p.x < 14) fx += (14 - p.x) * 60; if (p.x > W - 14) fx -= (p.x - W + 14) * 60; if (p.y < 10) fy += (10 - p.y) * 40; if (p.y > H - 14) fy -= (p.y - H + 14) * 60;
       p.ox = p.x; p.oy = p.y; p.x += vx + fx * h * h; p.y += vy + fy * h * h;
     });
     P[0].w = P[N - 1].w = 0;
+    for (n = 0; n < 2; n++) { /* a strap bends in wide curves, not crinkles */
+      var m = P.map(function (p, j) { var a = P[Math.max(0, j - 1)], b = P[Math.min(N - 1, j + 1)], c = P[Math.max(0, j - 3)], d = P[Math.min(N - 1, j + 3)]; return j < 3 || j > N - 4 ? [0, 0] : [((a.x + b.x) / 2 - p.x) * 0.3 + ((a.x + b.x) * 0.625 - (c.x + d.x) * 0.125 - p.x) * 0.3, ((a.y + b.y) / 2 - p.y) * 0.3 + ((a.y + b.y) * 0.625 - (c.y + d.y) * 0.125 - p.y) * 0.3]; });
+      P.forEach(function (p, j) { p.x += m[j][0]; p.y += m[j][1]; p.ox += m[j][0]; p.oy += m[j][1]; });
+    }
     for (n = 0; n < 22; n++) {
       pins();
       for (i = 1; i < 5; i++) { var k = 0.2 / i; [P[i], P[N - 1 - i]].forEach(function (p) { p.x += (C.x + C.ux * seg * i - p.x) * k; p.y += (C.y + C.uy * seg * i - p.y) * k; }); } /* leaves the clip straight */
@@ -74,7 +78,7 @@
     for (var i = 0; i < n; i++) {
       var a = pts[Math.max(0, i - 1)], b = pts[Math.min(n - 1, i + 1)], p = pts[i], tx = b[0] - a[0], ty = b[1] - a[1], l = Math.sqrt(tx * tx + ty * ty) || 1; tx /= l; ty /= l;
       if (i) { var dx = p[0] - pts[i - 1][0], d2 = p[1] - pts[i - 1][1]; u += Math.sqrt(dx * dx + d2 * d2); }
-      var ed = Math.min(1, Math.min(i, n - 1 - i) / (n / 19)), ph = (Math.sin(u / S * 0.0125 - clock * 0.55) * 0.75 + Math.sin(u / S * 0.0068 + clock * 0.33 + 1) * 0.5) * ed;
+      var ed = Math.min(1, Math.min(i, n - 1 - i) / (n / 19)), ph = (Math.sin(u / S * 0.0125 - clock * 0.16) * 0.75 + Math.sin(u / S * 0.0068 + clock * 0.10 + 1) * 0.5) * ed;
       var h = half * w / 2 * (half > 1 ? 1 : 0.42 + 0.58 * Math.cos(ph)), nx = -ty, ny = tx, z = Math.sin(ph);
       out.push(p[0] - nx * h, p[1] - ny * h + dy, u / rep, -1, z, p[0] + nx * h, p[1] + ny * h + dy, u / rep, 1, z);
     }
@@ -106,7 +110,7 @@
       if (first) { o.x = p[0] * w; o.y = p[1] * h; o.r = p[2]; o.on = null; } else { o.x *= w / ow; o.y *= h / oh; }
     });
     dpr = Math.min(3, window.devicePixelRatio || 1); cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
-    draw(clock); if (first || !P.length) { buildStrap(); run(still ? 500 : 160); } else { buildStrap(); run(120); }
+    draw(clock); if (first || !P.length) { buildStrap(); run(still ? 500 : 420); } else { buildStrap(); run(120); }
     draw(clock);
   }
   function draw(t) {
@@ -208,7 +212,7 @@
   board.addEventListener('pointermove', function (e) { /* brushing past the strap pushes it */
     if (held || still) return;
     var b = board.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
-    if (mouse) { var dx = clamp(x - mouse[0], -30, 30), dy = clamp(y - mouse[1], -30, 30); P.forEach(function (p) { var d = Math.abs(p.x - x) + Math.abs(p.y - y); if (d < 46) { var f = (1 - d / 46) * 0.22; p.ox -= dx * f; p.oy -= dy * f; } }); }
+    if (mouse) { var dx = clamp(x - mouse[0], -30, 30), dy = clamp(y - mouse[1], -30, 30); P.forEach(function (p) { var d = Math.abs(p.x - x) + Math.abs(p.y - y); if (d < 46) { var f = (1 - d / 46) * 0.10; p.ox -= dx * f; p.oy -= dy * f; } }); }
     mouse = [x, y];
   });
   window.addEventListener('resize', lay);
