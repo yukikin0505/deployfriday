@@ -433,11 +433,28 @@ body .big h2{font-size: clamp(26px, 3.5vw, 50px)}
 body .big p{font-size: 18px}
 @media (max-width: 860px){body .big p{font-size: 17px}}
 /* homepage: a scroll cue you can actually see */
-#intro.seq .hint{display: flex; flex-direction: column; align-items: center; gap: 8px; bottom: 22px; font-size: 16px; line-height: 1; color: #FFFFFF; z-index: 3}
-.hint svg{display: block; animation: nudge 1.2s steps(6) infinite}
-@keyframes nudge{0%, 100%{transform: translateY(0)}50%{transform: translateY(8px)}}
+#intro.seq .hint{display: flex; flex-direction: row; justify-content: center; align-items: center; gap: 9px; bottom: 28px; font-size: 14px; line-height: 1; color: #FFFFFF; z-index: 3}
+.hint svg{display: block; width: 14px; height: 14px; animation: nudge 1.2s steps(6) infinite}
+@keyframes nudge{0%, 100%{transform: translateY(-3px)}50%{transform: translateY(5px)}}
 @media (max-width: 600px){#intro.seq .hint{bottom: 18px; gap: 6px; font-size: 13px}.hint svg{width: 14px; height: 14px}}
 @media (max-height: 480px){#intro.seq .hint{display: none}}
 @media (prefers-reduced-motion: reduce){.hint svg{animation: none}}
 @media (max-width: 600px){#intro.seq .hint{flex-direction: row; justify-content: center; bottom: 68px; gap: 8px}.hint svg{width: 13px; height: 13px; animation-name: nudge2}}
 @keyframes nudge2{0%, 100%{transform: translateY(-2px)}50%{transform: translateY(2px)}}
+/* what is a deploy: a full screen, words on the left, the same idea drawn on the right */
+#what{position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 48px 88px; min-height: 100vh; min-height: 100svh; padding: 64px var(--in); box-sizing: border-box}
+.wtxt{display: flex; flex-direction: column; gap: 24px}
+.wtxt .def + .def{margin-top: -4px}
+.ships{display: flex; flex-direction: column; gap: 40px}
+.ship{display: grid; grid-template-columns: minmax(0, 1fr) minmax(48px, 0.8fr) minmax(0, 1fr); align-items: start; gap: 18px}
+.ship .tile{margin: 0 0 12px; max-width: none}
+.ship .tile svg{width: 44%; height: 44%}
+.node span{display: block; font-size: var(--t5); text-align: center; color: #0B24C4}
+.ship.old .tile{background: none; color: #0B24C4; box-shadow: inset 0 0 0 3px #0B24C4}
+.wire{position: relative; height: 0; padding-bottom: calc((100% / 0.8)); overflow: hidden}
+.wire::before{content: ""; position: absolute; left: 0; right: 0; top: calc(50% - 4px); height: 8px; background: repeating-linear-gradient(90deg, #0B24C4 0 8px, transparent 8px 20px); animation: wire 0.9s steps(5) infinite}
+.wire i{position: absolute; right: 0; top: 50%; width: 8px; height: 8px; margin-top: -4px; background: #0B24C4; box-shadow: -8px -8px 0 #0B24C4, -8px 8px 0 #0B24C4, -16px -16px 0 #0B24C4, -16px 16px 0 #0B24C4, -8px 0 0 #F3F3EE, -16px 0 0 #F3F3EE, -16px -8px 0 #F3F3EE, -16px 8px 0 #F3F3EE}
+.ship.ours .wire::before{animation-duration: 0.5s}
+@keyframes wire{to{background-position-x: 20px}}
+@media (max-width: 860px){#what{grid-template-columns: minmax(0, 1fr); min-height: 0; padding: 64px var(--in) 72px; gap: 48px}.ships{gap: 28px; max-width: 460px}}
+@media (prefers-reduced-motion: reduce){.wire::before{animation: none}}
