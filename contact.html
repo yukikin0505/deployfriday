@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://deployfriday.live/contact.html">
 <meta property="og:image" content="https://deployfriday.live/share.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="site.css?v=80">
+<link rel="stylesheet" href="site.css?v=82">
 <style>
 body{margin:0;background:#F3F3EE;color:#0B0B12;font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
 a{color:inherit}a:hover{opacity:.8}
@@ -45,7 +45,8 @@ button,input{font-family:inherit}
 <p>We work with companies, DJs, brands, creatives and organizations. Tell us what you have in mind and we'll write back.</p>
 </div>
 <form id="talk">
-<label for="topic">what's it about?</label>
+<label for="topic" id="topicl">what's it about?</label>
+<div class="pickw">
 <select id="topic" required>
 <option value="" disabled selected>select</option>
 <option data-k="host">Host a deploy</option>
@@ -57,6 +58,7 @@ button,input{font-family:inherit}
 <option>Press</option>
 <option>Others</option>
 </select>
+</div>
 <label for="name">name</label>
 <input id="name" type="text" autocomplete="name" required>
 <label for="email">email</label>
@@ -112,6 +114,46 @@ if (location.hash === "#host") { /* arriving from a "Host a deploy" button */
       .catch(failed)
       .then(function () { window.clearTimeout(timer); busy = false; button.disabled = false; });
   });
+})();
+</script>
+<script>
+/* the topic list as a setup window. The real select stays underneath, so the form works the same (and still works without this) */
+(function () {
+  var sel = document.getElementById("topic"), wrap = sel.parentNode, opts = Array.prototype.slice.call(sel.options, 1), cur = 0, typed = "", tt;
+  var box = document.createElement("div"), pop = document.createElement("div");
+  box.className = "pick"; box.tabIndex = 0;
+  box.setAttribute("role", "combobox"); box.setAttribute("aria-haspopup", "listbox"); box.setAttribute("aria-expanded", "false"); box.setAttribute("aria-controls", "topicp"); box.setAttribute("aria-labelledby", "topicl topicv"); box.setAttribute("aria-required", "true");
+  box.innerHTML = '<span id="topicv"></span><svg viewBox="0 0 7 4" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h7v1h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1z"/></svg>';
+  pop.className = "popw"; pop.hidden = true;
+  pop.innerHTML = '<div class="btitle" aria-hidden="true"><span>Topic select</span></div><ul id="topicp" role="listbox" aria-labelledby="topicl"></ul>';
+  var ul = pop.querySelector("ul");
+  opts.forEach(function (o, i) {
+    var li = document.createElement("li"), b = document.createElement("b");
+    li.id = "topic" + i; li.setAttribute("role", "option"); b.textContent = o.text; li.appendChild(b); ul.appendChild(li);
+    li.addEventListener("mousemove", function () { mark(i); });
+    li.addEventListener("click", function () { choose(i); });
+  });
+  var lis = Array.prototype.slice.call(ul.children);
+  function show() { box.firstChild.textContent = sel.options[Math.max(0, sel.selectedIndex)].text; box.classList.toggle("none", sel.selectedIndex < 1); lis.forEach(function (l, i) { l.setAttribute("aria-selected", String(sel.selectedIndex === i + 1)); }); }
+  function mark(i) { cur = (i + lis.length) % lis.length; lis.forEach(function (l, k) { l.classList.toggle("sel", k === cur); }); box.setAttribute("aria-activedescendant", lis[cur].id); }
+  function open(on) { pop.hidden = !on; box.setAttribute("aria-expanded", String(on)); if (on) mark(Math.max(0, sel.selectedIndex - 1)); else box.removeAttribute("aria-activedescendant"); }
+  function choose(i) { sel.selectedIndex = i + 1; sel.dispatchEvent(new Event("change", { bubbles: true })); show(); open(false); box.focus(); }
+  box.addEventListener("click", function () { open(pop.hidden); });
+  box.addEventListener("keydown", function (e) {
+    var k = e.key, was = !pop.hidden;
+    if (k === "ArrowDown" || k === "ArrowUp") { e.preventDefault(); if (!was) open(true); else mark(cur + (k === "ArrowDown" ? 1 : -1)); }
+    else if (k === "Enter" || (k === " " && !typed)) { e.preventDefault(); if (was) choose(cur); else open(true); }
+    else if (k === "Escape" && was) { e.preventDefault(); open(false); }
+    else if (k === "Home" && was) { e.preventDefault(); mark(0); } else if (k === "End" && was) { e.preventDefault(); mark(lis.length - 1); }
+    else if (k.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); typed += k.toLowerCase(); clearTimeout(tt); tt = setTimeout(function () { typed = ""; }, 700); for (var i = 0; i < opts.length; i++) if (opts[i].text.toLowerCase().indexOf(typed) === 0) { if (!was) open(true); mark(i); break; } }
+  });
+  box.addEventListener("blur", function () { setTimeout(function () { if (document.activeElement !== box) open(false); }, 120); });
+  pop.addEventListener("mousedown", function (e) { e.preventDefault(); });
+  document.addEventListener("pointerdown", function (e) { if (!wrap.contains(e.target)) open(false); });
+  document.getElementById("topicl").addEventListener("click", function (e) { e.preventDefault(); box.focus(); });
+  sel.tabIndex = -1; sel.setAttribute("aria-hidden", "true"); sel.addEventListener("focus", function () { setTimeout(function () { box.focus(); }, 0); });
+  sel.form.addEventListener("reset", function () { setTimeout(show, 0); });
+  wrap.appendChild(box); wrap.appendChild(pop); show();
 })();
 </script>
 <script src="lines.js?v=1" defer></script>
