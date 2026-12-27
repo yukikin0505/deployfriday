@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://deployfriday.live/">
 <meta property="og:image" content="https://deployfriday.live/share.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="site.css?v=55">
+<link rel="stylesheet" href="site.css?v=56">
 <style>
 html,.c0{background:#0B24C4}
 body{margin:0;background:#0B24C4;color:#0B0B12;font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
@@ -164,8 +164,10 @@ button,input{font-family:inherit}
     frame = 9 + Math.ceil(seg(p, 0.03, 0.42) * 10);
     swap = djReady ? seg(p, 0.45, 0.62) : 0;
     turn = seg(p, 0.6, 0.94); turn = turn * turn * (3 - 2 * turn);
-    if (swap > 0 && !timer) timer = window.setInterval(function () { if (document.hidden) return; spin = (spin + 1) % DJ.rot; draw(); }, 80);
-    if (swap === 0 && timer) { window.clearInterval(timer); timer = 0; }
+    var end = p > 0.985;
+    if (!end) spin = Math.floor(seg(p, 0.45, 0.985) * DJ.rot * 3) % DJ.rot; /* the scroll turns the discs... */
+    if (end && swap > 0 && !timer) timer = window.setInterval(function () { if (document.hidden) return; spin = (spin + 1) % DJ.rot; draw(); }, 80); /* ...and at the end they keep going */
+    if (!end && timer) { window.clearInterval(timer); timer = 0; }
     if (hint) hint.style.opacity = Math.max(0, 1 - p * 8).toFixed(2);
     draw();
   }
