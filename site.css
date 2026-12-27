@@ -558,3 +558,9 @@ p{text-wrap: wrap}
 #intro.seq .hint{bottom: calc(var(--edge) - 2px)}
 .foot .row{min-height: 0; padding: calc(var(--edge) - 4px) 0}
 @media (max-width: 600px){#intro.seq .hint{bottom: calc(var(--edge) + 46px)}.pxlap{--h: clamp(100px, 100vh - 590px, 190px); --h: clamp(100px, 100svh - 590px, 190px); margin-top: 10px}}
+/* default settings: a plain title, not a bubble */
+#why .cv > .c11{margin: 0 0 24px; padding: 0; background: none; color: #0B24C4; box-shadow: none}
+#why .cv > .c11::before{content: "> "}
+#why .cv > .c11::after{content: none}
+/* the last drawing ends in a point, so the line can sit closer to it */
+@media (min-width: 861px){.flow{padding-bottom: calc(var(--sec) - 44px) !important}}
