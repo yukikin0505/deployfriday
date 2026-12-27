@@ -630,8 +630,6 @@ a, button, label, summary, [role="button"], .mem summary, .bios a, .pick, .popw 
   #what .ships{width: calc(var(--tile) * 2 + clamp(130px, 13vw, 170px)); gap: 32px}
   #what .node, #what .tile{width: var(--tile)}
   #what .tile{height: var(--tile)}
-  body #what .def{font-size: clamp(17px, min(1.45vw, 2.6svh), 21px)}
-  body #what .c11{font-size: clamp(20px, min(2.2vw, 3.8svh), 30px) !important}
 }
 @media (max-width: 860px){#what{align-content: center}}
 #what .ship{grid-template-columns: var(--tile) minmax(0, 1fr) var(--tile)}
@@ -646,3 +644,5 @@ a, button, label, summary, [role="button"], .mem summary, .bios a, .pick, .popw 
   .wtxt{gap: 12px}
 }
 #what .node span{white-space: nowrap; margin: 0 -14px}
+#what .lead1{color: #33333D}
+body .big p{font-size: var(--t4) !important; line-height: 1.6}
