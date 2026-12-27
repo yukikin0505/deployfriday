@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://deployfriday.live/">
 <meta property="og:image" content="https://deployfriday.live/share.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="site.css?v=74">
+<link rel="stylesheet" href="site.css?v=75">
 <style>
 html,.c0{background:#0B24C4}
 body{margin:0;background:#0B24C4;color:#0B0B12;font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
@@ -45,11 +45,11 @@ button,input{font-family:inherit}
 <div id="top">
 <h1 style="margin: 0; font-weight: 600; font-size: var(--t1); line-height: 1.08; letter-spacing: -0.03em"><span id="title1" aria-label="Never deploy on a Friday.">Never deploy on a Friday.</span> <span id="typed" aria-label="We're deploying anyway.">We're deploying anyway.</span></h1>
 <div class="hint" id="hint" aria-hidden="true"><span>scroll</span><svg viewBox="0 0 9 9" width="18" height="18" fill="currentColor" shape-rendering="crispEdges"><path d="M4 0h1v8h-1zM0 4h1v1h-1zM1 5h1v1h-1zM2 6h1v1h-1zM3 7h1v1h-1zM5 7h1v1h-1zM6 6h1v1h-1zM7 5h1v1h-1zM8 4h1v1h-1zM4 8h1v1h-1z"/></svg></div>
-<div class="pxlap" id="lap" role="img" aria-label="Retro laptop. The screen says: friday, after work. code freeze: on. deploying: music. target: real employees. status: live. As you scroll it closes and turns into a DJ mixer with spinning discs."></div>
-<p class="lead">DJ sets inside tech offices. Friday, after work. <br>New music, pushed live to real employees.</p>
+<a href="#" class="hint uphint" id="uphint"><span>back to top</span><svg viewBox="0 0 9 9" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 0h1v9h-1zM3 1h3v1h-3zM2 2h1v1h-1zM6 2h1v1h-1zM1 3h1v1h-1zM7 3h1v1h-1zM0 4h1v1h-1zM8 4h1v1h-1z"/></svg></a>
+<div class="pxlap" id="lap" role="img" aria-label="Pixel art laptop. The code on its screen says: if friday, close the laptop, deploy music. As you scroll it closes and turns into a DJ mixer playing to the beat."></div>
+<p class="lead">DJ sets inside tech offices. Friday, after work. New music, pushed live to real employees.</p>
 <div class="cta">
 <a href="contact.html#host" class="c9">Host a deploy</a>
-<a href="deploys.html" class="c4 sub">first deploys coming soon</a>
 </div>
 </div>
 <div class="corner left">
@@ -70,7 +70,7 @@ button,input{font-family:inherit}
 <script>
 (function () {
   var intro = document.getElementById("intro"), hero = document.getElementById("top"), lap = document.getElementById("lap");
-  var first = document.getElementById("title1"), second = document.getElementById("typed"), hint = document.getElementById("hint");
+  var first = document.getElementById("title1"), second = document.getElementById("typed"), hint = document.getElementById("hint"), up = document.getElementById("uphint");
   if (!intro || !hero || !lap || !first || !second) return;
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var header = intro.querySelector("header");
@@ -79,7 +79,7 @@ button,input{font-family:inherit}
     window.addEventListener("pageshow", function (e) { if (e.persisted) { home(); reveal(false); window.setTimeout(function () { reveal(true); }, 250); } });
   }
   var SYM = "#$%&@*/<>{}[]=+;!?_~^", N = 20;
-  var G = { cw: 181, ch: 161 };
+  var G = { cw: 232, ch: 228, x: 122, y: 158, w: 208 }; /* one frame; then the closed laptop: its middle and width */
   function split(node) {
     var text = node.textContent, out = [];
     node.textContent = "";
@@ -105,17 +105,17 @@ button,input{font-family:inherit}
   header.insertBefore(cv, header.firstChild);
   var ctx = cv.getContext("2d"), img = new Image(), ready = false;
   img.onload = function () { ready = true; draw(); };
-  img.src = "laptop-v8.png";
-  /* the mixer: 9 tilts down, 16 disc positions across */
-  var DJ = { cw: 142, ch: 66, steps: 9, rot: 16 }, dj = new Image(), djReady = false, off = document.createElement("canvas"), octx = off.getContext("2d");
+  img.src = "laptop9.png";
+  /* the mixer: 9 tilts down, two beats in 16 steps across */
+  var DJ = { cw: 240, ch: 148, steps: 9, rot: 16, w: 214, h: 110 }, dj = new Image(), djReady = false, off = document.createElement("canvas"), octx = off.getContext("2d");
   dj.onload = function () { djReady = true; draw(); };
-  dj.src = "djset.png?v=3";
-  var swap = 0, turn = 0, spin = 0, timer = 0, B = 20, noise = [];
+  dj.src = "mixer9.png";
+  var live = false, swap = 0, turn = 0, spin = 0, timer = 0, B = 20, noise = [];
   for (var q = 0; q < B * B; q++) noise.push((q + 0.5) / (B * B));
   for (q = B * B - 1; q > 0; q--) { var z = Math.floor(Math.random() * (q + 1)), t = noise[q]; noise[q] = noise[z]; noise[z] = t; }
   intro.classList.add("seq");
   var late = intro.querySelectorAll(".late");
-  var shown = false, run = 0, typedAll = false, frame = 9, queued = false;
+  var shown = false, run = 0, typedAll = false, frame = 0, queued = false;
   var dpr = 1, HW = 0, HH = 0, base = null;
   function cursor(n) { spans.forEach(function (s, k) { s.classList.toggle("cur", k === n); }); }
   function type(i, id) {
@@ -155,19 +155,21 @@ button,input{font-family:inherit}
     update();
   }
   function home() { window.scrollTo({ top: 0, behavior: "instant" }); }
+  function snap(k) { var n = Math.round(k); return n >= 1 && Math.abs(k - n) < 0.2 ? n : k; } /* whole pixels when we are close, so the drawing stays sharp */
   function seg(p, a, b) { return Math.max(0, Math.min(1, (p - a) / (b - a))); }
   /* the title types on arrival; scrolling closes the laptop, it breaks into pixels and comes back as a mixer */
   function update() {
     queued = false;
     var range = intro.offsetHeight - window.innerHeight;
     var p = range > 0 ? Math.max(0, Math.min(1, window.scrollY / range)) : 1;
-    frame = 9 + Math.ceil(seg(p, 0.03, 0.42) * 10);
-    swap = djReady ? seg(p, 0.45, 0.62) : 0;
+    frame = Math.ceil(seg(p, 0.03, 0.42) * 10);
+    live = p > 0.985; swap = djReady ? seg(p, 0.45, 0.62) : 0;
     turn = seg(p, 0.6, 0.94); turn = turn * turn * (3 - 2 * turn);
     var end = p > 0.985;
     if (!end) spin = Math.floor(seg(p, 0.45, 0.985) * DJ.rot * 3) % DJ.rot; /* the scroll turns the discs... */
-    if (end && swap > 0 && !timer) timer = window.setInterval(function () { if (document.hidden) return; spin = (spin + 1) % DJ.rot; draw(); }, 80); /* ...and at the end they keep going */
+    if (end && swap > 0 && !timer) timer = window.setInterval(function () { if (document.hidden) return; spin = (spin + 1) % DJ.rot; draw(); }, 58); /* ...and at the end they keep going */
     if (!end && timer) { window.clearInterval(timer); timer = 0; }
+    if (up) up.classList.toggle("on", live);
     if (hint) hint.style.opacity = Math.max(0, 1 - p * 8).toFixed(2);
     draw();
   }
@@ -176,16 +178,19 @@ button,input{font-family:inherit}
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, cv.width, cv.height);
     ctx.imageSmoothingEnabled = false;
-    var bx = Math.round(base.x * dpr), by = Math.round(base.y * dpr), bw = Math.round(base.w * dpr), bh = Math.round(base.h * dpr);
+    var k0 = base.h * dpr / G.ch, k = snap(k0), bw = Math.round(G.cw * k), bh = Math.round(G.ch * k), bx = Math.round((base.x + base.w / 2) * dpr - bw / 2), by = Math.round((base.y + base.h / 2) * dpr - bh / 2);
+    if (k < 1) { ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high"; }
     if (swap < 1) ctx.drawImage(img, frame * G.cw, 0, G.cw, G.ch, bx, by, bw, bh);
     if (swap <= 0) return;
-    /* starts exactly as wide as the closed laptop, ends filling the same space face on */
-    var s0 = bw / DJ.cw, s1 = Math.max(s0, Math.min(cv.width * 0.92 / 134, bh * 0.94 / 47)), S = s0 + (s1 - s0) * turn;
-    var w = Math.round(DJ.cw * S), h = Math.round(DJ.ch * S), x = Math.round(bx + (bw - w) / 2), y = Math.round(by + bh * (0.65 - 0.15 * turn) - h / 2);
+    /* starts exactly where the closed laptop was, ends face on in the same space, with room around it */
+    var s0 = G.w * k / DJ.cw, s1 = snap(Math.min(cv.width * 0.78 / DJ.w, base.h * dpr * 0.94 / DJ.h)), S = s0 + (s1 - s0) * turn;
+    var w = Math.round(DJ.cw * S), h = Math.round(DJ.ch * S), mx = bx + G.x * k, my = by + G.y * k, ex = (base.x + base.w / 2) * dpr, ey = (base.y + base.h / 2) * dpr;
+    var x = Math.round(mx + (ex - mx) * turn - w / 2), y = Math.round(my + (ey - my) * turn - h / 2) - (live && spin % 8 < 2 ? Math.round(S) : 0); /* a small nod on every beat */
     var sx = spin * DJ.cw, sy = Math.round(turn * (DJ.steps - 1)) * DJ.ch;
+    if (S < 1) { ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high"; }
     if (swap >= 1) { ctx.drawImage(dj, sx, sy, DJ.cw, DJ.ch, x, y, w, h); return; }
     off.width = bw; off.height = bh;
-    octx.imageSmoothingEnabled = false;
+    octx.imageSmoothingEnabled = S < 1;
     octx.drawImage(dj, sx, sy, DJ.cw, DJ.ch, x - bx, y - by, w, h);
     for (var k = 0; k < B * B; k++) {
       var cx = k % B, cy = Math.floor(k / B), x0 = Math.round(cx * bw / B), y0 = Math.round(cy * bh / B), x1 = Math.round((cx + 1) * bw / B), y1 = Math.round((cy + 1) * bh / B);
@@ -202,7 +207,7 @@ button,input{font-family:inherit}
   window.setTimeout(glitch, 2500);
 })();
 </script>
+<script src="lines.js?v=1" defer></script>
 <script src="bg.js?v=13" defer></script>
-<script src="particles.js?v=2" defer></script>
 </body>
 </html>

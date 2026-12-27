@@ -38,7 +38,7 @@
     for (i = 0; i < N; i++) { var q = P[(i + 1) % N]; area += P[i].x * q.y - q.x * P[i].y; }
     area /= 2; var push = clamp(0.34 - area * turn / full, -0.2, 0.6) * 2000 * S * turn; /* keeps the loop open, and undoes it when it folds over itself */
     P.forEach(function (p, j) {
-      var a = P[Math.max(0, j - 1)], b = P[Math.min(N - 1, j + 1)], tx = b.x - a.x, ty = b.y - a.y, l = Math.sqrt(tx * tx + ty * ty) || 1, vx = (p.x - p.ox) * 0.965, vy = (p.y - p.oy) * 0.965;
+      var a = P[Math.max(0, j - 1)], b = P[Math.min(N - 1, j + 1)], tx = b.x - a.x, ty = b.y - a.y, l = Math.sqrt(tx * tx + ty * ty) || 1, vx = (p.x - p.ox) * 0.90, vy = (p.y - p.oy) * 0.90;
       var fx = (Math.sin(p.y / S * 0.013 + t * 0.26) + Math.sin(p.x / S * 0.009 - t * 0.17 + 2)) * 42 * S * f + ty / l * push + C.ux * 26 * S, fy = (Math.sin(p.x / S * 0.012 - t * 0.22 + 1) + Math.sin(p.y / S * 0.010 + t * 0.15)) * 42 * S * f - tx / l * push + C.uy * 26 * S;
       if (p.x < 14) fx += (14 - p.x) * 60; if (p.x > W - 14) fx -= (p.x - W + 14) * 60; if (p.y < 10) fy += (10 - p.y) * 40; if (p.y > H - 14) fy -= (p.y - H + 14) * 60;
       p.ox = p.x; p.oy = p.y; p.x += vx + fx * h * h; p.y += vy + fy * h * h;
@@ -48,10 +48,10 @@
       var m = P.map(function (p, j) { var a = P[Math.max(0, j - 1)], b = P[Math.min(N - 1, j + 1)], c = P[Math.max(0, j - 3)], d = P[Math.min(N - 1, j + 3)]; return j < 3 || j > N - 4 ? [0, 0] : [((a.x + b.x) / 2 - p.x) * 0.3 + ((a.x + b.x) * 0.625 - (c.x + d.x) * 0.125 - p.x) * 0.3, ((a.y + b.y) / 2 - p.y) * 0.3 + ((a.y + b.y) * 0.625 - (c.y + d.y) * 0.125 - p.y) * 0.3]; });
       P.forEach(function (p, j) { p.x += m[j][0]; p.y += m[j][1]; p.ox += m[j][0]; p.oy += m[j][1]; });
     }
-    for (n = 0; n < 22; n++) {
+    for (n = 0; n < 56; n++) {
       pins();
       for (i = 1; i < 5; i++) { var k = 0.2 / i; [P[i], P[N - 1 - i]].forEach(function (p) { p.x += (C.x + C.ux * seg * i - p.x) * k; p.y += (C.y + C.uy * seg * i - p.y) * k; }); } /* leaves the clip straight */
-      for (i = 0; i < N - 1; i++) link(P[i], P[i + 1], seg, 1, 0);
+      if (n % 2) for (i = N - 2; i >= 0; i--) link(P[i], P[i + 1], seg, 1, 0); else for (i = 0; i < N - 1; i++) link(P[i], P[i + 1], seg, 1, 0);
       if (n % 4 === 0) { for (i = 0; i < N - 2; i++) link(P[i], P[i + 2], seg * 1.93, 0.3, -1); for (i = 0; i < N - 5; i++) link(P[i], P[i + 5], seg * 4.5, 0.3, -1); for (i = 0; i < N - 11; i++) link(P[i], P[i + 11], seg * 7, 0.22, -1); }
     }
     pins();
@@ -118,12 +118,12 @@
       if (o.stk) return;
       var b = still || o === held ? 0 : 1;
       o.px = o.x + Math.sin(t * 0.45 + o.a) * 3 * b; o.py = o.y + Math.sin(t * 0.7 + o.a * 1.7) * 5 * b; o.pr = o.r + Math.sin(t * 0.5 + o.a) * 0.7 * b;
-      put(o, S * (1 + o.lift * 0.06));
+      put(o, S * (1 + o.lift * 0.025));
     });
     its.forEach(function (o) {
       if (!o.stk) return;
       if (o.on && o !== held) {
-        var q = o.on, a = q.pr * Math.PI / 180, k = S * (1 + q.lift * 0.06);
+        var q = o.on, a = q.pr * Math.PI / 180, k = S * (1 + q.lift * 0.025);
         o.px = q.px + (o.lx * Math.cos(a) - o.ly * Math.sin(a)) * k; o.py = q.py + (o.lx * Math.sin(a) + o.ly * Math.cos(a)) * k; o.pr = q.pr + o.lr;
         o.x = o.px; o.y = o.py; o.r = o.pr; o.el.classList.toggle('hid', q.flip.classList.contains('on') !== o.back);
         put(o, k);
@@ -137,7 +137,7 @@
     its.forEach(function (o) {
       o.lift += ((o === held ? 1 : 0) - o.lift) * Math.min(1, dt * 14);
       if (o === held || o.stk) return;
-      var k = Math.exp(-2.1 * dt);
+      var k = Math.exp(-6.5 * dt);
       o.x += o.vx * dt; o.y += o.vy * dt; o.r += o.vr * dt; o.vx *= k; o.vy *= k; o.vr *= k;
       var mx = o.w * S * 0.42, my = o.h * S * 0.42;
       if (o.x < mx) { o.x = mx; o.vx = Math.abs(o.vx) * 0.6; o.vr *= -1; } if (o.x > W - mx) { o.x = W - mx; o.vx = -Math.abs(o.vx) * 0.6; o.vr *= -1; }
@@ -186,7 +186,7 @@
       if (Math.abs(dx) + Math.abs(dy) > 6) moved = true;
       o.x = clamp(ox + dx, 0, W); o.y = clamp(oy + dy, o.stk ? -bar.offsetHeight : 0, H);
       o.vx = o.vx * 0.6 + (e.clientX - lx) / dt * 0.4; o.vy = o.vy * 0.6 + (e.clientY - ly) / dt * 0.4;
-      if (!o.stk) o.r += clamp((e.clientX - lx) * 0.12, -3, 3);
+      if (!o.stk) o.r = clamp(o.r + clamp((e.clientX - lx) * 0.025, -0.6, 0.6), -14, 14);
       lx = e.clientX; ly = e.clientY; lt = e.timeStamp;
       if (still) { draw(0); if (o.hang) { run(12); drawStrap(); } }
     });
@@ -197,7 +197,7 @@
       if (o.stk) { if (click) tap(o); else stick(o); if (still) draw(0); return; }
       if (click) { o.vx = o.vy = 0; tap(o); return; }
       if (e.timeStamp - lt > 90) { o.vx = o.vy = 0; }
-      o.vx = clamp(o.vx, -1700, 1700); o.vy = clamp(o.vy, -1700, 1700); o.vr = o.vx * 0.05;
+      o.vx = clamp(o.vx, -520, 520); o.vy = clamp(o.vy, -520, 520); o.vr = o.vx * 0.02;
     }
     o.el.addEventListener('pointerup', up); o.el.addEventListener('pointercancel', up);
     o.el.addEventListener('focus', function () { if (o.el.matches(':focus-visible')) raise(o); });
