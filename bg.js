@@ -20,18 +20,18 @@
     'await weekend.start();'
   ];
   var MUSIC = [
-    '♪ ♫ ♪ ♩ ♬ ♪ ♫ ♩',
     'bpm: 128',
-    'kick · snare · hat · clap',
-    '▁▂▃▅▇▅▃▂▁▂▃▅▇▅▃▂',
-    'drop in 3 · 2 · 1',
-    '♩ = 124',
+    'kick, snare, hat, clap',
+    'drop in 3, 2, 1',
     'fade in: bass',
-    'side A · track 01',
-    '4/4  ▮▯▯▯ ▮▯▯▯',
-    '♫ now playing ♫'
+    'side a, track 01',
+    'now playing: friday',
+    'mix.next(track);',
+    'cue the next record',
+    'play it one more time',
+    'volume: up'
   ];
-  var GLITCH = '♪♫♩♬01<>/=;';
+  var GLITCH = '01<>/=;{}';
   var FONT = "13px ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace";
   var ROW = 24;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -46,7 +46,7 @@
     var ctx = canvas.getContext('2d');
     var corner = !!host.querySelector('.corner'); /* keep the code clear of the contact lines */
     var light = host.classList.contains('hero'), INK = light ? 'rgba(11,36,196,' : 'rgba(255,255,255,', dim = light ? 0.75 : 1; /* blue code on the light pages */
-    var w = 0, h = 0, cw = 8, lines = [], running = false, raf = 0, last = 0, onScreen = true;
+    var w = 0, h = 0, cw = 8, lines = [], keep = [], running = false, raf = 0, last = 0, onScreen = true;
 
     function size() {
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -55,6 +55,17 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.font = FONT; ctx.textBaseline = 'top';
       cw = ctx.measureText('M').width;
+      /* real text and form fields: the code passes behind them, never through them */
+      var hr = host.getBoundingClientRect(), els = host.querySelectorAll('h1, p, .say > span, .cta, .chips, form');
+      keep = [];
+      for (var i = 0; i < els.length; i++) {
+        var e = els[i].getBoundingClientRect();
+        if (e.width && e.height) keep.push([e.left - hr.left - 14, e.top - hr.top - 20, e.right - hr.left + 14, e.bottom - hr.top + 6]);
+      }
+    }
+    function covered(x, y) {
+      for (var i = 0; i < keep.length; i++) if (x > keep[i][0] && x < keep[i][2] && y > keep[i][1] && y < keep[i][3]) return true;
+      return false;
     }
 
     function target() { return Math.max(5, Math.min(26, Math.floor((w * h) / 42000))); }
@@ -125,17 +136,17 @@
         if (edge <= 0) continue;
         for (var c = 0; c < l.len; c++) {
           var ch, a;
-          if (c < m) { ch = l.music.charAt(c); a = 0.5; }
+          if (c < m) { ch = l.music.charAt(c); a = 0.36; }
           else if (c === m && l.phase === 'morph') { ch = GLITCH.charAt(Math.floor(Math.random() * GLITCH.length)); a = 0.6; }
           else if (c < typed) { ch = l.code.charAt(c); a = 0.2; }
           else { continue; }
-          if (!ch || ch === ' ') continue;
+          if (!ch || ch === ' ' || covered(l.x + c * cw, l.y)) continue;
           ctx.fillStyle = INK + (dim * a * l.alpha * edge).toFixed(3) + ')';
           ctx.fillText(ch, l.x + c * cw, l.y);
         }
-        if (l.phase === 'type') {
+        if (l.phase === 'type' && !covered(l.x + typed * cw, l.y)) {
           ctx.fillStyle = INK + (dim * 0.35 * edge).toFixed(3) + ')';
-          ctx.fillRect(l.x + typed * cw, l.y + 1, cw * 0.6, 13);
+          ctx.fillText('_', l.x + typed * cw, l.y);
         }
       }
     }
@@ -157,6 +168,7 @@
     draw();
 
     window.addEventListener('resize', function () { size(); draw(); });
+    window.addEventListener('load', function () { size(); draw(); });
     document.addEventListener('visibilitychange', sync);
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) { onScreen = entries[0].isIntersecting; sync(); }).observe(host);

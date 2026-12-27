@@ -75,7 +75,8 @@ a, button, label, [role="button"]{cursor: url(pointer.png) 10 0, pointer}
 #talk input, #talk select, #talk textarea{width: 100%; box-sizing: border-box; margin: 0 0 30px; padding: 8px 0 10px; border: 0; border-bottom: 1.5px solid #FFFFFF; border-radius: 0; background: none; color: #FFFFFF; font: inherit; font-size: 17px; line-height: 1.4; appearance: none; -webkit-appearance: none; resize: vertical}
 #talk select{padding-right: 28px; background: #0B24C4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 4' shape-rendering='crispEdges'%3E%3Cpath fill='%23fff' d='M0 0h7v1h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1z'/%3E%3C/svg%3E") right center / 14px 8px no-repeat}
 #talk select:invalid{color: #C9D0F5}
-#talk :focus-visible{outline: 2px solid #FFFFFF; outline-offset: 4px}
+#talk button:focus-visible{outline: 2px solid #FFFFFF; outline-offset: 8px}
+#talk input:focus, #talk select:focus, #talk textarea:focus{outline: none; box-shadow: 0 1.5px 0 #FFFFFF}
 #sent{margin: 14px 0 0; font-size: 13px; line-height: 1.5; color: #C9D0F5}
 @media (max-width: 600px){.talk{padding: 48px var(--hero) 72px; gap: 48px}}
 #intro.seq{height: 290vh; height: calc(100svh + 190vh)}
@@ -329,3 +330,8 @@ html{scroll-behavior: smooth}
 .tline{margin: 0}
 .thead .c11{margin-bottom: 8px}
 #talk textarea::placeholder{color: #C9D0F5; opacity: 1}
+/* no pale box when the browser fills a field in */
+#talk input:-webkit-autofill, #talk input:-webkit-autofill:hover, #talk input:-webkit-autofill:focus{-webkit-text-fill-color: #FFFFFF; caret-color: #FFFFFF; transition: background-color 99999s 99999s}
+#talk{position: relative}
+.one #sent{position: absolute; top: 100%; left: 0; margin-top: 6px}
+@media (max-width: 760px) and (min-height: 700px){.one .say p{display: block; font-size: 14px}}
