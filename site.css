@@ -381,3 +381,4 @@ html{scroll-behavior: smooth}
 @media (max-height: 640px){.c3{padding: 12px 0}}
 @media (min-width: 761px) and (min-height: 641px){.one .talk{padding-bottom: 86px}}
 @media (max-width: 760px) and (min-height: 641px){.one .talk{padding-bottom: 76px}}
+@media (min-width: 761px){.c6{gap: 44px}.ddm{right: auto; left: -24px}}
