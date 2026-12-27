@@ -275,7 +275,7 @@ html{scroll-behavior: smooth}
 /* homepage: words over the mixer */
 @media (max-width: 600px){#intro.seq .hint{display: none}}
 /* deploy page: title and one button, then one step at a time */
-.full{min-height: calc(100vh - 86px); min-height: calc(100svh - 86px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-bottom: 104px}
+.full{min-height: calc(100vh - 75px); min-height: calc(100svh - 75px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-bottom: 104px}
 .full .c9{display: inline-flex; margin: 28px 4px 8px}
 #how{padding: var(--v) var(--in) 0; box-sizing: border-box}
 .step{display: grid; grid-template-columns: minmax(0, 620px) minmax(0, 1fr); align-items: center; gap: 72px; min-height: 86vh; min-height: 86svh; padding: 40px 0; box-sizing: border-box}
@@ -376,9 +376,9 @@ html{scroll-behavior: smooth}
 .cv > .c11{margin-bottom: 32px}
 @media (max-width: 860px){#why .big{padding-bottom: 40px}#why .whys{padding: 24px var(--in) 48px}.cv{padding-top: 24px}}
 /* the top bar keeps the same distance from the edge as the text at the bottom */
-.c3{padding: 21px 0}
-@media (max-width: 760px){.c3{padding: 16px 0}}
+.c3{padding: 15px 0}
+@media (max-width: 760px){.c3{padding: 13px 0}}
 @media (max-height: 640px){.c3{padding: 12px 0}}
-@media (min-width: 761px) and (min-height: 641px){.one .talk{padding-bottom: 86px}}
-@media (max-width: 760px) and (min-height: 641px){.one .talk{padding-bottom: 76px}}
+@media (min-width: 761px) and (min-height: 641px){.one .talk{padding-bottom: 74px}}
+@media (max-width: 760px) and (min-height: 641px){.one .talk{padding-bottom: 70px}}
 @media (min-width: 761px){.c6{gap: 44px}.ddm{right: auto; left: -24px}}
