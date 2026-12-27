@@ -551,3 +551,10 @@ p{text-wrap: wrap}
 .c6 .c8{height: 23px; margin-bottom: 6px; padding: 0 11px; display: flex; align-items: center; box-sizing: border-box; line-height: 1}
 .c6 .c8::after{content: ""; position: absolute; inset: -14px -4px -8px}
 @media (max-width: 760px){.c6 .c7.here::before{left: -7px; right: -7px}.c6 .c8{padding: 0 8px}}
+/* one edge margin: above the logo, below the logo, and under the last line of a page */
+:root{--edge: 20px; --bh: calc(36px + 2 * var(--edge))}
+.c3 .mark{margin-bottom: var(--edge)}
+.corner{bottom: calc(var(--edge) - 7px)}
+#intro.seq .hint{bottom: calc(var(--edge) - 2px)}
+.foot .row{min-height: 0; padding: calc(var(--edge) - 4px) 0}
+@media (max-width: 600px){#intro.seq .hint{bottom: calc(var(--edge) + 46px)}.pxlap{--h: clamp(100px, 100vh - 590px, 190px); --h: clamp(100px, 100svh - 590px, 190px); margin-top: 10px}}
