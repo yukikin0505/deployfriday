@@ -623,3 +623,26 @@ html{cursor: url(cursor-s.png) 0 0, auto; cursor: -webkit-image-set(url(cursor-s
 a, button, label, summary, [role="button"], .mem summary, .bios a, .pick, .popw li{cursor: url(pointer-s.png) 8 0, pointer; cursor: -webkit-image-set(url(pointer-s.png) 1x, url(pointer-s-2x.png) 2x) 8 0, pointer; cursor: image-set(url(pointer-s.png) 1x, url(pointer-s-2x.png) 2x) 8 0, pointer}
 .it{cursor: url(pointer-s.png) 8 0, grab; cursor: -webkit-image-set(url(pointer-s.png) 1x, url(pointer-s-2x.png) 2x) 8 0, grab; cursor: image-set(url(pointer-s.png) 1x, url(pointer-s-2x.png) 2x) 8 0, grab}
 .it.held{cursor: grabbing}
+/* what is a deploy: exactly one screen, with the line at its bottom edge; the drawing and text grow with the screen */
+#what{min-height: calc(100vh - 28px); min-height: calc(100svh - 28px)}
+@media (min-width: 861px){
+  #what{--tile: clamp(150px, min((100svh - 268px) / 2, 16vw), 250px); grid-template-columns: minmax(0, 1fr) auto; gap: 48px clamp(48px, 6vw, 88px)}
+  #what .ships{width: calc(var(--tile) * 2 + clamp(130px, 13vw, 170px)); gap: 32px}
+  #what .node, #what .tile{width: var(--tile)}
+  #what .tile{height: var(--tile)}
+  body #what .def{font-size: clamp(17px, min(1.45vw, 2.6svh), 21px)}
+  body #what .c11{font-size: clamp(20px, min(2.2vw, 3.8svh), 30px) !important}
+}
+@media (max-width: 860px){#what{align-content: center}}
+#what .ship{grid-template-columns: var(--tile) minmax(0, 1fr) var(--tile)}
+#what .node, #what .tile{width: var(--tile)}
+#what .tile{height: var(--tile); aspect-ratio: auto}
+#what .wire{height: var(--tile); padding: 0}
+@media (max-width: 860px){
+  #what{--tile: clamp(66px, (100svh - 604px) / 2, 200px); gap: 28px}
+  #what .ships{gap: 18px; width: 100%; max-width: calc(var(--tile) * 2 + 190px)}
+  #what .tile{margin-bottom: 8px}
+  #what .c11{margin-bottom: 14px}
+  .wtxt{gap: 12px}
+}
+#what .node span{white-space: nowrap; margin: 0 -14px}
