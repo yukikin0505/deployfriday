@@ -428,3 +428,7 @@ body .hero h1 span:first-of-type{font-size: inherit}
 .stk.set > img{animation: press 0.22s steps(4)}
 @keyframes press{0%{transform: scale(1.07)}60%{transform: scale(0.96)}100%{transform: none}}
 @media (max-width: 760px){.bpage{min-height: 650px}}
+/* the one big statement on the about page keeps its own size */
+body .big h2{font-size: clamp(26px, 3.5vw, 50px)}
+body .big p{font-size: 18px}
+@media (max-width: 860px){body .big p{font-size: 17px}}
