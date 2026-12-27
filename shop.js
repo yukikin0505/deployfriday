@@ -12,16 +12,16 @@
   var badge = its.filter(function (o) { return o.hang; })[0];
 
   /* the strap: a loose loop of small links, both ends in the badge's clip, drifting as if there were no gravity */
-  var cv = document.getElementById('strap'), ctx = cv.getContext('2d'), tex = new Image(), dpr = 1;
-  var N = 52, LEN = 470, CLIP = 7, P = [], C = null, seg = 1, turn = 1, acc = 0, mouse = null;
-  tex.onload = function () { drawStrap(); };
-  tex.src = 'strap.webp';
+  var cv = document.getElementById('strap'), gl = cv.getContext('webgl', { antialias: true, premultipliedAlpha: true }), tex = new Image(), dpr = 1;
+  var N = 84, LEN = 1080, CLIP = 7, P = [], C = null, seg = 1, turn = 1, acc = 0, mouse = null;
+  tex.onload = function () { gpu(); drawStrap(); };
+  tex.src = 'strap.webp?v=2';
   function clip() { /* where the strap meets the badge */
     var a = badge.pr * Math.PI / 180, d = (badge.h / 2 - CLIP) * S;
     C = { x: badge.px + Math.sin(a) * d, y: badge.py - Math.cos(a) * d, ux: Math.sin(a), uy: -Math.cos(a) };
   }
   function buildStrap() {
-    var i, L = LEN * S, R = L / 6.6; seg = L / (N - 1); P = []; clip();
+    var i, L = LEN * S, R = L / 7.4; seg = L / (N - 1); P = []; clip();
     for (i = 0; i < N; i++) { var t = i / (N - 1) * Math.PI * 2, x = C.x + C.ux * R * (1 - Math.cos(t)) * 1.15 + C.uy * R * Math.sin(t) * 0.7, y = C.y + C.uy * R * (1 - Math.cos(t)) * 1.15 - C.ux * R * Math.sin(t) * 0.7; P.push({ x: x, y: y, ox: x, oy: y, w: 1 }); }
     var A = 0; for (i = 0; i < N; i++) { var q = P[(i + 1) % N]; A += P[i].x * q.y - q.x * P[i].y; } turn = A < 0 ? -1 : 1;
   }
@@ -36,11 +36,11 @@
   function tick(h) {
     var i, n, area = 0, full = LEN * S * LEN * S / 12.57, t = clock, f = still ? 0 : 1; clip();
     for (i = 0; i < N; i++) { var q = P[(i + 1) % N]; area += P[i].x * q.y - q.x * P[i].y; }
-    area /= 2; var push = clamp(0.55 - area * turn / full, -0.2, 0.9) * 2400 * S * turn; /* keeps the loop open, and undoes it when it folds over itself */
+    area /= 2; var push = clamp(0.34 - area * turn / full, -0.2, 0.6) * 2000 * S * turn; /* keeps the loop open, and undoes it when it folds over itself */
     P.forEach(function (p, j) {
       var a = P[Math.max(0, j - 1)], b = P[Math.min(N - 1, j + 1)], tx = b.x - a.x, ty = b.y - a.y, l = Math.sqrt(tx * tx + ty * ty) || 1, vx = (p.x - p.ox) * 0.984, vy = (p.y - p.oy) * 0.984;
-      var fx = (Math.sin(p.y / S * 0.013 + t * 0.62) + Math.sin(p.x / S * 0.009 - t * 0.41 + 2)) * 150 * S * f + ty / l * push + C.ux * 60 * S, fy = (Math.sin(p.x / S * 0.012 - t * 0.53 + 1) + Math.sin(p.y / S * 0.010 + t * 0.37)) * 150 * S * f - tx / l * push + C.uy * 60 * S;
-      if (p.x < 14) fx += (14 - p.x) * 60; if (p.x > W - 14) fx -= (p.x - W + 14) * 60; if (p.y < -40) fy += (-40 - p.y) * 40; if (p.y > H - 14) fy -= (p.y - H + 14) * 60;
+      var fx = (Math.sin(p.y / S * 0.013 + t * 0.62) + Math.sin(p.x / S * 0.009 - t * 0.41 + 2)) * 190 * S * f + ty / l * push + C.ux * 26 * S, fy = (Math.sin(p.x / S * 0.012 - t * 0.53 + 1) + Math.sin(p.y / S * 0.010 + t * 0.37)) * 190 * S * f - tx / l * push + C.uy * 26 * S;
+      if (p.x < 14) fx += (14 - p.x) * 60; if (p.x > W - 14) fx -= (p.x - W + 14) * 60; if (p.y < 10) fy += (10 - p.y) * 40; if (p.y > H - 14) fy -= (p.y - H + 14) * 60;
       p.ox = p.x; p.oy = p.y; p.x += vx + fx * h * h; p.y += vy + fy * h * h;
     });
     P[0].w = P[N - 1].w = 0;
@@ -52,32 +52,48 @@
     }
     pins();
   }
+  /* the strap is one smooth textured ribbon */
+  var pr = null, vb = null, loc = {}, VS = 'attribute vec2 p;attribute vec3 q;uniform vec2 r;varying vec3 v;void main(){v=q;gl_Position=vec4(p.x/r.x*2.-1.,1.-p.y/r.y*2.,0.,1.);}',
+    FS = 'precision highp float;varying vec3 v;uniform sampler2D s;uniform float sh;void main(){float e=abs(v.y);if(sh>.5){float a=(1.-smoothstep(.15,1.,e))*.34;gl_FragColor=vec4(.043*a,.043*a,.07*a,a);return;}vec3 c=texture2D(s,vec2(v.x,v.y*.5+.5)).rgb;float l=.90+v.z*.24-.22*smoothstep(.7,1.,e)+.05*(1.-e*e);c=c*l;gl_FragColor=vec4(clamp(c,0.,1.),1.);}';
+  function gpu() {
+    if (!gl) return;
+    pr = gl.createProgram();
+    [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]].forEach(function (d) { var h = gl.createShader(d[0]); gl.shaderSource(h, d[1]); gl.compileShader(h); gl.attachShader(pr, h); });
+    gl.linkProgram(pr); gl.useProgram(pr);
+    loc = { p: gl.getAttribLocation(pr, 'p'), q: gl.getAttribLocation(pr, 'q'), r: gl.getUniformLocation(pr, 'r'), sh: gl.getUniformLocation(pr, 'sh') };
+    vb = gl.createBuffer(); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, tex); gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    var x = gl.getExtension('EXT_texture_filter_anisotropic'); if (x) gl.texParameterf(gl.TEXTURE_2D, x.TEXTURE_MAX_ANISOTROPY_EXT, 8);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  }
+  cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); pr = null; });
+  cv.addEventListener('webglcontextrestored', function () { gpu(); });
+  function strip(pts, half, dy) {
+    var out = [], w = 21.3 * S, rep = w * 8, n = pts.length, u = 0;
+    for (var i = 0; i < n; i++) {
+      var a = pts[Math.max(0, i - 1)], b = pts[Math.min(n - 1, i + 1)], p = pts[i], tx = b[0] - a[0], ty = b[1] - a[1], l = Math.sqrt(tx * tx + ty * ty) || 1; tx /= l; ty /= l;
+      if (i) { var dx = p[0] - pts[i - 1][0], d2 = p[1] - pts[i - 1][1]; u += Math.sqrt(dx * dx + d2 * d2); }
+      var ed = Math.min(1, Math.min(i, n - 1 - i) / (n / 19)), ph = (Math.sin(u / S * 0.0125 - clock * 0.55) * 0.75 + Math.sin(u / S * 0.0068 + clock * 0.33 + 1) * 0.5) * ed;
+      var h = half * w / 2 * (half > 1 ? 1 : 0.42 + 0.58 * Math.cos(ph)), nx = -ty, ny = tx, z = Math.sin(ph);
+      out.push(p[0] - nx * h, p[1] - ny * h + dy, u / rep, -1, z, p[0] + nx * h, p[1] + ny * h + dy, u / rep, 1, z);
+    }
+    return new Float32Array(out);
+  }
   function drawStrap() {
-    if (!P.length) return;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-    var w = 21.3 * S, pts = [], i, k;
-    for (i = 0; i < N - 1; i++) { /* smooth the links */
+    if (!P.length || !pr) return;
+    var pts = [], i, k, K = 6;
+    for (i = 0; i < N - 1; i++) { /* a smooth curve through the links */
       var a = P[Math.max(0, i - 1)], b = P[i], c = P[i + 1], d = P[Math.min(N - 1, i + 2)];
-      for (k = 0; k < 3; k++) { var t = k / 3, t2 = t * t, t3 = t2 * t; pts.push([0.5 * (2 * b.x + (c.x - a.x) * t + (2 * a.x - 5 * b.x + 4 * c.x - d.x) * t2 + (3 * b.x - a.x - 3 * c.x + d.x) * t3), 0.5 * (2 * b.y + (c.y - a.y) * t + (2 * a.y - 5 * b.y + 4 * c.y - d.y) * t2 + (3 * b.y - a.y - 3 * c.y + d.y) * t3)]); }
+      for (k = 0; k < K; k++) { var t = k / K, t2 = t * t, t3 = t2 * t; pts.push([0.5 * (2 * b.x + (c.x - a.x) * t + (2 * a.x - 5 * b.x + 4 * c.x - d.x) * t2 + (3 * b.x - a.x - 3 * c.x + d.x) * t3), 0.5 * (2 * b.y + (c.y - a.y) * t + (2 * a.y - 5 * b.y + 4 * c.y - d.y) * t2 + (3 * b.y - a.y - 3 * c.y + d.y) * t3)]); }
     }
     pts.push([P[N - 1].x, P[N - 1].y]);
-    ctx.save(); ctx.lineJoin = ctx.lineCap = 'round'; ctx.lineWidth = w * 0.84; ctx.strokeStyle = '#0B1E8C'; ctx.shadowColor = 'rgba(11,11,18,0.36)'; ctx.shadowBlur = 9 * dpr; ctx.shadowOffsetY = 9 * dpr;
-    ctx.beginPath(); pts.forEach(function (p, j) { if (j) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); }); ctx.stroke(); ctx.restore();
-    if (!tex.naturalWidth) return;
-    var th = tex.naturalHeight, tw = tex.naturalWidth, sc = th / w, step = seg / 3 * sc, u = 0;
-    for (i = 0; i < pts.length - 1; i++) {
-      var p = pts[i], q = pts[i + 1], dx = q[0] - p[0], dy = q[1] - p[1], l = Math.sqrt(dx * dx + dy * dy);
-      if (l < 0.05) { u += step; continue; }
-      dx /= l; dy /= l;
-      var ph = Math.sin(i * 0.085 - clock * 0.9) * 0.62 + Math.sin(i * 0.043 + clock * 0.55) * 0.5, ed = Math.min(1, Math.min(i, pts.length - 2 - i) / 14); ph *= ed;
-      var ww = w * (0.72 + 0.28 * Math.cos(ph * 2)), sx = u % tw, sw = Math.min(step, tw - sx);
-      ctx.setTransform(dpr * dx, dpr * dy, -dpr * dy, dpr * dx, dpr * p[0], dpr * p[1]);
-      ctx.drawImage(tex, sx, 0, Math.max(1, sw), th, -0.4, -ww / 2, l + 1.3, ww);
-      ctx.fillStyle = ph > 0 ? 'rgba(170,185,255,' + (ph * 0.17).toFixed(3) + ')' : 'rgba(4,8,50,' + (-ph * 0.36).toFixed(3) + ')';
-      ctx.fillRect(-0.4, -ww / 2, l + 0.8, ww);
-      u += step;
-    }
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform2f(loc.r, W, H); gl.bindBuffer(gl.ARRAY_BUFFER, vb);
+    [[strip(pts.filter(function (q, j) { return j % 5 === 0 || j === pts.length - 1; }), 1.45, 8 * S), 1], [strip(pts, 1, 0), 0]].forEach(function (m) {
+      gl.bufferData(gl.ARRAY_BUFFER, m[0], gl.DYNAMIC_DRAW); gl.enableVertexAttribArray(loc.p); gl.enableVertexAttribArray(loc.q);
+      gl.vertexAttribPointer(loc.p, 2, gl.FLOAT, false, 20, 0); gl.vertexAttribPointer(loc.q, 3, gl.FLOAT, false, 20, 8);
+      gl.uniform1f(loc.sh, m[1]); gl.drawArrays(gl.TRIANGLE_STRIP, 0, m[0].length / 5);
+    });
   }
   function run(n) { for (var i = 0; i < n; i++) tick(1 / 120); }
 
@@ -89,7 +105,7 @@
       var p = sm ? o.m : o.d;
       if (first) { o.x = p[0] * w; o.y = p[1] * h; o.r = p[2]; o.on = null; } else { o.x *= w / ow; o.y *= h / oh; }
     });
-    dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    dpr = Math.min(3, window.devicePixelRatio || 1); cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
     draw(clock); if (first || !P.length) { buildStrap(); run(still ? 500 : 160); } else { buildStrap(); run(120); }
     draw(clock);
   }
