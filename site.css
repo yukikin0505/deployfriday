@@ -458,3 +458,4 @@ body .big p{font-size: 18px}
 @keyframes wire{to{background-position-x: 20px}}
 @media (max-width: 860px){#what{grid-template-columns: minmax(0, 1fr); min-height: 0; padding: 64px var(--in) 72px; gap: 48px}.ships{gap: 28px; max-width: 460px}}
 @media (prefers-reduced-motion: reduce){.wire::before{animation: none}}
+.lead1{color: #0B0B12}
