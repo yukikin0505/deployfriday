@@ -79,7 +79,7 @@ a, button, label, [role="button"]{cursor: url(pointer.png) 10 0, pointer}
 #talk input:focus, #talk select:focus, #talk textarea:focus{outline: none; box-shadow: 0 1.5px 0 #FFFFFF}
 #sent{margin: 14px 0 0; font-size: 13px; line-height: 1.5; color: #C9D0F5}
 @media (max-width: 600px){.talk{padding: 48px var(--hero) 72px; gap: 48px}}
-#intro.seq{height: 290vh; height: calc(100svh + 190vh)}
+#intro.seq{height: 380vh; height: calc(190svh + 190vh)}
 #intro.seq #pin{position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 0 !important; overflow: hidden}
 #intro.seq .pxlap{visibility: hidden}
 #intro.seq header > div{z-index: 2}
@@ -284,7 +284,7 @@ html{scroll-behavior: smooth}
 .step h3{margin: 0 0 20px; font-weight: 600; font-size: clamp(24px, 2.6vw, 36px); line-height: 1.15; letter-spacing: -0.03em; color: #0B24C4}
 .step p{margin: 0 0 16px; font-size: 16px; line-height: 1.65; color: #33333D; text-wrap: pretty}
 .ill{aspect-ratio: 248 / 204; background-size: 800% 100%; background-repeat: no-repeat; image-rendering: pixelated; animation: ill 1s steps(8) infinite}
-.ill1{background-image: url(step1.png); animation-duration: 6s}.ill2{background-image: url(step2.png)}.ill3{background-image: url(step3.png); animation-duration: 2.6s}
+.ill1{background-image: url(step1.png); animation-duration: 6s}.ill2{background-image: url(step2.png?v=2)}.ill3{background-image: url(step3.png); animation-duration: 2.6s}
 @keyframes ill{from{background-position: 0 0}to{background-position: 114.2857% 0}}
 .end{padding: 0 0 var(--v); text-align: center}
 @media (max-width: 860px){.step{grid-template-columns: minmax(0, 1fr); gap: 24px; min-height: 0; padding: 24px 0 48px}.full{padding-bottom: 72px}}
@@ -336,15 +336,7 @@ html{scroll-behavior: smooth}
 .one #sent{position: absolute; top: 100%; left: 0; margin-top: 6px}
 @media (max-width: 760px) and (min-height: 700px){.one .say p{display: block; font-size: 14px}}
 /* about: short, big type, pictures do the work */
-.split{display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); align-items: stretch; padding: 0; min-height: min(700px, calc(100vh - 68px)); min-height: min(700px, calc(100svh - 68px))}
-.stxt{padding: 64px 40px 64px max(var(--side), calc(50vw - 580px)); display: flex !important; flex-direction: column; justify-content: center; box-sizing: border-box}
-.split h1{font-size: clamp(30px, 3.3vw, 52px)}
-.win{margin: 48px var(--side) 48px 0 !important; display: flex !important; flex-direction: column; box-shadow: 4px 0 0 #0B0B12, -4px 0 0 #0B0B12, 0 4px 0 #0B0B12, 0 -4px 0 #0B0B12}
-.wbar{padding: 10px 14px; background: #0B0B12; color: #FFFFFF; font-size: 14px}
-.close{position: relative; flex: 1; overflow: hidden; background: #0B24C4; min-height: 280px}
-.close .ill{position: absolute; width: max(330%, 1500px); left: 50%; top: 50%; transform: translate(-45%, -36%)}
-.diff h2, .flow > h2, #team > h2{margin: 0; font-weight: 600; font-size: clamp(34px, 5vw, 72px); line-height: 1.05; letter-spacing: -0.045em; color: #0B24C4}
-.flow{padding: 0 var(--in) 40px !important; box-sizing: border-box}
+.flow{padding: var(--v) var(--in) 48px !important; box-sizing: border-box}
 .flow > h2{margin-bottom: 24px}
 .flow .step{grid-template-columns: minmax(0, 480px) minmax(0, 440px); justify-content: space-between; gap: 56px; min-height: 0; padding: 20px 0}
 .flow .step:nth-of-type(even){grid-template-columns: minmax(0, 440px) minmax(0, 480px)}
@@ -354,8 +346,9 @@ html{scroll-behavior: smooth}
 .big{position: relative; padding: 136px var(--in); box-sizing: border-box; text-align: center}
 .big h2{margin: 0 auto; max-width: 24ch; font-weight: 600; font-size: clamp(26px, 3.5vw, 50px); line-height: 1.2; letter-spacing: -0.035em; color: #0B24C4; text-wrap: balance}
 .big p{margin: 32px auto 0; max-width: 60ch; font-size: 18px; line-height: 1.6; color: #33333D; text-wrap: pretty}
-#team{padding: 0 var(--in) 112px; box-sizing: border-box}
-#team > h2{font-size: clamp(28px, 3.5vw, 50px); max-width: 18ch; margin-bottom: 48px}
+#team{padding: var(--v) var(--in) 112px; box-sizing: border-box}
+#team > .c11{margin-bottom: 16px}
+#team > .tline{margin-bottom: 40px}
 .mems{display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 32px; align-items: start}
 .mem img{display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; margin-bottom: 18px; background: #0B24C4}
 .mem span{font-size: 14px; color: #0B24C4}
@@ -369,11 +362,6 @@ html{scroll-behavior: smooth}
 .mem summary:hover{text-decoration: underline; text-underline-offset: 5px}
 .mem a{display: inline-block; padding: 8px 0; font-size: 15px; text-underline-offset: 5px}
 @media (max-width: 860px){
-.split{grid-template-columns: minmax(0, 1fr); min-height: 0}
-.stxt{padding: 48px var(--in) 40px}
-.win{margin: 0 calc(var(--in) + 4px) 24px !important}
-.close{flex: none; height: 66vw; min-height: 0; max-height: 460px}
-.close .ill{width: max(300%, 900px)}
 .flow .step, .flow .step:nth-of-type(even){grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 12px 0 36px}
 .flow .step:nth-of-type(even) .ill{order: 0}
 .big{padding: 64px var(--in) 80px; text-align: left}
@@ -381,19 +369,10 @@ html{scroll-behavior: smooth}
 #team{padding-bottom: 72px}
 .mems{grid-template-columns: minmax(0, 1fr)}
 }
-@media (min-width: 601px) and (max-width: 860px){.mems{grid-template-columns: repeat(2, minmax(0, 1fr))}}
-/* what is a deploy: a code diff, old line out, new line in */
-.diff{padding: 104px var(--in) 120px; box-sizing: border-box}
-.diff h2{margin-bottom: 36px}
-.dl{display: flex; gap: 2ch; padding: 22px 24px; background: #E4E5EA; color: #5A5A66; font-size: clamp(18px, 2vw, 28px); line-height: 1.45}
-.dl.add{background: #0B24C4; color: #FFFFFF}
-.dl b{font-weight: 600}
-.dl p{margin: 0; text-wrap: pretty}
-.dl i{font-style: normal; text-decoration: line-through}
-.dl.add i{padding: 0 0.3ch; background: #FFFFFF; color: #0B24C4; text-decoration: none}
+@media (min-width: 601px) and (max-width: 860px){.mems{grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 20px}.mem h3{font-size: 21px}.mem p{font-size: 15px}}
 /* menu: bigger and bold */
 .c6 a{font-size: 17px; font-weight: 700}
 .ddm a{font-size: 15px; font-weight: 600}
-@media (max-width: 760px){.diff{padding: 64px var(--in) 72px}.diff h2{margin-bottom: 24px}.dl{padding: 16px; gap: 1ch}.c6 a{font-size: 14px}.c6{gap: 14px}}
+@media (max-width: 760px){.c6 a{font-size: 14px}.c6{gap: 14px}}
 @media (max-width: 374px){.c6 a{font-size: 12.5px}.c6{gap: 10px}}
 @media (min-width: 601px) and (max-width: 960px){.foot .fcode, .foot .links{font-size: 10px}.foot .flogo{font-size: 18px}}

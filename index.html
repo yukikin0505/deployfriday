@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://deployfriday.live/">
 <meta property="og:image" content="https://deployfriday.live/share.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="site.css?v=56">
+<link rel="stylesheet" href="site.css?v=58">
 <style>
 html,.c0{background:#0B24C4}
 body{margin:0;background:#0B24C4;color:#0B0B12;font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
@@ -44,7 +44,7 @@ button,input{font-family:inherit}
 
 <div id="top">
 <h1 style="margin: 0; font-weight: 600; font-size: clamp(28px, 3.8vw, 52px); line-height: 1.08; letter-spacing: -0.03em"><span id="title1" aria-label="Never deploy on a Friday.">Never deploy on a Friday.</span> <span id="typed" aria-label="We're deploying anyway.">We're deploying anyway.</span></h1>
-<div class="hint" id="hint" aria-hidden="true">scroll &darr;</div>
+<div class="hint" id="hint" aria-hidden="true">scroll &uarr;&darr;</div>
 <div class="pxlap" id="lap" role="img" aria-label="Retro laptop. The screen says: friday, after work. code freeze: on. deploying: music. target: real employees. status: live. As you scroll it closes and turns into a DJ mixer with spinning discs."></div>
 <p class="lead">DJ sets inside tech offices. Friday, after work. <br>New music, pushed live to real employees.</p>
 <div class="cta">
@@ -76,8 +76,7 @@ button,input{font-family:inherit}
   var header = intro.querySelector("header");
   if (!window.location.hash) {
     try { if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual"; } catch (e) {}
-    window.scrollTo(0, 0);
-    window.addEventListener("pageshow", function (e) { if (e.persisted) { window.scrollTo(0, 0); reveal(false); window.setTimeout(function () { reveal(true); }, 250); } });
+    window.addEventListener("pageshow", function (e) { if (e.persisted) { home(); reveal(false); window.setTimeout(function () { reveal(true); }, 250); } });
   }
   var SYM = "#$%&@*/<>{}[]=+;!?_~^", N = 20;
   var G = { cw: 181, ch: 161 };
@@ -111,6 +110,7 @@ button,input{font-family:inherit}
   var DJ = { cw: 142, ch: 66, steps: 9, rot: 16 }, dj = new Image(), djReady = false, off = document.createElement("canvas"), octx = off.getContext("2d");
   dj.onload = function () { djReady = true; draw(); };
   dj.src = "djset.png?v=3";
+  var zoom = 0, blinker = 0, blink = false, fades = intro.querySelectorAll("#top h1, #top .lead, #top .cta, .corner");
   var swap = 0, turn = 0, spin = 0, timer = 0, B = 20, noise = [];
   for (var q = 0; q < B * B; q++) noise.push((q + 0.5) / (B * B));
   for (q = B * B - 1; q > 0; q--) { var z = Math.floor(Math.random() * (q + 1)), t = noise[q]; noise[q] = noise[z]; noise[z] = t; }
@@ -152,16 +152,27 @@ button,input{font-family:inherit}
     HW = hr.width; HH = hr.height;
     dpr = Math.min(2, window.devicePixelRatio || 1);
     cv.width = Math.round(HW * dpr); cv.height = Math.round(HH * dpr);
+    var was = UP, atHome = Math.abs(window.scrollY - was) < 4;
+    UP = Math.round(HH * 0.9);
+    if (was !== UP && (atHome || !was) && !window.location.hash) home();
     base = { x: lr.left - hr.left, y: lr.top - hr.top, w: lr.width, h: lr.height };
     update();
   }
+  /* the page starts one step down: scrolling up from there goes into the screen, scrolling down closes the laptop */
+  var UP = 0;
+  function home() { window.scrollTo({ top: UP, behavior: "instant" }); }
   function seg(p, a, b) { return Math.max(0, Math.min(1, (p - a) / (b - a))); }
   /* the title types on arrival; scrolling closes the laptop, it breaks into pixels and comes back as a mixer */
   function update() {
     queued = false;
-    var range = intro.offsetHeight - window.innerHeight;
-    var p = range > 0 ? Math.max(0, Math.min(1, window.scrollY / range)) : 1;
-    frame = 9 + Math.ceil(seg(p, 0.03, 0.42) * 10);
+    var range = intro.offsetHeight - window.innerHeight - UP;
+    var p = range > 0 ? Math.max(0, Math.min(1, (window.scrollY - UP) / range)) : 1;
+    zoom = UP ? Math.max(0, Math.min(1, (UP - window.scrollY) / (UP * 0.94))) : 0;
+    frame = zoom > 0.02 ? Math.round(9 * (1 - seg(zoom, 0.02, 0.45))) : 9 + Math.ceil(seg(p, 0.03, 0.42) * 10);
+    var gone = seg(zoom, 0.1, 0.45);
+    for (var f = 0; f < fades.length; f++) { fades[f].style.opacity = gone ? (1 - gone).toFixed(2) : ""; fades[f].style.visibility = gone >= 1 ? "hidden" : ""; }
+    if (zoom >= 1 && !blinker) blinker = window.setInterval(function () { blink = !blink; draw(); }, 550);
+    if (zoom < 1 && blinker) { window.clearInterval(blinker); blinker = 0; blink = false; }
     swap = djReady ? seg(p, 0.45, 0.62) : 0;
     turn = seg(p, 0.6, 0.94); turn = turn * turn * (3 - 2 * turn);
     var end = p > 0.985;
@@ -177,6 +188,7 @@ button,input{font-family:inherit}
     ctx.clearRect(0, 0, cv.width, cv.height);
     ctx.imageSmoothingEnabled = false;
     var bx = Math.round(base.x * dpr), by = Math.round(base.y * dpr), bw = Math.round(base.w * dpr), bh = Math.round(base.h * dpr);
+    if (zoom > 0.02) { screen(); return; }
     if (swap < 1) ctx.drawImage(img, frame * G.cw, 0, G.cw, G.ch, bx, by, bw, bh);
     if (swap <= 0) return;
     /* starts exactly as wide as the closed laptop, ends filling the same space face on */
@@ -193,6 +205,21 @@ button,input{font-family:inherit}
       else octx.clearRect(x0, y0, x1 - x0, y1 - y0);
     }
     ctx.drawImage(off, bx, by);
+  }
+  /* into the screen: the laptop turns to face you, grows, and its blue takes over the page */
+  function screen() {
+    var cw = cv.width, ch = cv.height, R = { x: 26, y: 23, w: 121, h: 59 };
+    var s0 = base.w * dpr / G.cw, s1 = Math.min(cw * 0.88 / R.w, ch * 0.74 / R.h), z = seg(zoom, 0.2, 0.9); z = z * z * (3 - 2 * z);
+    var S = s0 * Math.pow(s1 / s0, z), k = s1 > s0 ? (S - s0) / (s1 - s0) : z;
+    var x1 = (cw - R.w * s1) / 2 - R.x * s1, y1 = (ch - R.h * s1) / 2 + 20 * dpr - R.y * s1;
+    var x = base.x * dpr + (x1 - base.x * dpr) * k, y = base.y * dpr + (y1 - base.y * dpr) * k;
+    var fr = frame === 0 && blink ? 1 : frame;
+    ctx.drawImage(img, fr * G.cw, 0, G.cw, G.ch, Math.round(x), Math.round(y), Math.round(G.cw * S), Math.round(G.ch * S));
+    var t = seg(zoom, 0.72, 1); if (!t || frame !== 0) return;
+    var sx = Math.round(x + R.x * S), sy = Math.round(y + R.y * S), sw = Math.round(R.w * S), sh = Math.round(R.h * S);
+    var l = sx * (1 - t), o = sy * (1 - t), rr = sx + sw + (cw - sx - sw) * t, bb = sy + sh + (ch - sy - sh) * t;
+    ctx.fillStyle = "rgb(40,70,235)"; ctx.fillRect(Math.floor(l), Math.floor(o), Math.ceil(rr - l), Math.ceil(bb - o));
+    ctx.drawImage(img, fr * G.cw + R.x, R.y, R.w, R.h, sx, sy, sw, sh);
   }
   window.addEventListener("scroll", function () { if (!queued) { queued = true; window.requestAnimationFrame(update); } }, { passive: true });
   window.addEventListener("resize", measure);
