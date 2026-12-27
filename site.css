@@ -614,3 +614,7 @@ p{text-wrap: wrap}
 .popw ul{padding: 0; border: 0}
 .popw li{padding: 0 4px}
 @media (max-width: 760px){.popw{padding: 8px 4px; right: 12px; box-shadow: 10px 10px 0 #0B0B12}.popw ul{padding: 0}}
+/* one-screen pages hold still: no elastic bounce past the top or the bottom */
+html.still, html.still body{overscroll-behavior: none}
+#intro.seq{background: #0B24C4}
+#intro.seq #pin{position: fixed; top: 0; left: 0; right: 0; width: 100%}
