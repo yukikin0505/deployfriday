@@ -79,7 +79,7 @@ a, button, label, [role="button"]{cursor: url(pointer.png) 10 0, pointer}
 #talk input:focus, #talk select:focus, #talk textarea:focus{outline: none; box-shadow: 0 1.5px 0 #FFFFFF}
 #sent{margin: 14px 0 0; font-size: 13px; line-height: 1.5; color: #C9D0F5}
 @media (max-width: 600px){.talk{padding: 48px var(--hero) 72px; gap: 48px}}
-#intro.seq{height: 350vh; height: calc(160svh + 190vh)}
+#intro.seq{height: 290vh; height: calc(100svh + 190vh)}
 #intro.seq #pin{position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 0 !important; overflow: hidden}
 #intro.seq .pxlap{visibility: hidden}
 #intro.seq header > div{z-index: 2}
@@ -382,3 +382,9 @@ html{scroll-behavior: smooth}
 @media (min-width: 761px) and (min-height: 641px){.one .talk{padding-bottom: 74px}}
 @media (max-width: 760px) and (min-height: 641px){.one .talk{padding-bottom: 70px}}
 @media (min-width: 761px){.c6{gap: 44px}.ddm{right: auto; left: -24px}}
+/* contact: more room to write */
+.one #talk textarea{height: 150px}
+@media (min-width: 761px) and (max-height: 720px){.one #talk textarea{height: 100px}}
+@media (max-width: 760px){.one #talk textarea{height: 104px}}
+@media (max-width: 760px) and (max-height: 700px){.one #talk textarea{height: 88px}}
+@media (max-width: 760px) and (max-height: 620px){.one #talk textarea{height: 58px}}
