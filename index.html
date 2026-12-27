@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://deployfriday.live/">
 <meta property="og:image" content="https://deployfriday.live/share.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="site.css?v=78">
+<link rel="stylesheet" href="site.css?v=79">
 <style>
 html,.c0{background:#0B24C4}
 body{margin:0;background:#0B24C4;color:#0B0B12;font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
@@ -78,7 +78,7 @@ button,input{font-family:inherit}
     window.addEventListener("pageshow", function (e) { if (e.persisted) { home(); reveal(false); window.setTimeout(function () { reveal(true); }, 250); } });
   }
   var SYM = "#$%&@*/<>{}[]=+;!?_~^", N = 20;
-  var G = { cw: 232, ch: 228, x: 122, y: 158, w: 208 }; /* one frame; then the closed laptop: its middle and width */
+  var G = { cw: 216, ch: 227, x: 111.5, y: 160.5, w: 209 }; /* one frame; then the closed laptop: its middle and width */
   function split(node) {
     var text = node.textContent, out = [];
     node.textContent = "";
@@ -104,7 +104,7 @@ button,input{font-family:inherit}
   header.insertBefore(cv, header.firstChild);
   var ctx = cv.getContext("2d"), img = new Image(), ready = false;
   img.onload = function () { ready = true; draw(); };
-  img.src = "laptop9.png";
+  img.src = "laptop10.png";
   /* the mixer: 9 tilts down, two beats in 16 steps across */
   var DJ = { cw: 240, ch: 148, steps: 9, rot: 16, w: 214, h: 110 }, dj = new Image(), djReady = false, off = document.createElement("canvas"), octx = off.getContext("2d");
   dj.onload = function () { djReady = true; draw(); };
@@ -154,7 +154,7 @@ button,input{font-family:inherit}
     update();
   }
   function home() { window.scrollTo({ top: 0, behavior: "instant" }); }
-  function snap(k) { var n = Math.round(k); return n >= 1 && Math.abs(k - n) < 0.2 ? n : k; } /* whole pixels when we are close, so the drawing stays sharp */
+  function snap(k) { return k < 0.9 ? k : Math.max(1, Math.round(k * 2) / 2); } /* whole or half pixels, so the drawing stays even */
   function seg(p, a, b) { return Math.max(0, Math.min(1, (p - a) / (b - a))); }
   /* the title types on arrival; scrolling closes the laptop, it breaks into pixels and comes back as a mixer */
   function update() {
@@ -181,7 +181,7 @@ button,input{font-family:inherit}
     if (swap < 1) ctx.drawImage(img, frame * G.cw, 0, G.cw, G.ch, bx, by, bw, bh);
     if (swap <= 0) return;
     /* starts exactly where the closed laptop was, ends face on in the same space, with room around it */
-    var s0 = G.w * k / DJ.cw, s1 = snap(Math.min(cv.width * 0.78 / DJ.w, base.h * dpr * 0.94 / DJ.h)), S = s0 + (s1 - s0) * turn;
+    var s0 = G.w * k / DJ.cw, s1 = snap(Math.min(cv.width * 0.78 / DJ.w, base.h * dpr * 0.8 / DJ.h)), S = s0 + (s1 - s0) * turn;
     var w = Math.round(DJ.cw * S), h = Math.round(DJ.ch * S), mx = bx + G.x * k, my = by + G.y * k, ex = (base.x + base.w / 2) * dpr, ey = (base.y + base.h / 2) * dpr;
     var x = Math.round(mx + (ex - mx) * turn - w / 2), y = Math.round(my + (ey - my) * turn - h / 2) - (live && spin % 8 < 2 ? Math.round(S) : 0); /* a small nod on every beat */
     var sx = spin * DJ.cw, sy = Math.round(turn * (DJ.steps - 1)) * DJ.ch;
