@@ -59,7 +59,7 @@ a, button, label, [role="button"]{cursor: url(pointer-s.png) 8 0, pointer}
 .c27{font-size: 16px}
 }
 #top{flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 24px; padding: 8px 0 72px; box-sizing: border-box}
-.pxlap{--h: clamp(120px, 100vh - 530px, 230px); --h: clamp(120px, 100svh - 530px, 230px); flex: none; padding: 0; border: 0; --g: var(--h); height: var(--g); width: calc(var(--g) * 216 / 227); background: url(laptop10.png) 0 0 / 1100% 100% no-repeat; image-rendering: crisp-edges; image-rendering: pixelated}
+.pxlap{--h: clamp(120px, 100vh - 530px, 230px); --h: clamp(120px, 100svh - 530px, 230px); flex: none; padding: 0; border: 0; --g: var(--h); height: var(--g); width: calc(var(--g) * 216 / 209); background: url(laptop11.png) 0 0 / 1100% 100% no-repeat; image-rendering: crisp-edges; image-rendering: pixelated}
 .lead{margin: 0; max-width: 520px; font-size: 16px; line-height: 1.55; color: #E4E7FA}
 .cta{display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 24px}
 .sub{align-items: center; min-height: 44px; font-size: 14px; text-underline-offset: 5px}

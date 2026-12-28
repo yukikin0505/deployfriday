@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://deployfriday.live/">
 <meta property="og:image" content="https://deployfriday.live/share.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="site.css?v=101">
+<link rel="stylesheet" href="site.css?v=102">
 <style>
 html,.c0{background:#0B24C4}
 body{margin:0;background:#0B24C4;color:#0B0B12;font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
@@ -81,7 +81,7 @@ We film it all and put it on YouTube.</div>
     window.addEventListener("pageshow", function (e) { if (e.persisted) { home(); reveal(false); window.setTimeout(function () { reveal(true); }, 250); } });
   }
   var SYM = "#$%&@*/<>{}[]=+;!?_~^", N = 20;
-  var G = { cw: 216, ch: 227, x: 111.5, y: 160.5, w: 209 }; /* one frame; then the closed laptop: its middle and width */
+  var G = { cw: 216, ch: 209, x: 111, y: 158, w: 204 }; /* one frame; then the closed laptop: its middle and width */
   function split(node) {
     var text = node.textContent, out = [];
     node.textContent = "";
@@ -108,11 +108,11 @@ We film it all and put it on YouTube.</div>
   header.insertBefore(cv, header.firstChild);
   var ctx = cv.getContext("2d"), img = new Image(), ready = false;
   img.onload = function () { ready = true; draw(); };
-  img.src = "laptop10.png";
+  img.src = "laptop11.png";
   /* the mixer: 9 tilts down, two beats in 16 steps across */
   var DJ = { cw: 240, ch: 148, steps: 9, rot: 16, w: 214, h: 110 }, dj = new Image(), djReady = false, off = document.createElement("canvas"), octx = off.getContext("2d");
   dj.onload = function () { djReady = true; draw(); };
-  dj.src = "mixer9.png";
+  dj.src = "mixer11.png";
   var live = false, swap = 0, turn = 0, spin = 0, timer = 0, B = 20, noise = [];
   for (var q = 0; q < B * B; q++) noise.push((q + 0.5) / (B * B));
   for (q = B * B - 1; q > 0; q--) { var z = Math.floor(Math.random() * (q + 1)), t = noise[q]; noise[q] = noise[z]; noise[z] = t; }
