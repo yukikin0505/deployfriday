@@ -190,7 +190,7 @@ New music, pushed live to real employees.</div>
       gone = Math.min(1, gone + 0.07); draw();
       if (gone < 1) { window.setTimeout(step, 34); return; }
       window.setTimeout(function () { if (id === oRun) reveal(true, function () { window.setTimeout(function () { if (id === oRun) { cursor(-1); term(true); } }, 1700); }); }, 40);
-    }, 850);
+    }, 1700);
   }
   function measure() {
     var hr = header.getBoundingClientRect(), lr = lap.getBoundingClientRect();
