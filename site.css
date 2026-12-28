@@ -681,3 +681,16 @@ body .big p{font-size: var(--t4) !important; line-height: 1.6}
 @media (max-height: 480px){.pxlap{--h: 64px}#intro #top{bottom: 4svh}}
 #intro.seq #top .hint{bottom: calc(var(--edge) - 2px - 9vh); bottom: calc(var(--edge) - 2px - 9svh)}
 @media (max-width: 600px){#intro.seq #top .hint{bottom: calc(var(--edge) + 46px - 9vh); bottom: calc(var(--edge) + 46px - 9svh)}}
+/* homepage lockup: laptop, wordmark and text. Every distance is a share of the wordmark size, so the group keeps its proportions */
+#intro #top{--ts: clamp(34px, 4.3vw, 76px)}
+#top h1.wordmark{font-size: var(--ts) !important; word-spacing: -0.2em; transform: translateX(-0.27em)} /* the cursor counts as part of the word */
+.wordmark .dot{margin: 0 0.07em 0 0.02em}
+#top .pxlap{margin-bottom: calc(var(--ts) * 0.34)}
+#top .below{margin-top: calc(var(--ts) * 0.26); gap: calc(var(--ts) * 0.6)}
+#top .lead{font-size: clamp(16px, 1.42vw, 22px); line-height: 1.55; max-width: 52ch}
+@media (max-width: 760px){
+  #intro #top{--ts: 6vw}
+  #top .pxlap{margin-bottom: 14px}
+  #top .below{margin-top: 12px; gap: 24px}
+  #top .lead{font-size: 14px; max-width: 34ch}
+}
