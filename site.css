@@ -759,3 +759,19 @@ body .big p{font-size: var(--t4) !important; line-height: 1.6}
   #intro #top{padding-top: 172px}
 }
 @media (max-height: 480px){.post .lead{display: none}#intro #top{padding-top: 60px}}
+/* homepage window: compact */
+@media (min-width: 761px){
+  .post{top: calc(var(--bh) + 28px); padding: 14px 6px 6px; box-shadow: 10px 11px 0 #0B0B12}
+  .post .btitle span{font-size: 13px !important; line-height: 22px; transform: translateY(-10px); padding: 0 8px}
+  .post .lead, .post .run{font-size: 14px; line-height: 1.5}
+  .pbox{padding: 16px 14px 10px; border-width: 1.5px}
+  .post .run{margin-top: 12px}
+  .run svg{width: 8px; height: 14px}
+  .post.boot .pbox::before{top: 16px; left: 14px; font-size: 14px}
+}
+@media (max-width: 760px){
+  .post .lead, .post .run{font-size: 13px; line-height: 1.5}
+  .post .btitle span{font-size: 13px !important}
+  .pbox{padding: 16px 12px 8px}.post .run{margin-top: 10px}
+  #intro #top{padding-top: 130px}
+}
