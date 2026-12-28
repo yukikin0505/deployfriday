@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://deployfriday.live/">
 <meta property="og:image" content="https://deployfriday.live/share.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="site.css?v=117">
+<link rel="stylesheet" href="site.css?v=118">
 <style>
 html,.c0{background:#0B24C4}
 body{margin:0;background:#0B24C4;color:#0B0B12;font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
@@ -52,7 +52,7 @@ New music, pushed live to real employees.</div>
 </div>
 </div>
 <div id="top">
-<div class="pxlap" id="lap" role="img" aria-label="Pixel art laptop. The screen reads: Friday, 6:00 pm. Code freeze: on. Deploying: music. Target: real employees. Status: live. As you scroll it closes and turns into a DJ mixer, which then breaks into pixels and leaves the Deploy Friday wordmark."></div>
+<div class="pxlap" id="lap" role="img" aria-label="Laptop drawn with code symbols. The screen reads: Friday, 6:00 pm. Code freeze: on. Deploying: music. Target: real employees. Status: live. As you scroll it closes and turns into a DJ mixer, which then breaks up and leaves the Deploy Friday wordmark."></div>
 <h1 class="wordmark" aria-label="Deploy Friday"><span id="title1" aria-hidden="true">&gt;deploy //</span> <span id="typed" aria-hidden="true"><i class="tc dot"></i>friday();</span></h1>
 <div class="hint" id="hint" aria-hidden="true"><span>scroll</span><svg viewBox="0 0 9 9" width="18" height="18" fill="currentColor" shape-rendering="crispEdges"><path d="M4 0h1v8h-1zM0 4h1v1h-1zM1 5h1v1h-1zM2 6h1v1h-1zM3 7h1v1h-1zM5 7h1v1h-1zM6 6h1v1h-1zM7 5h1v1h-1zM8 4h1v1h-1zM4 8h1v1h-1z"/></svg></div>
 </div>
@@ -112,12 +112,10 @@ New music, pushed live to real employees.</div>
   img.onload = function () { ready = true; draw(); };
   img.src = "laptop12.png";
   /* the mixer: 9 tilts down, two beats in 16 steps across */
-  var DJ = { cw: 240, ch: 148, steps: 9, rot: 16, w: 214, h: 110 }, dj = new Image(), djReady = false, off = document.createElement("canvas"), octx = off.getContext("2d");
+  var DJ = { cw: 240, ch: 148, steps: 9, rot: 16, w: 214, h: 110 }, dj = new Image(), djReady = false;
   dj.onload = function () { djReady = true; draw(); };
   dj.src = "mixer11.png";
-  var live = false, swap = 0, turn = 0, spin = 0, timer = 0, B = 20, noise = [];
-  for (var q = 0; q < B * B; q++) noise.push((q + 0.5) / (B * B));
-  for (q = B * B - 1; q > 0; q--) { var z = Math.floor(Math.random() * (q + 1)), t = noise[q]; noise[q] = noise[z]; noise[z] = t; }
+  var live = false, swap = 0, turn = 0, spin = 0, timer = 0;
   intro.classList.add("seq");
   var late = intro.querySelectorAll(".late");
   var shown = false, run = 0, frame = 0, queued = false;
@@ -200,10 +198,10 @@ New music, pushed live to real employees.</div>
     dpr = Math.min(2, window.devicePixelRatio || 1);
     cv.width = Math.round(HW * dpr); cv.height = Math.round(HH * dpr);
     base = { x: lr.left - hr.left, y: lr.top - hr.top, w: lr.width, h: lr.height };
+    grid();
     update();
   }
   function home() { window.scrollTo({ top: 0, behavior: "instant" }); }
-  function snap(k) { return k < 0.9 ? k : Math.max(1, Math.round(k * 4) / 4); } /* quarter steps, so the drawing stays even */
   function seg(p, a, b) { return Math.max(0, Math.min(1, (p - a) / (b - a))); }
   /* only the laptop at first; scrolling closes it, it breaks into pixels and comes back as a mixer */
   function update() {
@@ -220,40 +218,70 @@ New music, pushed live to real employees.</div>
     if (hint) hint.style.opacity = Math.max(0, 1 - p * 8).toFixed(2);
     draw();
   }
+  /* everything is drawn with code punctuation: the pictures are only read, never shown. Each cell gets the symbol whose shape fits it best */
+  var MARKS = ".,:;'\"`-_=+*/\\|<>(){}[]!?#%&$^~", FILL = [".,:;'-", ";:/=+<>!~", "{}()[]<>=/;+*", "{}[]#&%$(){}#"], CODE = "{}();=<>/[]!&|", INKS = ["#8FA0FF", "#C9D2FF", "#FFFFFF"], U = 3, V = 5, FONT = 'ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace';
+  var shapes = [], atlas = document.createElement("canvas"), gw = 0, gh = 0, cellW = 0, cellH = 0, cols = 0, rows = 0, ox = 0, oy = 0;
+  function layer() { var c = document.createElement("canvas"); return { c: c, x: c.getContext("2d", { willReadFrequently: true }) }; }
+  var LA = layer(), LB = layer();
+  function hash(n) { n = Math.imul(n ^ (n >>> 15), 2246822519); n = Math.imul(n ^ (n >>> 13), 3266489917); return ((n ^ (n >>> 16)) >>> 0) / 4294967296; }
+  function grid() {
+    gw = Math.max(3.6, base.h / 66) * dpr; gw = Math.max(4, Math.round(gw)); gh = Math.round(gw * 1.66);
+    cellW = gw / dpr; cellH = gh / dpr;
+    cols = Math.ceil(Math.min(HW, base.h * 1.62) / cellW); rows = Math.ceil(base.h * 1.12 / cellH);
+    ox = Math.round((base.x + base.w / 2) * dpr - cols * gw / 2); oy = Math.round((base.y + base.h / 2) * dpr - rows * gh / 2);
+    [LA, LB].forEach(function (l) { l.c.width = cols * U; l.c.height = rows * V; });
+    atlas.width = MARKS.length * gw; atlas.height = 3 * gh;
+    var a = atlas.getContext("2d"), n = MARKS.length, top = 0;
+    a.textAlign = "center"; a.textBaseline = "middle"; a.font = "700 " + (gw / 0.6).toFixed(2) + "px " + FONT;
+    for (var r = 0; r < 3; r++) { a.fillStyle = INKS[r]; for (var g = 0; g < n; g++) { a.save(); a.beginPath(); a.rect(g * gw, r * gh, gw, gh); a.clip(); a.fillText(MARKS.charAt(g), (g + 0.5) * gw, (r + 0.52) * gh); a.restore(); } }
+    /* the shape of each symbol: how much ink it has in each of 3 x 5 zones, measured large */
+    var m = document.createElement("canvas"), F = 12; m.width = U * F * n; m.height = V * F;
+    var t = m.getContext("2d"); t.textAlign = "center"; t.textBaseline = "middle"; t.font = "700 " + (U * F / 0.6) + "px " + FONT;
+    for (g = 0; g < n; g++) t.fillText(MARKS.charAt(g), (g + 0.5) * U * F, V * F * 0.52);
+    var d = t.getImageData(0, 0, m.width, m.height).data; shapes = [];
+    for (g = 0; g < n; g++) { var v = []; for (var y = 0; y < V; y++) for (var x = 0; x < U; x++) { var sum = 0; for (var b = 0; b < F; b++) for (var c = 0; c < F; c++) sum += d[((y * F + b) * m.width + (g * U + x) * F + c) * 4 + 3]; v.push(sum / (255 * F * F)); } shapes.push(v); v.forEach(function (q) { if (q > top) top = q; }); }
+    shapes.forEach(function (v) { for (var q = 0; q < v.length; q++) v[q] = Math.min(1, v[q] / (top * 0.8)); });
+  }
+  function place(l, pic, sx, sy, sw, sh, x, y, w, h) { /* x, y, w, h in page pixels */
+    var kx = U / cellW, ky = V / cellH, c = l.x;
+    c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, l.c.width, l.c.height);
+    c.imageSmoothingEnabled = true; c.imageSmoothingQuality = "high";
+    c.drawImage(pic, sx, sy, sw, sh, (x - ox / dpr) * kx, (y - oy / dpr) * ky, w * kx, h * ky);
+    return c.getImageData(0, 0, l.c.width, l.c.height).data;
+  }
+  var cell = new Float32Array(U * V);
   function draw() {
     if (!ready || !base) return;
-    paint();
-    if (!gone) return;
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    if (gone >= 1) { ctx.clearRect(0, 0, cv.width, cv.height); return; }
-    var n = 30, m = 20, W = base.h * dpr * 1.7, H = W * m / n, X = (base.x + base.w / 2) * dpr - W / 2, Y = (base.y + base.h / 2) * dpr - H / 2; /* square blocks over the whole mixer */
-    for (var q = 0; q < n * m; q++) if (noise[q % noise.length] < gone && ((q * 7919) % 13) / 13 < gone * 1.6) { var a = q % n, b = Math.floor(q / n), x0 = Math.floor(X + a * W / n), y0 = Math.floor(Y + b * H / m); ctx.clearRect(x0, y0, Math.floor(X + (a + 1) * W / n) - x0, Math.floor(Y + (b + 1) * H / m) - y0); }
-  }
-  function paint() {
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.clearRect(0, 0, cv.width, cv.height);
-    ctx.imageSmoothingEnabled = false;
-    var k0 = base.h * dpr / G.ch, k = snap(k0), bw = Math.round(G.cw * k), bh = Math.round(G.ch * k), bx = Math.round((base.x + base.w / 2) * dpr - bw / 2), by = Math.round((base.y + base.h / 2) * dpr - bh / 2);
-    if (k < 1) { ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high"; }
-    bx += Math.round(7.5 * k * (1 - frame / 10)); /* the open laptop is heavier on its left, so it sits a touch to the right */
-    if (swap < 1) ctx.drawImage(img, frame * G.cw, 0, G.cw, G.ch, bx, by, bw, bh);
-    if (swap <= 0) return;
-    /* starts exactly where the closed laptop was, ends face on in the same space, with room around it */
-    var s0 = G.w * k / DJ.cw, s1 = snap(base.h * dpr * 0.68 / DJ.h), S = s0 + (s1 - s0) * turn;
-    var w = Math.round(DJ.cw * S), h = Math.round(DJ.ch * S), mx = bx + G.x * k, my = by + G.y * k, ex = (base.x + base.w / 2) * dpr, ey = (base.y + base.h / 2) * dpr;
-    var x = Math.round(mx + (ex - mx) * turn - w / 2), y = Math.round(my + (ey - my) * turn - h / 2) - (live && spin % 8 < 2 ? Math.round(S) : 0); /* a small nod on every beat */
-    var sx = spin * DJ.cw, sy = Math.round(turn * (DJ.steps - 1)) * DJ.ch;
-    if (S < 1) { ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high"; }
-    if (swap >= 1) { ctx.drawImage(dj, sx, sy, DJ.cw, DJ.ch, x, y, w, h); return; }
-    off.width = bw; off.height = bh;
-    octx.imageSmoothingEnabled = S < 1;
-    octx.drawImage(dj, sx, sy, DJ.cw, DJ.ch, x - bx, y - by, w, h);
-    for (var k = 0; k < B * B; k++) {
-      var cx = k % B, cy = Math.floor(k / B), x0 = Math.round(cx * bw / B), y0 = Math.round(cy * bh / B), x1 = Math.round((cx + 1) * bw / B), y1 = Math.round((cy + 1) * bh / B);
-      if (noise[k] < swap) ctx.clearRect(bx + x0, by + y0, x1 - x0, y1 - y0);
-      else octx.clearRect(x0, y0, x1 - x0, y1 - y0);
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
+    if (gone >= 1) return;
+    var k = base.h / G.ch, bx = base.x + base.w / 2 - G.cw * k / 2 + 7.5 * k * (1 - frame / 10), by = base.y + base.h / 2 - G.ch * k / 2; /* the open laptop is heavier on its left, so it sits a touch to the right */
+    var A = swap < 1 ? place(LA, img, frame * G.cw, 0, G.cw, G.ch, bx, by, G.cw * k, G.ch * k) : null, D = null;
+    if (swap > 0) { /* the mixer starts exactly where the closed laptop was and ends face on */
+      var s0 = G.w * k / DJ.cw, S = s0 + (base.h * 0.72 / DJ.h - s0) * turn, mx = bx + G.x * k, my = by + G.y * k;
+      D = place(LB, dj, spin * DJ.cw, Math.round(turn * (DJ.steps - 1)) * DJ.ch, DJ.cw, DJ.ch, mx + (base.x + base.w / 2 - mx) * turn - DJ.cw * S / 2, my + (base.y + base.h / 2 - my) * turn - DJ.ch * S / 2, DJ.cw * S, DJ.ch * S);
     }
-    ctx.drawImage(off, bx, by);
+    var W = cols * U, L = U * V;
+    for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++) {
+      var id = r * cols + c, nz = hash(id + 1), P = D && (!A || nz < swap) ? D : A, wild = (A && D && Math.abs(nz - swap) < 0.09) || (gone && nz < gone + 0.16);
+      if (nz < gone) continue;
+      var sum = 0, hot = 0, low = 1, ink2 = 0, scr = 0;
+      for (var y = 0; y < V; y++) for (var x = 0; x < U; x++) {
+        var q = ((r * V + y) * W + c * U + x) * 4, al = P[q + 3] / 255, R = P[q], Gr = P[q + 1], Bl = P[q + 2], lum = (R * 0.3 + Gr * 0.59 + Bl * 0.11) / 255, val;
+        if (P === A && Bl > 150 && Bl - R > 60) { val = 0; scr++; ink2 += Math.max(0, R - 70) / 140 * al; } /* the screen stays empty, only its text shows */
+        else if (P === A && scr > 3 && lum > 0.7) { val = 0; scr++; ink2 += al; }
+        else if (P === A) val = lum < 0.3 ? 0.16 + lum * 0.6 : 0.3 + lum * 0.72;
+        else val = Bl - R > 70 ? 0.5 + lum * 0.5 : lum < 0.25 ? 0.14 + lum * 0.3 : Math.min(1, 0.5 + (lum - 0.25) * 1.3); /* a quiet body, so the discs stand out */
+        val *= al; cell[y * U + x] = val; sum += val; if (val > hot) hot = val; if (val < low) low = val;
+      }
+      var mean = sum / L, best = 9, pick = 0, g, e, z, dd, f;
+      if (scr > 9) { if (ink2 / L < 0.2) continue; pick = MARKS.indexOf(CODE.charAt(Math.floor(hash(id * 7 + 3) * CODE.length))); hot = 1; } /* lines of code on the screen */
+      else if (hot < 0.1) continue;
+      else if (hot - low < 0.34) { f = FILL[mean > 0.68 ? 3 : mean > 0.44 ? 2 : mean > 0.26 ? 1 : 0]; pick = MARKS.indexOf(f.charAt(Math.floor(hash(id * 7 + 5) * f.length))); } /* flat areas: a mix of code marks, denser where it is lighter */
+      else for (g = 0; g < shapes.length; g++) { e = shapes[g]; dd = 0; for (z = 0; z < L; z++) { var o = e[z] - cell[z]; dd += o * o; } if (dd < best) { best = dd; pick = g; } } /* edges: the best fitting shape */
+      if (wild) pick = Math.floor(Math.random() * shapes.length);
+      var ink = scr > 9 ? 2 : hot - low < 0.34 && P === D ? (mean > 0.62 ? 2 : mean > 0.3 ? 1 : 0) : hot > 0.72 ? 2 : hot > 0.42 ? 1 : 0;
+      ctx.drawImage(atlas, pick * gw, ink * gh, gw, gh, ox + c * gw, oy + r * gh, gw, gh);
+    }
   }
   window.addEventListener("scroll", function () { if (!queued) { queued = true; window.requestAnimationFrame(update); } }, { passive: true });
   window.addEventListener("resize", measure);
