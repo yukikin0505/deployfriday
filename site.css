@@ -734,3 +734,10 @@ body .big p{font-size: var(--t4) !important; line-height: 1.6}
   .c6 .c7, .c6 .c8{padding-top: 17px}
   .c6 .c7.here::before, .c6 .c8.now::before{top: 17px; left: -11px; right: -11px}
 }
+/* homepage: typed text a little lower; the scroll hint sits right under the wordmark */
+.post{top: calc(var(--bh) + 44px)}
+#intro.seq #top .hint{position: relative; left: auto; right: auto; bottom: auto; flex: none; height: 20px; margin: calc(var(--ts) * 0.62) 0 calc(var(--ts) * -0.62 - 20px); gap: 10px; font-size: 17px}
+#top .hint svg{width: 16px; height: 16px}
+@media (max-width: 760px){.post{top: calc(var(--bh) + 32px)}#intro.seq #top .hint{margin: 24px 0 -44px; font-size: 15px}#top .hint svg{width: 14px; height: 14px}}
+.post .lead{max-width: none; white-space: pre}
+@media (max-width: 760px){.post .lead, .run{font-size: min(14px, 3.45vw)}}

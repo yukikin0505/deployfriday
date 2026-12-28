@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://deployfriday.live/">
 <meta property="og:image" content="https://deployfriday.live/share.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="site.css?v=100">
+<link rel="stylesheet" href="site.css?v=101">
 <style>
 html,.c0{background:#0B24C4}
 body{margin:0;background:#0B24C4;color:#0B0B12;font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
@@ -43,14 +43,17 @@ button,input{font-family:inherit}
 </nav>
 
 <div class="post">
-<p class="lead">DJ sets inside tech offices. Friday, after work. New music, pushed live to real employees.</p>
+<div class="lead">We host DJ sets inside tech offices.
+Always on a Friday, after work.
+One hour of new music, between the desks.
+We film it all and put it on YouTube.</div>
 <a href="contact.html#host" class="run"><svg viewBox="0 0 5 9" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h1v9h-1zM1 1h1v7h-1zM2 2h1v5h-1zM3 3h1v3h-1zM4 4h1v1h-1z"/></svg><b>Host a deploy</b></a>
 </div>
 <div id="top">
 <div class="pxlap" id="lap" role="img" aria-label="Pixel art laptop. The code on its screen says: if friday, close the laptop, deploy music. As you scroll it closes and turns into a DJ mixer playing to the beat."></div>
 <h1 class="wordmark" aria-label="Deploy Friday"><span id="title1" aria-hidden="true">&gt;deploy //</span> <span id="typed" aria-hidden="true"><i class="tc dot"></i>friday();</span></h1>
-</div>
 <div class="hint" id="hint" aria-hidden="true"><span>scroll</span><svg viewBox="0 0 9 9" width="18" height="18" fill="currentColor" shape-rendering="crispEdges"><path d="M4 0h1v8h-1zM0 4h1v1h-1zM1 5h1v1h-1zM2 6h1v1h-1zM3 7h1v1h-1zM5 7h1v1h-1zM6 6h1v1h-1zM7 5h1v1h-1zM8 4h1v1h-1zM4 8h1v1h-1z"/></svg></div>
+</div>
 <div class="corner left">
 <div>Founded December 2026</div>
 <div>Kingman Hall, UC Berkeley</div>
@@ -128,7 +131,7 @@ button,input{font-family:inherit}
       if (id !== tRun) { el.textContent = full; return; }
       if (n >= full.length) { window.setTimeout(function () { el.textContent = full; if (id === tRun) done(); }, 140); return; }
       n++; a.textContent = full.slice(0, n); z.textContent = full.slice(n);
-      window.setTimeout(next, /[.,]/.test(full.charAt(n - 1)) ? 80 : 10 + Math.random() * 18);
+      window.setTimeout(next, full.charAt(n - 1) === "\n" ? 160 : 8 + Math.random() * 14);
     })();
   }
   function term(on) {
