@@ -824,11 +824,11 @@ body .big p{font-size: var(--t4) !important; line-height: 1.6}
 /* homepage sequence: laptop alone, then the mixer, then the two-line wordmark, each one in the middle of the space under the top bar */
 #intro.seq #top{--mid: calc(50vh + var(--bh) / 2); --mid: calc(50svh + var(--bh) / 2); --ts: clamp(32px, min(4.8vw, calc((50vw - 400px) / 3.75)), 84px); --lh: clamp(180px, 41vh, 440px); --lh: clamp(180px, 41svh, 440px); display: block; top: 0; bottom: 0; padding: 0}
 #intro.seq #top .pxlap{position: absolute; left: 50%; top: var(--mid); margin: 0; transform: translate(-50%, -50%)}
-#intro.seq #top h1.wordmark{position: absolute; left: 50%; top: var(--mid); width: max-content; transform: translate(-50%, -50%)}
+#intro.seq #top h1.wordmark{position: absolute; left: 50%; top: calc(var(--mid) - 3.5vh); top: calc(var(--mid) - 3.5svh); width: max-content; transform: translate(-50%, -50%)}
 #intro.seq #top .hint{position: absolute; left: 0; right: 0; top: calc(var(--mid) + var(--lh) / 2 + 22px); margin: 0}
 @media (max-width: 760px){
   #intro.seq #top{--ts: 9vw; --lh: min(32vh, 66vw); --lh: min(32svh, 66vw)}
-  #intro.seq #top h1.wordmark{top: calc(var(--mid) - 107px)}
-  #intro.seq .post{top: calc(50vh + var(--bh) / 2 - 107px + 9vw * 1.24 + 32px); top: calc(50svh + var(--bh) / 2 - 107px + 9vw * 1.24 + 32px)}
+  #intro.seq #top h1.wordmark{top: calc(var(--mid) - 122px)}
+  #intro.seq .post{top: calc(50vh + var(--bh) / 2 - 122px + 9vw * 1.24 + 32px); top: calc(50svh + var(--bh) / 2 - 122px + 9vw * 1.24 + 32px)}
 }
 @media (max-height: 480px){#intro.seq #top{--mid: 56svh; --ts: 34px; --lh: 52svh}#intro.seq .post{top: calc(var(--bh) + 12px)}}
