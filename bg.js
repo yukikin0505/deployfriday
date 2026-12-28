@@ -58,9 +58,12 @@
       /* real text and form fields: the code passes behind them, never through them */
       var hr = host.getBoundingClientRect(), els = host.querySelectorAll('h1, p, .say > span, .cta, .chips, form, .pxlap, .post');
       keep = [];
+      var lap = host.querySelector('.pxlap'), wm = host.querySelector('.wordmark'), hn = host.querySelector('.hint');
+      if (lap && wm && hn) { var A = lap.getBoundingClientRect(), W = wm.getBoundingClientRect(), Z = hn.getBoundingClientRect(); keep.push([W.left - hr.left - 60, A.top - hr.top - 30, W.right - hr.left + 60, Math.max(Z.bottom, W.bottom) - hr.top + 20]); } /* homepage: one quiet area around the laptop and the wordmark */
       for (var i = 0; i < els.length; i++) {
         var e = els[i].getBoundingClientRect();
         if (e.width && e.height) keep.push([e.left - hr.left - 14, e.top - hr.top - 20, e.right - hr.left + 14, e.bottom - hr.top + 6]);
+        
       }
     }
     function covered(x, y) {

@@ -805,18 +805,19 @@ body .big p{font-size: var(--t4) !important; line-height: 1.6}
   #intro.seq #top .hint{margin-top: 18px}
 }
 @media (max-height: 480px){#intro{--lh: 72px}#top .pxlap{margin-top: 10px}}
-/* homepage: laptop on top, the full two-line wordmark in the middle of the screen, then the scroll hint */
+/* homepage: one block in the middle. The mixer is as wide as the wordmark and as tall as the laptop, everything follows the type size (--ts) */
 .post .lead{white-space: pre-wrap; max-width: 28ch}
-#intro #top{--ts: clamp(40px, 5.2vw, 88px); --mid: 51vh; --mid: 51svh; --gp: calc(var(--ts) * 0.42); padding-top: calc(var(--mid) - var(--ts) * 1.24 - var(--lh) - var(--gp))}
-#top .pxlap{order: 1; margin: 0 0 var(--gp)}
-#top h1.wordmark{order: 2; line-height: 1.24; word-spacing: 0; text-align: left; transform: translateX(-0.12em)}
-#intro.seq #top .hint{order: 3; margin: var(--gp) 0 0}
+#intro #top{--ts: clamp(36px, min(4.4vw, 8.2vh), 88px); --ts: clamp(36px, min(4.4vw, 8.2svh), 88px); --lh: calc(var(--ts) * 2.9); --gp: calc(var(--ts) * 0.5); --mid: 49.5vh; --mid: 49.5svh; padding-top: calc(var(--mid) - var(--ts) * 2.94)}
+#top .pxlap{--h: var(--lh); order: 1; margin: 0 0 var(--gp)}
+#top h1.wordmark{order: 2; line-height: 1.24; word-spacing: 0; text-align: left; transform: none}
+#intro.seq #top .hint{order: 3; margin: calc(var(--ts) * 0.5) 0 0}
 .wordmark #title1, .wordmark #typed{display: block}
 .wordmark .dot{margin: 0 0.015em}
-@media (max-width: 1100px) and (min-width: 761px){#intro{--lh: clamp(98px, 19svh, 150px)}#intro #top{--ts: 4.6vw}}
 @media (max-width: 760px){
-  #intro{--ts: 11.4vw; --mid: 43vh; --mid: 43svh}
-  #intro #top{--ts: 11.4vw; --mid: 43vh; --mid: 43svh; --gp: 16px}
+  #intro{--ts: 10.6vw; --mid: 43vh; --mid: 43svh}
+  #intro #top{--ts: 10.6vw; --mid: 43vh; --mid: 43svh; --gp: 16px; padding-top: calc(var(--mid) - var(--ts) * 4.14 - 16px)}
+  #intro.seq #top .hint{margin-top: 14px}
   .post{top: calc(var(--mid) + var(--ts) * 1.24 + 24px)} /* no room above on phones, so the window opens under the wordmark */
 }
-@media (max-height: 480px){.post .lead{display: none}.post{top: calc(var(--bh) + 12px)}#intro #top{--ts: 34px; --mid: 56svh; --gp: 8px}}
+@media (max-height: 480px){.post .lead{display: none}.post{top: calc(var(--bh) + 12px)}#intro #top{--ts: 30px; padding-top: 84px}}
+@media (max-width: 760px) and (max-height: 640px) and (min-height: 481px){#intro, #intro #top{--mid: 44.5svh}}
