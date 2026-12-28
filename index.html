@@ -120,10 +120,10 @@ New music, pushed live to real employees.</div>
   for (q = B * B - 1; q > 0; q--) { var z = Math.floor(Math.random() * (q + 1)), t = noise[q]; noise[q] = noise[z]; noise[z] = t; }
   intro.classList.add("seq");
   var late = intro.querySelectorAll(".late");
-  var shown = false, run = 0, typedAll = false, frame = 0, queued = false;
+  var shown = false, run = 0, frame = 0, queued = false;
   var dpr = 1, HW = 0, HH = 0, base = null;
   /* the text top left: hidden until the mixer has landed, then it types itself like a terminal that just opened */
-  var post = intro.querySelector(".post"), lead = post.querySelector(".lead"), go = post.querySelector(".run"), goText = go.querySelector("b"), tOn = false, tRun = 0;
+  var post = intro.querySelector(".post"), lead = post.querySelector(".lead"), go = post.querySelector(".run"), goText = go.querySelector("b"), tOn = false, tRun = 0, ran = false;
   post.classList.add("wait");
   function typeOut(el, id, done) {
     var full = el.textContent, a = document.createElement("span"), z = document.createElement("span"), n = 0;
@@ -138,44 +138,47 @@ New music, pushed live to real employees.</div>
   }
   function term(on) {
     if (on === tOn) return;
-    tOn = on; tRun++; var id = tRun;
+    tOn = on; tRun++; ran = false; var id = tRun;
     post.className = on ? "post boot" : "post wait"; /* first only the blinking cursor */
     if (on) window.setTimeout(function () {
       if (id !== tRun) return;
       post.className = "post"; go.style.visibility = "hidden";
-      typeOut(lead, id, function () { go.style.visibility = ""; go.classList.add("typing"); typeOut(goText, id, function () { go.classList.remove("typing"); }); });
+      typeOut(lead, id, function () { go.style.visibility = ""; go.classList.add("typing"); typeOut(goText, id, function () { go.classList.remove("typing"); ran = true; }); });
     }, 620);
-    else { go.style.visibility = ""; go.classList.remove("typing"); }
+    else { go.style.visibility = ""; go.classList.remove("typing"); odd.forEach(function (o) { o.at = {}; show(o); }); }
   }
-  function cursor(n) { spans.forEach(function (s, k) { s.classList.toggle("cur", k === n); }); }
   function type(i, id) {
     if (id !== run) return;
-    if (i >= spans.length) { typedAll = true; if (after) { var f = after; after = null; f(); } return; }
-    spans[i].style.visibility = "visible"; cursor(i);
+    if (i >= spans.length) { if (after) { var f = after; after = null; f(); } return; }
+    spans[i].style.visibility = "visible";
     window.setTimeout(function () { type(i + 1, id); }, 28 + Math.random() * 34);
   }
   var after = null;
   function reveal(on, done) {
     if (on === shown) return;
-    after = done || null; shown = on; run++; typedAll = false;
+    after = done || null; shown = on; run++;
     for (var k = 0; k < late.length; k++) late[k].classList.toggle("on", on);
     if (on) type(0, run);
-    else { cursor(-1); spans.forEach(function (s) { s.style.visibility = "hidden"; s.textContent = s.getAttribute("data-c"); }); }
+    else spans.forEach(function (s) { s.style.visibility = "hidden"; });
   }
+  /* now and then a letter of the text in the window turns into a symbol and back; the logo never changes */
+  var odd = [{ el: lead, at: {} }, { el: goText, at: {} }];
+  odd.forEach(function (o) { o.text = o.el.textContent; });
+  function show(o) { o.el.textContent = o.text.split("").map(function (c, n) { return o.at[n] || c; }).join(""); }
+  function sym() { return SYM.charAt(Math.floor(Math.random() * SYM.length)); }
   function glitch() {
-    if (typedAll) {
-      var n = 1 + Math.floor(Math.random() * 2);
-      for (var k = 0; k < n; k++) {
-        (function (s, id) {
-          if (!/[A-Za-z]/.test(s.getAttribute("data-c"))) return;
-          var d = 800 + Math.random() * 600;
-          s.textContent = SYM.charAt(Math.floor(Math.random() * SYM.length));
-          window.setTimeout(function () { if (id === run) s.textContent = SYM.charAt(Math.floor(Math.random() * SYM.length)); }, d / 2);
-          window.setTimeout(function () { s.textContent = s.getAttribute("data-c"); }, d);
-        })(spans[Math.floor(Math.random() * spans.length)], run);
-      }
+    if (ran) {
+      for (var k = Math.random() < 0.5 ? 1 : 2; k > 0; k--) (function (id) {
+        var n = Math.floor(Math.random() * (odd[0].text.length + odd[1].text.length)), o = odd[0];
+        if (n >= o.text.length) { n -= o.text.length; o = odd[1]; }
+        if (!/[A-Za-z]/.test(o.text.charAt(n)) || o.at[n]) return;
+        var d = 800 + Math.random() * 600;
+        o.at[n] = sym(); show(o);
+        window.setTimeout(function () { if (id === tRun) { o.at[n] = sym(); show(o); } }, d / 2);
+        window.setTimeout(function () { delete o.at[n]; if (id === tRun) show(o); }, d);
+      })(tRun);
     }
-    window.setTimeout(glitch, 2200 + Math.random() * 2800);
+    window.setTimeout(glitch, 2700 + Math.random() * 3300);
   }
   /* once the scroll is done: the mixer plays for a moment, breaks into pixels, the wordmark types out, then the window opens */
   var gone = 0, oOn = false, oRun = 0;
@@ -187,7 +190,7 @@ New music, pushed live to real employees.</div>
       if (id !== oRun) return;
       gone = Math.min(1, gone + 0.07); draw();
       if (gone < 1) { window.setTimeout(step, 45); return; }
-      window.setTimeout(function () { if (id === oRun) reveal(true, function () { window.setTimeout(function () { if (id === oRun) term(true); }, 300); }); }, 150);
+      window.setTimeout(function () { if (id === oRun) reveal(true, function () { window.setTimeout(function () { if (id === oRun) term(true); }, 900); }); }, 150);
     }, 1400);
   }
   function measure() {
