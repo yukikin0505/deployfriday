@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://deployfriday.live/">
 <meta property="og:image" content="https://deployfriday.live/share.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="site.css?v=93">
+<link rel="stylesheet" href="site.css?v=97">
 <style>
 html,.c0{background:#0B24C4}
 body{margin:0;background:#0B24C4;color:#0B0B12;font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
@@ -28,7 +28,7 @@ button,input{font-family:inherit}
 
 <div id="intro">
 <div id="pin" style="min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column">
-<header class="c1" style="flex: 1; display: flex; flex-direction: column">
+<header class="c1 setup" style="flex: 1; display: flex; flex-direction: column">
 <div class="c2" style="flex: 1; width: 100%; display: flex; flex-direction: column">
 <nav class="c3">
 <a href="index.html" aria-label="Deploy Friday home" class="mark"><svg viewBox="0 0 8 18" width="16" height="36" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true" style="display: block"><path d="M2 0h4v1h-4zM1 1h6v1h-6zM0 2h8v1h-8zM0 3h3v1h-3zM5 3h3v1h-3zM0 4h3v1h-3zM5 4h3v1h-3zM0 5h8v1h-8zM1 6h6v1h-6zM2 7h4v1h-4zM1 10h6v1h-6zM1 11h6v1h-6zM1 12h6v1h-6zM1 13h6v1h-6zM3 14h4v1h-4zM3 15h3v1h-3zM1 16h4v1h-4zM1 17h2v1h-2z"/></svg></a>
@@ -42,17 +42,21 @@ button,input{font-family:inherit}
 </div>
 </nav>
 
+<div class="frame" aria-hidden="true"></div>
 <div id="top">
-<h1 class="wordmark" aria-label="Deploy Friday"><span id="title1" aria-hidden="true">&gt;deploy //</span> <span id="typed" aria-hidden="true"><i class="tc dot"></i>friday();</span></h1>
-<div class="hint" id="hint" aria-hidden="true"><span>scroll</span><svg viewBox="0 0 9 9" width="18" height="18" fill="currentColor" shape-rendering="crispEdges"><path d="M4 0h1v8h-1zM0 4h1v1h-1zM1 5h1v1h-1zM2 6h1v1h-1zM3 7h1v1h-1zM5 7h1v1h-1zM6 6h1v1h-1zM7 5h1v1h-1zM8 4h1v1h-1zM4 8h1v1h-1z"/></svg></div>
 <div class="pxlap" id="lap" role="img" aria-label="Pixel art laptop. The code on its screen says: if friday, close the laptop, deploy music. As you scroll it closes and turns into a DJ mixer playing to the beat."></div>
-<div class="below">
+<div class="wm" id="wm">
+<h1 class="wordmark"><button type="button" id="wmb" aria-label="Deploy Friday" aria-expanded="false" aria-controls="wpop"><span id="title1" aria-hidden="true">&gt;deploy //</span> <span id="typed" aria-hidden="true"><i class="tc dot"></i>friday();</span></button></h1>
+<div class="wpop" id="wpop">
+<div class="btitle" aria-hidden="true"><span>Deploy mode select</span></div>
+<div class="wbox">
 <p class="lead">DJ sets inside tech offices. Friday, after work. New music, pushed live to real employees.</p>
-<div class="cta">
-<a href="contact.html#host" class="c9">Host a deploy</a>
+<a href="contact.html#host" class="wsel"><b>Host a deploy</b></a>
 </div>
 </div>
 </div>
+</div>
+<div class="hint" id="hint" aria-hidden="true"><span>scroll</span><svg viewBox="0 0 9 9" width="18" height="18" fill="currentColor" shape-rendering="crispEdges"><path d="M4 0h1v8h-1zM0 4h1v1h-1zM1 5h1v1h-1zM2 6h1v1h-1zM3 7h1v1h-1zM5 7h1v1h-1zM6 6h1v1h-1zM7 5h1v1h-1zM8 4h1v1h-1zM4 8h1v1h-1z"/></svg></div>
 <div class="corner left">
 <div>Founded December 2026</div>
 <div>Kingman Hall, UC Berkeley</div>
@@ -209,7 +213,20 @@ button,input{font-family:inherit}
   window.setTimeout(glitch, 2500);
 })();
 </script>
+<script>
+(function () { /* the setup window under the title: opens on hover, on focus, or with a tap */
+  var wm = document.getElementById("wm"), b = document.getElementById("wmb"), t = 0, touch = false;
+  function open(on) { window.clearTimeout(t); wm.classList.toggle("open", on); document.getElementById("top").classList.toggle("popped", on); b.setAttribute("aria-expanded", String(on)); }
+  ["pointerenter", "pointerover", "pointermove"].forEach(function (n) { wm.addEventListener(n, function (e) { if (e.pointerType === "mouse") open(true); }); }); /* every time the mouse is on it, even if it was already there */
+  wm.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") { window.clearTimeout(t); t = window.setTimeout(function () { open(false); }, 220); } });
+  b.addEventListener("pointerdown", function (e) { touch = e.pointerType !== "mouse"; });
+  b.addEventListener("click", function (e) { if (touch || e.detail === 0) open(!wm.classList.contains("open")); touch = false; });
+  wm.addEventListener("focusout", function (e) { if (e.relatedTarget && !wm.contains(e.relatedTarget)) open(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") open(false); });
+  if (window.matchMedia && window.matchMedia("(hover: none)").matches) window.setTimeout(function () { open(true); }, 1700); /* no hover on phones, so it opens by itself once the title is typed */
+})();
+</script>
 <script src="lines.js?v=1" defer></script>
-<script src="bg.js?v=13" defer></script>
+<script src="bg.js?v=14" defer></script>
 </body>
 </html>
