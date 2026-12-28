@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://deployfriday.live/">
 <meta property="og:image" content="https://deployfriday.live/share.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="site.css?v=89">
+<link rel="stylesheet" href="site.css?v=90">
 <style>
 html,.c0{background:#0B24C4}
 body{margin:0;background:#0B24C4;color:#0B0B12;font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
@@ -155,7 +155,7 @@ button,input{font-family:inherit}
     update();
   }
   function home() { window.scrollTo({ top: 0, behavior: "instant" }); }
-  function snap(k) { return k < 0.9 ? k : Math.max(1, Math.round(k * 2) / 2); } /* whole or half pixels, so the drawing stays even */
+  function snap(k) { return k < 0.9 ? k : Math.max(1, Math.round(k * 4) / 4); } /* quarter steps, so the drawing stays even */
   function seg(p, a, b) { return Math.max(0, Math.min(1, (p - a) / (b - a))); }
   /* the title types on arrival; scrolling closes the laptop, it breaks into pixels and comes back as a mixer */
   function update() {

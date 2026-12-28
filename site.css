@@ -653,3 +653,13 @@ body .big p{font-size: var(--t4) !important; line-height: 1.6}
 .dot.cur::after{top: -0.24em}
 @media (max-width: 760px){#top h1.wordmark{font-size: 6.5vw !important}}
 @media (min-width: 761px) and (max-height: 600px){#top h1.wordmark{font-size: clamp(34px, 5vw, 52px) !important}}
+/* homepage: everything one size down, in proportion */
+@media (min-width: 761px){
+  #top h1.wordmark{font-size: clamp(34px, 4.3vw, 64px) !important}
+  .pxlap{--h: clamp(118px, 100vh - 516px, 200px); --h: clamp(118px, 100svh - 516px, 200px)}
+}
+@media (max-width: 760px){
+  #top h1.wordmark{font-size: 5.8vw !important}
+  .pxlap{--h: clamp(100px, 100vh - 585px, 185px); --h: clamp(100px, 100svh - 585px, 185px)}
+}
+#top .c9{font-size: 14px; padding: 12px 18px}
