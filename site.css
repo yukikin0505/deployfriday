@@ -792,3 +792,29 @@ body .big p{font-size: var(--t4) !important; line-height: 1.6}
 #intro{--lh: clamp(116px, 23.5vh, 260px); --lh: clamp(116px, 23.5svh, 260px)}
 @media (max-width: 760px){#intro{--lh: clamp(98px, 21.5vh, 198px); --lh: clamp(98px, 21.5svh, 198px)}}
 @media (max-height: 480px){#intro{--lh: 76px}}
+/* homepage: the wordmark in the optical middle, a smaller laptop below it, then the scroll hint */
+#intro{--lh: clamp(98px, 19vh, 210px); --lh: clamp(98px, 19svh, 210px)}
+#intro #top{justify-content: flex-start; bottom: 0; padding-top: calc(45vh - var(--ts) * 0.55); padding-top: calc(45svh - var(--ts) * 0.55)}
+#top h1.wordmark{order: 1}
+#top .pxlap{order: 2; margin: calc(var(--ts) * 0.55) 0 0}
+#intro.seq #top .hint{order: 3; margin: calc(var(--ts) * 0.6) 0 0}
+@media (max-width: 760px){
+  #intro{--lh: clamp(84px, 17.5vh, 160px); --lh: clamp(84px, 17.5svh, 160px)}
+  #intro #top{padding-top: calc(46vh - var(--ts) * 0.55); padding-top: calc(46svh - var(--ts) * 0.55)}
+  #top .pxlap{margin-top: 20px}
+  #intro.seq #top .hint{margin-top: 18px}
+}
+@media (max-height: 480px){#intro{--lh: 72px}#top .pxlap{margin-top: 10px}}
+/* homepage window: low and wide, one sentence per line, so it never reaches the wordmark */
+.post .lead{white-space: pre-wrap}
+@media (min-width: 761px){.post{width: max-content}}
+@media (min-width: 761px) and (max-height: 759px){
+  .post{top: calc(var(--bh) + 18px); padding: 15px 7px 7px; box-shadow: 11px 12px 0 #0B0B12}
+  .post .lead, .post .run{font-size: 15px}
+  .pbox{padding: 16px 16px 10px}
+  .post .run{margin-top: 10px}
+  .post.boot .pbox::before{top: 16px; left: 16px; font-size: 15px}
+}
+@media (max-width: 760px){.post .lead{max-width: 28ch}#intro #top{padding-top: max(296px, calc(46vh - var(--ts) * 0.55)); padding-top: max(296px, calc(46svh - var(--ts) * 0.55))}}
+@media (max-height: 480px){.post .lead{display: none}#intro #top{padding-top: calc(48vh - var(--ts) * 0.55)}}
+@media (min-width: 761px) and (min-height: 481px) and (max-height: 759px){#intro #top{padding-top: calc(46.8vh - var(--ts) * 0.55); padding-top: calc(46.8svh - var(--ts) * 0.55)}.post{top: calc(var(--bh) + 15px)}}
