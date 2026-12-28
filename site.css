@@ -679,8 +679,6 @@ body .big p{font-size: var(--t4) !important; line-height: 1.6}
 @media (min-width: 761px){.pxlap{--h: clamp(104px, 17.6vh, 170px); --h: clamp(104px, 17.6svh, 170px)}}
 @media (max-width: 760px){.pxlap{--h: clamp(84px, 50vh - 220px, 150px); --h: clamp(84px, 50svh - 220px, 150px)}}
 @media (max-height: 480px){.pxlap{--h: 64px}#intro #top{bottom: 4svh}}
-#intro.seq #top .hint{bottom: calc(var(--edge) - 2px - 9vh); bottom: calc(var(--edge) - 2px - 9svh)}
-@media (max-width: 600px){#intro.seq #top .hint{bottom: calc(var(--edge) + 46px - 9vh); bottom: calc(var(--edge) + 46px - 9svh)}}
 /* homepage lockup: laptop, wordmark and text. Every distance is a share of the wordmark size, so the group keeps its proportions */
 #intro #top{--ts: clamp(34px, 4.3vw, 76px)}
 #top h1.wordmark{font-size: var(--ts) !important; word-spacing: -0.2em; transform: translateX(-0.27em)} /* the cursor counts as part of the word */
@@ -694,68 +692,27 @@ body .big p{font-size: var(--t4) !important; line-height: 1.6}
   #top .below{margin-top: 12px; gap: 24px}
   #top .lead{font-size: 14px; max-width: 34ch}
 }
-/* homepage: laptop in the middle, wordmark under it, the rest in a setup window that opens from the wordmark */
-#intro #top{display: flex; flex-direction: column; align-items: center; justify-content: center; bottom: 4vh; bottom: 4svh; padding: 24px 24px 0}
-#top .pxlap{--h: clamp(130px, 27.5vh, 300px); --h: clamp(130px, 27.5svh, 300px); flex: none; align-self: center; margin: 0 0 calc(var(--ts) * 0.4)}
-.wm{position: relative; z-index: 5; pointer-events: auto}
-.wordmark button{all: unset; box-sizing: border-box; display: block; padding: 0; font: inherit; letter-spacing: inherit; word-spacing: inherit; color: inherit; white-space: nowrap; -webkit-tap-highlight-color: transparent; cursor: inherit}
-.wordmark button:focus-visible{outline: 2px solid #FFFFFF; outline-offset: 8px}
-.wpop{position: absolute; top: calc(100% + 6px); left: 50%; width: 452px; box-sizing: border-box; margin-left: -226px; padding: 20px 10px 10px; background: #0B24C4; box-shadow: 20px 22px 0 #0B0B12; visibility: hidden; text-align: left}
-.wpop::before{content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 12px} /* no gap to fall through on the way down */
-.wm.open .wpop{visibility: visible}
-.wbox{padding: 24px 20px 18px; border: 2px solid #FFFFFF}
-.wpop .btitle span{font-size: 17px !important}
-#top .wpop .lead{margin: 0 0 14px; max-width: none; font-size: 16px; line-height: 1.5; color: #FFFFFF; opacity: 1}
-.wsel{display: inline-block; margin-left: -10px; color: #FFFFFF; text-decoration: none}
-.wsel b{display: inline-block; padding: 6px 10px; background: #0B0B12; font-size: 16px; line-height: 1.3; font-weight: 400}
-.wsel:hover b, .wsel:focus-visible b{background: #FFFFFF; color: #0B24C4}
-.wsel:focus-visible{outline: none}
-#intro.seq #top .hint{bottom: calc(var(--edge) - 2px - 4vh); bottom: calc(var(--edge) - 2px - 4svh)}
+/* homepage: setup text top left, laptop in the middle, wordmark under it */
+#intro{--lh: clamp(130px, 27vh, 300px); --lh: clamp(130px, 27svh, 300px)}
+#intro #top{display: flex; flex-direction: column; align-items: center; justify-content: center; bottom: 3vh; bottom: 3svh; padding: 24px 24px 0}
+#top .pxlap{--h: var(--lh); flex: none; align-self: center; margin: 0 0 calc(var(--ts) * 0.4)}
+.post{position: absolute; z-index: 3; left: var(--side); top: calc(var(--bh) + 20px); text-align: left}
+.post .lead{margin: 0; max-width: 34ch; font-size: 16px; line-height: 1.5; color: #FFFFFF; opacity: 1}
+.run{display: inline-flex; align-items: center; gap: 6px; margin-top: 24px; color: #FFFFFF; text-decoration: none; font-size: 16px; line-height: 1.5}
+.run svg{width: 10px; height: 18px; animation: pxblink 1.1s steps(1) infinite}
+.run b{padding: 0 8px; font-weight: 400}
+.run:hover b, .run:focus-visible b{background: #FFFFFF; color: #0B24C4}
+.run:hover svg, .run:focus-visible svg{animation: none}
+.run:focus-visible{outline: none}
 @media (max-width: 760px){
-  #intro #top{bottom: 20vh; bottom: 20svh; padding-top: 60px}
-  #top .pxlap{--h: clamp(110px, 25vh, 230px); --h: clamp(110px, 25svh, 230px); margin-bottom: 14px}
-  .wpop{top: calc(100% + 14px); width: min(320px, calc(100vw - 64px)); margin-left: calc(min(320px, 100vw - 64px) / -2 - 6px); padding: 17px 8px 8px; box-shadow: 14px 16px 0 #0B0B12}
-  .wbox{padding: 18px 14px 12px}
-  .wpop .btitle span{font-size: 15px !important}
-  #top .wpop .lead{margin-bottom: 8px; font-size: 14px}
-  .wsel b{font-size: 15px}
-  #intro.seq #top .hint{bottom: calc(var(--edge) + 46px - 20vh); bottom: calc(var(--edge) + 46px - 20svh)}
+  #intro{--lh: clamp(110px, 25vh, 230px); --lh: clamp(110px, 25svh, 230px)}
+  #intro #top{bottom: 0; padding-top: 120px}
+  .post .lead, .run{font-size: 14px}
+  .run{margin-top: 21px}
+  .run svg{width: 9px; height: 16px}
 }
-@media (max-height: 480px){#top .pxlap{--h: 84px; margin-bottom: 8px}#intro #top{bottom: 30svh; padding-top: 40px}}
-/* homepage as a setup utility: blue bar on top like the other pages, light middle with a blue frame line, blue bar at the bottom */
-#intro{--bb: 48px; --lh: clamp(130px, 27vh, 300px); --lh: clamp(130px, 27svh, 300px)}
-.c1.setup{background: #F3F3EE; color: #0B24C4}
-.setup::before, .setup::after{content: ""; position: absolute; left: 0; right: 0; z-index: 0; background: #0B24C4}
-.setup::before{top: 0; height: var(--bh)}
-.setup::after{bottom: 0; height: var(--bb)}
-.setup .c3, .setup .corner, .setup .corner a{color: #FFFFFF}
-.setup > .c2{position: static}
-.setup .c3{z-index: 30}
-.frame{position: absolute; z-index: 1; top: calc(var(--bh) + 12px); bottom: calc(var(--bb) + 12px); left: 12px; right: 12px; border: 2px solid #0B24C4; pointer-events: none}
-#intro #top{top: var(--bh); bottom: calc(var(--bb) + 3vh); bottom: calc(var(--bb) + 3svh); padding: 0 24px}
-#top .pxlap{--h: var(--lh)}
-.setup .corner{bottom: 0; height: var(--bb); flex-direction: row; align-items: center; gap: 28px}
-#intro.seq .setup .hint{bottom: 0; height: var(--bb); display: flex; align-items: center; color: #FFFFFF}
-.wordmark button:focus-visible{outline-color: #0B24C4}
-/* the window sits beside the laptop, over the page, like in the utility */
-.wpop{top: auto; bottom: calc(100% + 24px); left: calc(50% + var(--lh) * 0.5 + 28px); margin-left: 0; width: min(440px, calc(50vw - var(--lh) * 0.5 - 84px))}
-.wpop::before{bottom: auto; top: 100%; right: -22px; height: 30px}
-@media (max-width: 1000px){.wpop{top: calc(100% + 8px); bottom: auto; left: 50%; width: 440px; margin-left: -230px}.wpop::before{top: auto; bottom: 100%; height: 12px}#intro #top{bottom: calc(var(--bb) + 14vh)}}
-@media (max-width: 760px){
-  #intro{--bb: 64px; --lh: clamp(104px, 22vh, 220px); --lh: clamp(104px, 22svh, 220px)}
-  .frame{top: calc(var(--bh) + 8px); bottom: calc(var(--bb) + 8px); left: 8px; right: 8px}
-  #intro #top{bottom: calc(var(--bb) + 196px); padding: 8px 24px 0}
-  .wpop{top: calc(100% + 14px); width: min(320px, calc(100vw - 64px)); margin-left: calc(min(320px, 100vw - 64px) / -2 - 6px)}
-  .setup .corner{flex-direction: column; justify-content: center; gap: 0}
-  .setup .corner a, .setup .corner.left div{padding: 3px 0}
-  #intro.seq .setup .hint{bottom: calc(var(--bb) + 16px); height: auto; color: #0B24C4}
-}
-@media (max-width: 760px) and (max-height: 699px){#intro.seq .setup .hint{display: none}}
-@media (max-height: 480px){#intro{--bb: 36px; --lh: 84px}#intro #top{bottom: calc(var(--bb) + 8px)}}
+@media (prefers-reduced-motion: reduce){.run svg{animation: none}}
+@media (max-height: 480px){#intro{--lh: 84px}#intro #top{bottom: 0; padding-top: 60px}}
 /* every window: the selected line is a white box with blue text */
-.bios a.sel b, .popw li.sel b, .wsel b, .wsel:hover b, .wsel:focus-visible b{background: #FFFFFF; color: #0B24C4}
-.wsel:focus-visible b{outline: 2px solid #FFFFFF; outline-offset: 3px}
-@media (min-width: 1001px){.wpop{bottom: calc(100% + 32px)}.wpop::before{height: 38px}}
-@media (max-width: 760px){.setup .corner{align-items: flex-end}.setup .corner.left{align-items: flex-start}}
-.wordmark{position: relative}
-.wordmark button::before{content: ""; position: absolute; inset: -16px -0.8em -16px -0.4em}
+.bios a.sel b, .popw li.sel b{background: #FFFFFF; color: #0B24C4}
+.run, .run:hover{opacity: 1 !important; text-decoration: none}

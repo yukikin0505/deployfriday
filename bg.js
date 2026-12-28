@@ -45,7 +45,7 @@
     host.insertBefore(canvas, host.firstChild);
     var ctx = canvas.getContext('2d');
     var corner = !!host.querySelector('.corner'); /* keep the code clear of the contact lines */
-    var setup = host.classList.contains('setup'), light = setup || host.classList.contains('hero'), INK = light ? 'rgba(11,36,196,' : 'rgba(255,255,255,', dim = light ? 0.75 : 1; /* blue code on the light pages */
+    var light = host.classList.contains('hero'), INK = light ? 'rgba(11,36,196,' : 'rgba(255,255,255,', dim = light ? 0.75 : 1; /* blue code on the light pages */
     var w = 0, h = 0, cw = 8, lines = [], keep = [], running = false, raf = 0, last = 0, onScreen = true;
 
     function size() {
@@ -56,7 +56,7 @@
       ctx.font = FONT; ctx.textBaseline = 'top';
       cw = ctx.measureText('M').width;
       /* real text and form fields: the code passes behind them, never through them */
-      var hr = host.getBoundingClientRect(), els = host.querySelectorAll('h1, p, .say > span, .cta, .chips, form, .pxlap');
+      var hr = host.getBoundingClientRect(), els = host.querySelectorAll('h1, p, .say > span, .cta, .chips, form, .pxlap, .post');
       keep = [];
       for (var i = 0; i < els.length; i++) {
         var e = els[i].getBoundingClientRect();
@@ -130,7 +130,7 @@
       for (var i = 0; i < lines.length; i++) {
         var l = lines[i];
         var m = Math.floor(l.morphed), typed = Math.floor(l.typed);
-        var edge = Math.max(0, Math.min(1, setup ? (l.y - 96) / 30 : light ? l.y / 30 : (l.y - 64) / 70));
+        var edge = Math.max(0, Math.min(1, light ? l.y / 30 : (l.y - 64) / 70));
         if (corner) edge *= Math.max(0, Math.min(1, (h - 110 - l.y) / 60));
         if (light) edge *= Math.max(0, Math.min(1, (h - 20 - l.y) / 30));
         if (edge <= 0) continue;
