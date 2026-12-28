@@ -59,7 +59,7 @@ a, button, label, [role="button"]{cursor: url(pointer-s.png) 8 0, pointer}
 .c27{font-size: 16px}
 }
 #top{flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 24px; padding: 8px 0 72px; box-sizing: border-box}
-.pxlap{--h: clamp(120px, 100vh - 530px, 230px); --h: clamp(120px, 100svh - 530px, 230px); flex: none; padding: 0; border: 0; --g: var(--h); height: var(--g); width: calc(var(--g) * 216 / 209); background: url(laptop11.png) 0 0 / 1100% 100% no-repeat; image-rendering: crisp-edges; image-rendering: pixelated}
+.pxlap{--h: clamp(120px, 100vh - 530px, 230px); --h: clamp(120px, 100svh - 530px, 230px); flex: none; padding: 0; border: 0; --g: var(--h); height: var(--g); width: calc(var(--g) * 323 / 313); background: url(laptop12.png) 0 0 / 1100% 100% no-repeat; image-rendering: crisp-edges; image-rendering: pixelated}
 .lead{margin: 0; max-width: 520px; font-size: 16px; line-height: 1.55; color: #E4E7FA}
 .cta{display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 24px}
 .sub{align-items: center; min-height: 44px; font-size: 14px; text-underline-offset: 5px}
@@ -821,3 +821,14 @@ body .big p{font-size: var(--t4) !important; line-height: 1.6}
 }
 @media (max-height: 480px){.post .lead{display: none}.post{top: calc(var(--bh) + 12px)}#intro #top{--ts: 30px; padding-top: 84px}}
 @media (max-width: 760px) and (max-height: 640px) and (min-height: 481px){#intro, #intro #top{--mid: 44.5svh}}
+/* homepage sequence: laptop alone, then the mixer, then the two-line wordmark, each one in the middle of the screen */
+#intro.seq #top{--mid: 48.5vh; --mid: 48.5svh; --ts: clamp(40px, min(6.4vw, calc((50vw - 400px) / 2.85)), 112px); --lh: clamp(180px, 41vh, 440px); --lh: clamp(180px, 41svh, 440px); display: block; top: 0; bottom: 0; padding: 0}
+#intro.seq #top .pxlap{position: absolute; left: 50%; top: var(--mid); margin: 0; transform: translate(-50%, -50%)}
+#intro.seq #top h1.wordmark{position: absolute; left: 50%; top: var(--mid); width: max-content; transform: translate(-50%, -50%)}
+#intro.seq #top .hint{position: absolute; left: 0; right: 0; top: calc(var(--mid) + var(--lh) / 2 + 22px); margin: 0}
+@media (max-width: 760px){
+  #intro.seq #top{--mid: 43vh; --mid: 43svh; --ts: 11.4vw; --lh: min(32vh, 66vw); --lh: min(32svh, 66vw)}
+  #intro.seq #top h1.wordmark{top: 34vh; top: 34svh}
+  #intro.seq .post{top: calc(34vh + 11.4vw * 1.24 + 32px); top: calc(34svh + 11.4vw * 1.24 + 32px)}
+}
+@media (max-height: 480px){#intro.seq #top{--mid: 56svh; --ts: 34px; --lh: 52svh}#intro.seq .post{top: calc(var(--bh) + 12px)}}
