@@ -67,7 +67,6 @@
       }
     }
     function covered(x, y) {
-      var d = window.dancerBox; if (d && x > d[0] && x < d[2] && y > d[1] && y < d[3]) return true; /* somebody is dancing here */
       for (var i = 0; i < keep.length; i++) if (x > keep[i][0] && x < keep[i][2] && y > keep[i][1] && y < keep[i][3]) return true;
       return false;
     }
