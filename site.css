@@ -716,3 +716,13 @@ body .big p{font-size: var(--t4) !important; line-height: 1.6}
 /* every window: the selected line is a white box with blue text */
 .bios a.sel b, .popw li.sel b{background: #FFFFFF; color: #0B24C4}
 .run, .run:hover{opacity: 1 !important; text-decoration: none}
+/* homepage: the terminal typing */
+.post.wait > *, .post.boot > *{visibility: hidden}
+.ty::after, .post.boot::before{content: ""; position: absolute; width: 0.55em; height: 1.15em; margin: 0.12em 0 0 2px; background: #FFFFFF}
+.post.boot::before{top: 0; left: 0; font-size: 16px; margin-left: 0; animation: pxblink 0.5s steps(1) infinite}
+.run.typing svg{animation: none}
+.run.typing .ty::after{height: 1em; margin-top: 0.25em}
+/* about and deploys: the blue frame line of a setup screen around the light page */
+.sheet{position: relative}
+.sheet::after{content: ""; position: absolute; z-index: 4; inset: 12px; border: 2px solid #0B24C4; pointer-events: none}
+@media (max-width: 760px){.sheet::after{inset: 8px}}
