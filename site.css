@@ -788,3 +788,7 @@ body .big p{font-size: var(--t4) !important; line-height: 1.6}
   .post.boot .pbox::before{top: 20px; left: 17px; font-size: 16px}
 }
 @media (max-width: 760px){.post .lead, .post .run{font-size: 14px}.post .btitle span{font-size: 14px !important}.pbox{padding: 18px 13px 9px}#intro #top{padding-top: 140px}}
+/* homepage: laptop and mixer a little smaller */
+#intro{--lh: clamp(116px, 23.5vh, 260px); --lh: clamp(116px, 23.5svh, 260px)}
+@media (max-width: 760px){#intro{--lh: clamp(98px, 21.5vh, 198px); --lh: clamp(98px, 21.5svh, 198px)}}
+@media (max-height: 480px){#intro{--lh: 76px}}
