@@ -717,9 +717,7 @@ body .big p{font-size: var(--t4) !important; line-height: 1.6}
 .bios a.sel b, .popw li.sel b{background: #FFFFFF; color: #0B24C4}
 .run, .run:hover{opacity: 1 !important; text-decoration: none}
 /* homepage: the terminal typing */
-.post.wait > *, .post.boot > *{visibility: hidden}
-.ty::after, .post.boot::before{content: ""; position: absolute; width: 0.55em; height: 1.15em; margin: 0.12em 0 0 2px; background: #FFFFFF}
-.post.boot::before{top: 0; left: 0; font-size: 16px; margin-left: 0; animation: pxblink 0.5s steps(1) infinite}
+.ty::after, .post.boot .pbox::before{content: ""; position: absolute; width: 0.55em; height: 1.15em; margin: 0.12em 0 0 2px; background: #FFFFFF}
 .run.typing svg{animation: none}
 .run.typing .ty::after{height: 1em; margin-top: 0.25em}
 /* about and deploys: the blue frame line of a setup screen around the light page */
@@ -741,3 +739,23 @@ body .big p{font-size: var(--t4) !important; line-height: 1.6}
 @media (max-width: 760px){.post{top: calc(var(--bh) + 32px)}#intro.seq #top .hint{margin: 24px 0 -44px; font-size: 15px}#top .hint svg{width: 14px; height: 14px}}
 .post .lead{max-width: none; white-space: pre}
 @media (max-width: 760px){.post .lead, .run{font-size: min(14px, 3.45vw)}}
+/* homepage: the typed text opens in its own setup window */
+.post{top: calc(var(--bh) + 26px); box-sizing: border-box; padding: 20px 10px 10px; background: #0B24C4; box-shadow: 16px 18px 0 #0B0B12; transform-origin: 0 0}
+.post .btitle span{font-size: 16px !important}
+.pbox{position: relative; padding: 24px 18px 16px; border: 2px solid #FFFFFF}
+.post .run{margin-top: 20px}
+.post.wait, .post.boot .pbox > *{visibility: hidden}
+.post.boot{animation: popopen 0.2s steps(4)}
+@keyframes popopen{from{transform: scale(0.12, 0.06)}}
+.post.boot .pbox::before{top: 24px; left: 18px; font-size: 16px; margin-left: 0; animation: pxblink 0.4s steps(1) infinite}
+@media (max-width: 1100px) and (min-width: 761px){.post .lead, .run{font-size: 15px}}
+@media (max-width: 760px){
+  .post{top: calc(var(--bh) + 16px); padding: 16px 7px 7px; box-shadow: 12px 13px 0 #0B0B12}
+  .post .btitle span{font-size: 14px !important}
+  .post .lead, .run{font-size: min(14px, 3.5vw)}
+  .pbox{padding: 18px 12px 10px}
+  .post .run{margin-top: 14px}
+  .post.boot .pbox::before{top: 18px; left: 12px; font-size: 14px}
+  #intro #top{padding-top: 172px}
+}
+@media (max-height: 480px){.post .lead{display: none}#intro #top{padding-top: 60px}}

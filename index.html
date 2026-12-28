@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://deployfriday.live/">
 <meta property="og:image" content="https://deployfriday.live/share.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="site.css?v=102">
+<link rel="stylesheet" href="site.css?v=103">
 <style>
 html,.c0{background:#0B24C4}
 body{margin:0;background:#0B24C4;color:#0B0B12;font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
@@ -43,11 +43,15 @@ button,input{font-family:inherit}
 </nav>
 
 <div class="post">
-<div class="lead">We host DJ sets inside tech offices.
-Always on a Friday, after work.
-One hour of new music, between the desks.
-We film it all and put it on YouTube.</div>
+<div class="btitle" aria-hidden="true"><span>Now deploying</span></div>
+<div class="pbox">
+<div class="lead">It's Friday and work is done.
+Close the laptop, keep the desks.
+A DJ takes over the office.
+Your coworkers can actually dance.
+We film it so nobody forgets.</div>
 <a href="contact.html#host" class="run"><svg viewBox="0 0 5 9" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h1v9h-1zM1 1h1v7h-1zM2 2h1v5h-1zM3 3h1v3h-1zM4 4h1v1h-1z"/></svg><b>Host a deploy</b></a>
+</div>
 </div>
 <div id="top">
 <div class="pxlap" id="lap" role="img" aria-label="Pixel art laptop. The code on its screen says: if friday, close the laptop, deploy music. As you scroll it closes and turns into a DJ mixer playing to the beat."></div>
@@ -142,7 +146,7 @@ We film it all and put it on YouTube.</div>
       if (id !== tRun) return;
       post.className = "post"; go.style.visibility = "hidden";
       typeOut(lead, id, function () { go.style.visibility = ""; go.classList.add("typing"); typeOut(goText, id, function () { go.classList.remove("typing"); }); });
-    }, 450);
+    }, 620);
     else { go.style.visibility = ""; go.classList.remove("typing"); }
   }
   function cursor(n) { spans.forEach(function (s, k) { s.classList.toggle("cur", k === n); }); }
