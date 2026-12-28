@@ -126,9 +126,9 @@ button,input{font-family:inherit}
     el.setAttribute("aria-label", full); el.textContent = ""; el.appendChild(a); el.appendChild(z);
     (function next() {
       if (id !== tRun) { el.textContent = full; return; }
-      if (n >= full.length) { window.setTimeout(function () { el.textContent = full; if (id === tRun) done(); }, 260); return; }
+      if (n >= full.length) { window.setTimeout(function () { el.textContent = full; if (id === tRun) done(); }, 140); return; }
       n++; a.textContent = full.slice(0, n); z.textContent = full.slice(n);
-      window.setTimeout(next, /[.,]/.test(full.charAt(n - 1)) ? 150 : 20 + Math.random() * 30);
+      window.setTimeout(next, /[.,]/.test(full.charAt(n - 1)) ? 80 : 10 + Math.random() * 18);
     })();
   }
   function term(on) {
@@ -139,7 +139,7 @@ button,input{font-family:inherit}
       if (id !== tRun) return;
       post.className = "post"; go.style.visibility = "hidden";
       typeOut(lead, id, function () { go.style.visibility = ""; go.classList.add("typing"); typeOut(goText, id, function () { go.classList.remove("typing"); }); });
-    }, 700);
+    }, 450);
     else { go.style.visibility = ""; go.classList.remove("typing"); }
   }
   function cursor(n) { spans.forEach(function (s, k) { s.classList.toggle("cur", k === n); }); }
