@@ -663,3 +663,14 @@ body .big p{font-size: var(--t4) !important; line-height: 1.6}
   .pxlap{--h: clamp(100px, 100vh - 585px, 185px); --h: clamp(100px, 100svh - 585px, 185px)}
 }
 #top .c9{font-size: 14px; padding: 12px 18px}
+/* homepage: the wordmark sits in the exact middle of the screen, the laptop above it, the rest below */
+#intro #top{position: absolute; inset: 0; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto auto auto minmax(0, 1fr); justify-items: center; gap: 0; margin: 0; padding: 0 24px; min-height: 0}
+#intro #top{grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr)}
+#top .pxlap{grid-row: 1; align-self: end; margin: 0 0 24px}
+#top h1.wordmark{grid-row: 2}
+#top .below{grid-row: 3; align-self: start; display: flex; flex-direction: column; align-items: center; gap: 24px; margin-top: 22px}
+@media (max-width: 760px){#top .pxlap{margin-bottom: 20px}#top .below{gap: 18px; margin-top: 18px}.pxlap{--h: clamp(84px, 50vh - 175px, 185px); --h: clamp(84px, 50svh - 175px, 185px)}}
+@media (max-height: 480px){.pxlap{--h: 70px}#top .pxlap{margin-bottom: 8px}#top .below{gap: 8px; margin-top: 8px}}
+#intro #top{pointer-events: none}
+#intro #top .c9{pointer-events: auto}
+#intro .corner{z-index: 2}
