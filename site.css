@@ -674,3 +674,10 @@ body .big p{font-size: var(--t4) !important; line-height: 1.6}
 #intro #top{pointer-events: none}
 #intro #top .c9{pointer-events: auto}
 #intro .corner{z-index: 2}
+/* optical centre: the exact middle reads low, so the title sits a little above it; laptop and mixer a size down */
+#intro #top{bottom: 9vh; bottom: 9svh}
+@media (min-width: 761px){.pxlap{--h: clamp(104px, 17.6vh, 170px); --h: clamp(104px, 17.6svh, 170px)}}
+@media (max-width: 760px){.pxlap{--h: clamp(84px, 50vh - 220px, 150px); --h: clamp(84px, 50svh - 220px, 150px)}}
+@media (max-height: 480px){.pxlap{--h: 64px}#intro #top{bottom: 4svh}}
+#intro.seq #top .hint{bottom: calc(var(--edge) - 2px - 9vh); bottom: calc(var(--edge) - 2px - 9svh)}
+@media (max-width: 600px){#intro.seq #top .hint{bottom: calc(var(--edge) + 46px - 9vh); bottom: calc(var(--edge) + 46px - 9svh)}}
