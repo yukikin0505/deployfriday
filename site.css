@@ -726,3 +726,11 @@ body .big p{font-size: var(--t4) !important; line-height: 1.6}
 .sheet{position: relative}
 .sheet::after{content: ""; position: absolute; z-index: 4; inset: 12px; border: 2px solid #0B24C4; pointer-events: none}
 @media (max-width: 760px){.sheet::after{inset: 8px}}
+/* menu: the same space on all four sides of the open page's name */
+.c6 .c7, .c6 .c8{padding-top: 12px}
+.c6 .c7.here::before, .c6 .c8.now::before{top: 12px; bottom: 0; left: -11px; right: -11px}
+@media (max-width: 760px){
+  .c6{gap: 21px}
+  .c6 .c7, .c6 .c8{padding-top: 17px}
+  .c6 .c7.here::before, .c6 .c8.now::before{top: 17px; left: -11px; right: -11px}
+}
