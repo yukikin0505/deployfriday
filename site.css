@@ -775,3 +775,16 @@ body .big p{font-size: var(--t4) !important; line-height: 1.6}
   .pbox{padding: 16px 12px 8px}.post .run{margin-top: 10px}
   #intro #top{padding-top: 130px}
 }
+/* blue pages: the border line under the top bar */
+.errline{position: absolute; left: 50%; bottom: -12px; margin-left: -50vw; pointer-events: none; z-index: -1}
+/* homepage window: one size up */
+@media (min-width: 761px){
+  .post{padding: 17px 8px 8px; box-shadow: 13px 14px 0 #0B0B12}
+  .post .btitle span{font-size: 15px !important; line-height: 24px; transform: translateY(-11px); padding: 0 10px}
+  .post .lead, .post .run{font-size: 16px}
+  .pbox{padding: 20px 17px 13px; border-width: 2px}
+  .post .run{margin-top: 15px}
+  .run svg{width: 10px; height: 18px}
+  .post.boot .pbox::before{top: 20px; left: 17px; font-size: 16px}
+}
+@media (max-width: 760px){.post .lead, .post .run{font-size: 14px}.post .btitle span{font-size: 14px !important}.pbox{padding: 18px 13px 9px}#intro #top{padding-top: 140px}}
