@@ -589,7 +589,8 @@ p{text-wrap: wrap}
 #team{padding: calc(var(--gap) - 5px) var(--in) calc(var(--gap) - 16px)}
 @media (max-width: 860px){#why .big{padding-top: calc(var(--gap) - 7px)}.flow{padding-bottom: calc(var(--gap) - 7px) !important}}
 .bpage .c10, .c10{padding-bottom: calc(var(--gap) - 3px)}
-.band{min-height: 0; padding: calc(var(--gap) - 4px) var(--in) calc(var(--gap) - 6px)}
+.band{min-height: 0; padding: calc(var(--gap) - 4px) var(--in) calc(var(--gap) + 22px)} /* same space from the button up to the divider and down to the blue frame */
+@media (max-width: 760px){.band{padding-bottom: calc(var(--gap) + 18px)}}
 /* contact: the topic list opens as a setup window */
 .pickw{position: relative; margin-bottom: clamp(12px, 2.6vh, 28px)}
 .one #talk .pickw select{position: absolute; inset: 0; height: 100%; margin: 0; opacity: 0; pointer-events: none}

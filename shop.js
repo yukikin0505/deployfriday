@@ -14,7 +14,9 @@
   /* the strap: a loose loop of small links, both ends in the badge's clip, drifting as if there were no gravity */
   var cv = document.getElementById('strap'), gl = cv.getContext('webgl', { antialias: true, premultipliedAlpha: true }), tex = new Image(), dpr = 1;
   var N = 84, LEN = 1080, CLIP = 7, P = [], C = null, seg = 1, turn = 1, acc = 0, mouse = null;
-  tex.onload = function () { gpu(); drawStrap(); };
+  var flat = null, skins = []; /* plain 2d drawing for browsers without WebGL */
+  if (!gl) flat = cv.getContext('2d');
+  tex.onload = function () { gpu(); skin(); drawStrap(); };
   tex.src = 'strap.webp?v=2';
   function clip() { /* where the strap meets the badge */
     var a = badge.pr * Math.PI / 180, d = (badge.h / 2 - CLIP) * S;
@@ -60,7 +62,7 @@
   var pr = null, vb = null, loc = {}, VS = 'attribute vec2 p;attribute vec3 q;uniform vec2 r;varying vec3 v;void main(){v=q;gl_Position=vec4(p.x/r.x*2.-1.,1.-p.y/r.y*2.,0.,1.);}',
     FS = 'precision highp float;varying vec3 v;uniform sampler2D s;uniform float sh;void main(){float e=abs(v.y);if(sh>.5){float a=(1.-smoothstep(.15,1.,e))*.34;gl_FragColor=vec4(.043*a,.043*a,.07*a,a);return;}vec3 c=texture2D(s,vec2(v.x,v.y*.5+.5)).rgb;float l=.90+v.z*.24-.22*smoothstep(.7,1.,e)+.05*(1.-e*e);c=c*l;gl_FragColor=vec4(clamp(c,0.,1.),1.);}';
   function gpu() {
-    if (!gl) return;
+    if (!gl || gl.isContextLost()) return;
     pr = gl.createProgram();
     [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]].forEach(function (d) { var h = gl.createShader(d[0]); gl.shaderSource(h, d[1]); gl.compileShader(h); gl.attachShader(pr, h); });
     gl.linkProgram(pr); gl.useProgram(pr);
@@ -71,8 +73,34 @@
     var x = gl.getExtension('EXT_texture_filter_anisotropic'); if (x) gl.texParameterf(gl.TEXTURE_2D, x.TEXTURE_MAX_ANISOTROPY_EXT, 8);
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   }
-  cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); pr = null; });
-  cv.addEventListener('webglcontextrestored', function () { gpu(); });
+  cv.addEventListener('webglcontextlost', function () { /* the graphics card gave up: carry on with the plain drawing */
+    var c = cv.cloneNode(false); cv.parentNode.replaceChild(c, cv); cv = c; gl = pr = null; flat = cv.getContext('2d'); skin(); drawStrap();
+  });
+  function skin() { /* the strap's pattern at its drawn size, in a few shades from turned away to facing the light */
+    if (!flat || !tex.width) return;
+    var h = Math.max(4, Math.round(21.3 * S * dpr)), w = h * 8; skins = [];
+    for (var i = 0; i < 9; i++) {
+      var c = document.createElement('canvas'), x = c.getContext('2d'), l = 0.9 + (i / 4 - 1) * 0.24; c.width = w * 2; c.height = h;
+      x.imageSmoothingQuality = 'high'; x.drawImage(tex, 0, 0, w, h); x.drawImage(tex, w, 0, w, h);
+      x.fillStyle = l < 1 ? 'rgba(0,0,0,' + (1 - l) + ')' : 'rgba(255,255,255,' + (l - 1) + ')'; x.fillRect(0, 0, w * 2, h);
+      var g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, 'rgba(0,0,0,.22)'); g.addColorStop(0.15, 'rgba(0,0,0,0)'); g.addColorStop(0.85, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.22)'); x.fillStyle = g; x.fillRect(0, 0, w * 2, h);
+      skins.push(c);
+    }
+  }
+  function drawFlat(pts) {
+    if (!skins.length) return;
+    var x = flat, i, h = skins[0].height, w = h * 8, v = strip(pts, 1, 0), n = pts.length;
+    x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, cv.width, cv.height); x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    x.lineJoin = x.lineCap = 'round'; x.beginPath(); pts.forEach(function (p, j) { x.lineTo(p[0], p[1] + 8 * S); });
+    [26, 21, 16, 11].forEach(function (q) { x.lineWidth = q * S; x.strokeStyle = 'rgba(11,11,18,.075)'; x.stroke(); });
+    for (i = 0; i < n - 1; i++) {
+      var o = i * 10, ax = (v[o] + v[o + 5]) / 2, ay = (v[o + 1] + v[o + 6]) / 2, q = o + 10, bx = (v[q] + v[q + 5]) / 2, by = (v[q + 1] + v[q + 6]) / 2, dx = bx - ax, dy = by - ay, len = Math.sqrt(dx * dx + dy * dy);
+      if (len < 0.01) continue;
+      var ht = Math.sqrt(Math.pow(v[o + 5] - v[o], 2) + Math.pow(v[o + 6] - v[o + 1], 2)), tx = dx / len, ty = dy / len, more = 0.9, u = (v[o + 2] % 1) * w, k = w / (21.3 * S * 8), c = skins[Math.round((v[o + 4] + 1) * 4)];
+      x.setTransform(tx * dpr, ty * dpr, -ty * dpr, tx * dpr, ax * dpr, ay * dpr);
+      x.drawImage(c, u, 0, (len + more) * k, h, 0, -ht / 2, len + more, ht);
+    }
+  }
   function strip(pts, half, dy) {
     var out = [], w = 21.3 * S, rep = w * 8, n = pts.length, u = 0;
     for (var i = 0; i < n; i++) {
@@ -85,13 +113,14 @@
     return new Float32Array(out);
   }
   function drawStrap() {
-    if (!P.length || !pr) return;
+    if (!P.length || !(pr || flat)) return;
     var pts = [], i, k, K = 6;
     for (i = 0; i < N - 1; i++) { /* a smooth curve through the links */
       var a = P[Math.max(0, i - 1)], b = P[i], c = P[i + 1], d = P[Math.min(N - 1, i + 2)];
       for (k = 0; k < K; k++) { var t = k / K, t2 = t * t, t3 = t2 * t; pts.push([0.5 * (2 * b.x + (c.x - a.x) * t + (2 * a.x - 5 * b.x + 4 * c.x - d.x) * t2 + (3 * b.x - a.x - 3 * c.x + d.x) * t3), 0.5 * (2 * b.y + (c.y - a.y) * t + (2 * a.y - 5 * b.y + 4 * c.y - d.y) * t2 + (3 * b.y - a.y - 3 * c.y + d.y) * t3)]); }
     }
     pts.push([P[N - 1].x, P[N - 1].y]);
+    if (flat) { drawFlat(pts); return; }
     gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform2f(loc.r, W, H); gl.bindBuffer(gl.ARRAY_BUFFER, vb);
     [[strip(pts.filter(function (q, j) { return j % 5 === 0 || j === pts.length - 1; }), 1.45, 8 * S), 1], [strip(pts, 1, 0), 0]].forEach(function (m) {
       gl.bufferData(gl.ARRAY_BUFFER, m[0], gl.DYNAMIC_DRAW); gl.enableVertexAttribArray(loc.p); gl.enableVertexAttribArray(loc.q);
@@ -109,7 +138,7 @@
       var p = sm ? o.m : o.d;
       if (first) { o.x = p[0] * w; o.y = p[1] * h; o.r = p[2]; o.on = null; } else { o.x *= w / ow; o.y *= h / oh; }
     });
-    dpr = Math.min(3, window.devicePixelRatio || 1); cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    dpr = Math.min(3, window.devicePixelRatio || 1); cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); skin();
     draw(clock); if (first || !P.length) { buildStrap(); run(still ? 500 : 420); } else { buildStrap(); run(120); }
     draw(clock);
   }
