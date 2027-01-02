@@ -834,6 +834,10 @@ body .big p{font-size: var(--t4) !important; line-height: 1.6}
   #intro.seq .post{top: calc(var(--bh) + 18px)}
 }
 @media (max-height: 480px){#intro.seq #top{--mid: 56svh; --ts: 34px; --lh: 52svh}#intro.seq .post{top: calc(var(--bh) + 12px)}}
+/* homepage: exactly one screen, the page never scrolls */
+html.held, html.held body{height: 100%; overflow: hidden; overscroll-behavior: none; touch-action: pinch-zoom}
+#intro.seq{height: 100vh; height: 100svh}
+#intro.seq #pin{position: fixed; inset: 0; height: auto; min-height: 0 !important}
 /* phones: everything one size down, less empty space, shorter pages */
 @media (max-width: 600px){
   :root{--edge: 15px; --bh: calc(30px + 2 * var(--edge)); --side: 20px; --gap: 42px; --t2: 17px; --t3: 16px; --t4: 14.5px; --t5: 12px}

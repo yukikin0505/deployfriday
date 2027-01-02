@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://deployfriday.live/">
 <meta property="og:image" content="https://deployfriday.live/share.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="site.css?v=122">
+<link rel="stylesheet" href="site.css?v=123">
 <style>
 html,.c0{background:#0B24C4}
 body{margin:0;background:#0B24C4;color:#0B0B12;font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
@@ -116,9 +116,9 @@ New music, pushed live to real employees.</div>
   dj.onload = function () { djReady = true; draw(); };
   dj.src = "mixer11.png";
   var live = false, swap = 0, turn = 0, spin = 0, timer = 0;
-  intro.classList.add("seq");
+  intro.classList.add("seq"); document.documentElement.classList.add("held");
   var late = intro.querySelectorAll(".late");
-  var shown = false, run = 0, frame = 0, queued = false;
+  var shown = false, run = 0, frame = 0, queued = false, at = 0, goal = 0;
   var dpr = 1, HW = 0, HH = 0, base = null;
   /* the text top left: hidden until the mixer has landed, then it types itself like a terminal that just opened */
   var post = intro.querySelector(".post"), lead = post.querySelector(".lead"), go = post.querySelector(".run"), goText = go.querySelector("b"), tOn = false, tRun = 0, ran = false;
@@ -201,13 +201,12 @@ New music, pushed live to real employees.</div>
     grid();
     update();
   }
-  function home() { window.scrollTo({ top: 0, behavior: "instant" }); }
+  function home() { at = goal = 0; window.scrollTo({ top: 0, behavior: "instant" }); update(); }
   function seg(p, a, b) { return Math.max(0, Math.min(1, (p - a) / (b - a))); }
   /* only the laptop at first; scrolling closes it, it breaks into pixels and comes back as a mixer */
   function update() {
     queued = false;
-    var range = intro.offsetHeight - window.innerHeight;
-    var p = range > 0 ? Math.max(0, Math.min(1, window.scrollY / range)) : 1;
+    var p = at;
     frame = Math.ceil(seg(p, 0.03, 0.42) * 10);
     live = p > 0.985; if (live) outro(true); else if (p < 0.92) outro(false); swap = djReady ? seg(p, 0.45, 0.62) : 0;
     turn = seg(p, 0.6, 0.94); turn = turn * turn * (3 - 2 * turn);
@@ -283,7 +282,34 @@ New music, pushed live to real employees.</div>
       ctx.drawImage(atlas, pick * gw, ink * gh, gw, gh, ox + c * gw, oy + r * gh, gw, gh);
     }
   }
-  window.addEventListener("scroll", function () { if (!queued) { queued = true; window.requestAnimationFrame(update); } }, { passive: true });
+  /* the page itself never moves: wheel, swipe and arrow keys only play the animation forwards or back */
+  function glide() {
+    at += (goal - at) * 0.2; if (Math.abs(goal - at) < 0.0015) at = goal;
+    update(); if (at !== goal) { queued = true; window.requestAnimationFrame(glide); }
+  }
+  function push(px) { /* px: how far a normal page would have scrolled */
+    goal = Math.max(0, Math.min(1, goal + px / (window.innerHeight * 1.9)));
+    if (!queued && goal !== at) { queued = true; window.requestAnimationFrame(glide); }
+  }
+  function zoomed() { return window.visualViewport && window.visualViewport.scale > 1.01; }
+  window.addEventListener("wheel", function (e) {
+    if (e.ctrlKey || zoomed() || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    e.preventDefault(); push(e.deltaY * (e.deltaMode === 1 ? 24 : e.deltaMode === 2 ? window.innerHeight : 1));
+  }, { passive: false });
+  var ty = null, tt = 0, tv = 0;
+  window.addEventListener("touchstart", function (e) { ty = e.touches.length === 1 && !zoomed() ? e.touches[0].clientY : null; tt = e.timeStamp; tv = 0; }, { passive: true });
+  window.addEventListener("touchmove", function (e) {
+    if (ty === null || e.touches.length !== 1) { ty = null; return; }
+    var y = e.touches[0].clientY, d = ty - y, dt = Math.max(1, e.timeStamp - tt);
+    if (e.cancelable) e.preventDefault();
+    tv = tv * 0.5 + d / dt * 0.5; ty = y; tt = e.timeStamp; push(d * 2);
+  }, { passive: false });
+  window.addEventListener("touchend", function (e) { if (ty !== null && e.timeStamp - tt < 80) push(Math.max(-900, Math.min(900, tv * 420))); ty = null; }, { passive: true }); /* a flick carries on a little */
+  window.addEventListener("keydown", function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    var h = window.innerHeight, k = { ArrowDown: h * 0.16, ArrowUp: -h * 0.16, PageDown: h * 0.8, PageUp: -h * 0.8, " ": e.shiftKey ? -h * 0.8 : h * 0.8, Home: -h * 9, End: h * 9 }[e.key];
+    if (k) { e.preventDefault(); push(k); }
+  });
   window.addEventListener("resize", measure);
   window.addEventListener("load", measure);
   measure();
