@@ -827,8 +827,8 @@ body .big p{font-size: var(--t4) !important; line-height: 1.6}
 #intro.seq #top .pxlap{position: absolute; left: 50%; top: calc(var(--mid) - 3.5vh); top: calc(var(--mid) - 3.5svh); margin: 0; transform: translate(-50%, -50%)}
 #intro.seq #top h1.wordmark{position: absolute; left: 50%; top: calc(var(--mid) - 3.5vh); top: calc(var(--mid) - 3.5svh); width: max-content; transform: translate(-50%, -50%)}
 #intro.seq #top .hint{position: absolute; left: 0; right: 0; top: calc(var(--mid) - 3.5vh + var(--lh) / 2 + 22px); top: calc(var(--mid) - 3.5svh + var(--lh) / 2 + 22px); margin: 0}
-@media (max-width: 760px){ /* phones: the laptop, mixer and logo in the exact centre, the window above, as on a computer */
-  #intro.seq #top{--ts: min(8.2vw, 48px); --lh: min(30vh, 60vw); --lh: min(30svh, 60vw)}
+@media (max-width: 760px){ /* phones: the laptop, mixer and logo in the middle of the screen, never under the window above, as on a computer */
+  #intro.seq #top{--ts: min(8.2vw, 48px); --mid: max(48.5vh, calc(256px + 8.2vw * 1.24)); --mid: max(48.5svh, calc(256px + 8.2vw * 1.24)); --lh: min(30vh, 60vw); --lh: min(30svh, 60vw)}
   #intro.seq #top .pxlap, #intro.seq #top h1.wordmark{top: var(--mid)}
   #intro.seq #top .hint{top: calc(var(--mid) + var(--lh) / 2 + 20px); font-size: 14px}
   #intro.seq .post{top: calc(var(--bh) + 18px)}
