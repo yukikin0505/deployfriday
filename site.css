@@ -827,9 +827,56 @@ body .big p{font-size: var(--t4) !important; line-height: 1.6}
 #intro.seq #top .pxlap{position: absolute; left: 50%; top: calc(var(--mid) - 3.5vh); top: calc(var(--mid) - 3.5svh); margin: 0; transform: translate(-50%, -50%)}
 #intro.seq #top h1.wordmark{position: absolute; left: 50%; top: calc(var(--mid) - 3.5vh); top: calc(var(--mid) - 3.5svh); width: max-content; transform: translate(-50%, -50%)}
 #intro.seq #top .hint{position: absolute; left: 0; right: 0; top: calc(var(--mid) - 3.5vh + var(--lh) / 2 + 22px); top: calc(var(--mid) - 3.5svh + var(--lh) / 2 + 22px); margin: 0}
-@media (max-width: 760px){
-  #intro.seq #top{--ts: 9vw; --lh: min(32vh, 66vw); --lh: min(32svh, 66vw)}
-  #intro.seq #top h1.wordmark{top: calc(var(--mid) - 122px)}
-  #intro.seq .post{top: calc(50vh + var(--bh) / 2 - 122px + 9vw * 1.24 + 32px); top: calc(50svh + var(--bh) / 2 - 122px + 9vw * 1.24 + 32px)}
+@media (max-width: 760px){ /* phones: the laptop, mixer and logo in the exact centre, the window above, as on a computer */
+  #intro.seq #top{--ts: min(8.2vw, 48px); --lh: min(30vh, 60vw); --lh: min(30svh, 60vw)}
+  #intro.seq #top .pxlap, #intro.seq #top h1.wordmark{top: var(--mid)}
+  #intro.seq #top .hint{top: calc(var(--mid) + var(--lh) / 2 + 20px); font-size: 14px}
+  #intro.seq .post{top: calc(var(--bh) + 18px)}
 }
 @media (max-height: 480px){#intro.seq #top{--mid: 56svh; --ts: 34px; --lh: 52svh}#intro.seq .post{top: calc(var(--bh) + 12px)}}
+/* phones: everything one size down, less empty space, shorter pages */
+@media (max-width: 600px){
+  :root{--edge: 15px; --bh: calc(30px + 2 * var(--edge)); --side: 20px; --gap: 42px; --t2: 17px; --t3: 16px; --t4: 14.5px; --t5: 12px}
+  .mark svg{width: 13.333px; height: 30px}
+  .c6 a{font-size: 13px}
+  .c6 .c7, .c6 .c8{padding-top: 21px}
+  .c6 .c7.here::before, .c6 .c8.now::before{top: 20px; left: -9px; right: -9px}
+  body .hero p, body .def, body .big p, body .why p, body .step p, body .c25, body .mem p, body .cv p{line-height: 1.55}
+  .post{padding: 14px 6px 6px; box-shadow: 9px 10px 0 #0B0B12}
+  .post .lead, .post .run{font-size: 13px}
+  .post .btitle span{font-size: 13px !important}
+  .pbox{padding: 15px 12px 8px; border-width: 1.5px}
+  .post .run{margin-top: 9px}
+  .run svg{width: 8px; height: 14px}
+  .post.boot .pbox::before{top: 15px; left: 12px; font-size: 13px}
+  /* about */
+  .hero.two{padding-top: 32px; gap: 26px}
+  .hero h1{font-size: min(5.1vw, 22px) !important}
+  .hero span:first-of-type{margin-bottom: 10px}
+  .bios{font-size: 15px; max-width: 300px; padding: 16px 8px 8px; box-shadow: 12px 13px 0 #0B0B12}
+  .bios ul{padding: 18px 0 14px}
+  .bios a{padding: 2px 10px}
+  #why .big h2{font-size: min(5.6vw, 23px) !important}
+  #why .whys{gap: 30px}
+  .val{grid-template-columns: 56px minmax(0, 1fr); column-gap: 16px}
+  .val .tile{width: 56px; height: 56px}
+  .flow .step, .flow .step:nth-of-type(even){gap: 12px; padding: 0 0 30px}
+  .flow .ill{width: 84%; margin: 0 auto}
+  .mems{gap: 30px}
+  .mem{display: grid; grid-template-columns: 116px minmax(0, 1fr); column-gap: 16px; grid-template-rows: auto auto auto 1fr auto}
+  .mem img{grid-column: 1; grid-row: 1 / 5; margin: 0}
+  .mem > span, .mem > h3, .mem > p, .mem > a{grid-column: 2}
+  .mem h3{margin: 2px 0 5px}
+  .mem > a{grid-row: 4; align-self: end; justify-self: start; padding: 6px 0 0}
+  .mem > details{grid-column: 1 / -1; grid-row: 5}
+  .mem summary{padding: 12px 0 4px}
+  .mem p{text-wrap: wrap}
+  /* deploys */
+  .c12{gap: 34px}
+  .c13{gap: 11px}
+  .c17{font-size: 12px !important}
+  .band h2{font-size: 18px !important}
+  /* contact */
+  .one .say h1{font-size: 24px}
+  .sterm{top: 12px}
+}

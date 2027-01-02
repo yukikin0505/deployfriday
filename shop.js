@@ -133,7 +133,7 @@
   function lay() {
     var w = board.clientWidth, h = board.clientHeight, sm = w < 760, first = !W || sm !== small, ow = W, oh = H;
     small = sm; W = w; H = h;
-    S = sm ? clamp(w / 720, 0.46, 1) : clamp(Math.min(w / 1400, h / 600), 0.5, 1.35);
+    S = sm ? clamp(w / 800, 0.42, 1) : clamp(Math.min(w / 1400, h / 600), 0.5, 1.35);
     its.forEach(function (o) {
       var p = sm ? o.m : o.d;
       if (first) { o.x = p[0] * w; o.y = p[1] * h; o.r = p[2]; o.on = null; } else { o.x *= w / ow; o.y *= h / oh; }
